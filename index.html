@@ -662,26 +662,59 @@ body:not(.dark){color-scheme:light;
 @media(max-width:700px){.competitive-days .activity .activity-actions button{flex-basis:30px!important;width:30px!important;min-width:30px!important;height:30px!important}.activity-checklist-label{font-size:13px!important}}
 
 
-/* PRAXEDES — contraste corrigido no cronograma (dentro do stylesheet) */
-#week.competitive-days .activity .act-big,
-#week.competitive-days .activity .act-sub,
-#week.competitive-days .activity .act-dur,
-#week.competitive-days .activity > small,
-#week.competitive-days .activity .act-type-icon {
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
+
+/* PRAxEDES: contraste dos cards do cronograma — regras dentro do style */
+:root body .competitive-days .activity,
+:root body .competitive-days .activity strong,
+:root body .competitive-days .activity b,
+:root body .competitive-days .activity .act-big,
+:root body .competitive-days .activity .act-sub,
+:root body .competitive-days .activity .act-dur,
+:root body .competitive-days .activity small,
+:root body .competitive-days .activity span:not(.activity-actions span) {
+  color: #fff !important;
 }
-#week.competitive-days .activity .act-type-icon {
-  --type-accent:#fff !important;
-  color:#fff !important;
-  background:#ffffff24 !important;
-  border:1px solid #ffffff38 !important;
+:root body .competitive-days .activity .act-type-icon,
+:root body .competitive-days .activity .act-type-icon svg {
+  color: #fff !important;
+  stroke: #fff !important;
 }
-#week.competitive-days .activity .act-type-icon svg {
-  stroke:#fff !important;
+:root body .competitive-days .activity .act-type-icon {
+  --type-accent: #fff !important;
+  background: #ffffff24 !important;
+  border: 1px solid #ffffff38 !important;
 }
-#week.competitive-days .activity .activity-actions button svg {
-  fill:none !important;
+:root body .competitive-days .activity .activity-actions button {
+  color: #fff !important;
+  border-color: #ffffff45 !important;
+}
+:root body .competitive-days .activity .activity-actions button:nth-child(1) { background: #168653 !important; }
+:root body .competitive-days .activity .activity-actions button:nth-child(2) { background: #1769b5 !important; }
+:root body .competitive-days .activity .activity-actions button:nth-child(3) { background: #98602b !important; }
+:root body .competitive-days .activity .activity-actions button:nth-child(4) { background: #a93645 !important; }
+:root body .competitive-days .activity .activity-actions button:hover { filter: brightness(1.18); }
+
+
+/* Correção mobile: o modal de atividade precisa ficar acima da barra inferior. */
+@media (max-width: 700px) {
+  #modal {
+    z-index: 1000 !important;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    align-items: flex-end !important;
+    pointer-events: auto !important;
+  }
+  #modal.open { display: flex !important; }
+  #modal .modal-box {
+    position: relative !important;
+    z-index: 1001 !important;
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    touch-action: pan-y;
+  }
 }
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
@@ -1030,7 +1063,4 @@ let lastChk=0;document.addEventListener('visibilitychange',()=>{if(!sess())retur
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
-</body></html>:root body .competitive-days .activity .activity-actions button:nth-child(2) { background:#1769b5 !important; }
-:root body .competitive-days .activity .activity-actions button:nth-child(3) { background:#98602b !important; }
-:root body .competitive-days .activity .activity-actions button:nth-child(4) { background:#a93645 !important; }
-:root body .competitive-days .activity .activity-actions button:hover { filter:brightness(1.18); }
+</body></html>
