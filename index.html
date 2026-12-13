@@ -716,6 +716,48 @@ body:not(.dark){color-scheme:light;
     touch-action: pan-y;
   }
 }
+/* Praxedes: ações dos cards centralizadas em tablet e desktop, como no celular. */
+@media (min-width: 701px) {
+  .competitive-days .activity .activity-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .competitive-days .activity .activity-actions button {
+    flex: 0 0 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    height: 31px !important;
+  }
+}
+@media (max-width: 700px) {
+  .competitive-days .activity .activity-actions {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+/* Navegação mobile: quatro atalhos principais + Mais; tablets e desktops mantêm a barra lateral completa. */
+.mobile-more-btn{display:none!important}
+@media(max-width:700px){
+  #nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;overflow:visible!important}
+  #nav>button[data-view="inicio"]{grid-column:1}
+  #nav>button[data-view="cronograma"]{grid-column:2}
+  #nav>button[data-view="estatisticas"]{grid-column:3}
+  #nav>button[data-view="revisao"]{grid-column:4}
+  #nav>button[data-view="metas"],#nav>button[data-view="registro"],#nav>button[data-view="erros"],#nav>button[data-view="materias"],#nav>button[data-view="checklist"]{display:none!important}
+  #nav .mobile-more-btn{display:flex!important;grid-column:5;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 3px!important;border-radius:10px;background:transparent;color:var(--muted);font-size:9px}
+  #nav .mobile-more-btn .ico{font-size:17px!important;line-height:1}
+  #nav .mobile-more-btn .lbl{font-size:9px;line-height:1.1}
+  #nav.mobile-expanded{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:5px}
+  #nav.mobile-expanded>button[data-view="metas"],#nav.mobile-expanded>button[data-view="registro"],#nav.mobile-expanded>button[data-view="erros"],#nav.mobile-expanded>button[data-view="materias"],#nav.mobile-expanded>button[data-view="checklist"]{display:flex!important}
+  #nav.mobile-expanded .mobile-more-btn{background:var(--soft);color:var(--accent)}
+}
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -732,6 +774,7 @@ body:not(.dark){color-scheme:light;
 <div class="app">
 <aside class="sidebar"><div class="brand">PLATAFORMA <span>PRAXEDES</span></div><nav class="nav" id="nav">
 <button class="active" data-view="inicio"><span class="ico">⌂</span><span class="lbl">Início</span></button><button data-view="cronograma"><span class="ico">▦</span><span class="lbl">Cronograma</span></button><button data-view="metas"><span class="ico">◎</span><span class="lbl">Metas</span></button><button data-view="registro"><span class="ico">✎</span><span class="lbl">Registrar</span></button><button data-view="erros"><span class="ico">▤</span><span class="lbl">Caderno de erros</span></button><button data-view="estatisticas"><span class="ico">▥</span><span class="lbl">Estatísticas</span></button><button data-view="revisao"><span class="ico">↻</span><span class="lbl">Revisões</span></button><button data-view="materias"><span class="ico">▣</span><span class="lbl">Matérias</span></button><button data-view="checklist"><span class="ico">☑</span><span class="lbl">Checklist</span></button>
+<button type="button" id="mobileMoreBtn" class="mobile-more-btn" aria-expanded="false" aria-label="Mais seções"><span class="ico">•••</span><span class="lbl">Mais</span></button>
 </nav><div class="side-note">Seu espaço pessoal de organização e evolução acadêmica.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">SEU AMBIENTE DE ESTUDOS</div><h1 id="pageTitle">Visão geral</h1></div><div class="actions"><button class="btn secondary" id="bkExport" title="Baixar backup dos dados">⬇ Exportar</button><button class="btn secondary" id="bkImport" title="Carregar backup de outro aparelho">⬆ Importar</button><input type="file" id="bkFile" accept=".json,application/json" hidden><button class="btn secondary" id="themeBtn">◐ Tema</button><button class="btn" id="quickAdd">＋ Nova atividade</button></div></header>
 <section class="view active" id="inicio"><div id="dashPlus"></div>
@@ -779,16 +822,11 @@ function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('pt-BR')}
 function openModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#closeModal').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button[data-view],.more-sheet button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));{let m=document.getElementById('moreBtn');if(m)m.classList.toggle('active',['metas','registro','erros','materias','checklist'].includes(id))}$('#pageTitle').textContent=({inicio:'Visão geral',cronograma:'Cronograma semanal',metas:'Metas de estudo',registro:'Registrar progresso',erros:'Caderno de erros',estatisticas:'Estatísticas',revisao:'Revisão espaçada',materias:'Matérias',checklist:'Checklist ENEM 2027'})[id];renderAll()}
+function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#pageTitle').textContent=({inicio:'Visão geral',cronograma:'Cronograma semanal',metas:'Metas de estudo',registro:'Registrar progresso',erros:'Caderno de erros',estatisticas:'Estatísticas',revisao:'Revisão espaçada',materias:'Matérias',checklist:'Checklist ENEM 2027'})[id];renderAll()}
 const I=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICONS={inicio:I('<path d="M3.5 10.8 12 3.7l8.5 7.1"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),cronograma:I('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.2h2"/>'),metas:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1"/>'),registro:I('<path d="M4 20h4.2L19.3 8.9a2.3 2.3 0 0 0-3.2-3.2L5 16.8 4 20Z"/><path d="m14.2 7.6 3.2 3.2"/>'),erros:I('<path d="M6 3.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6V3.5Z"/><path d="M6 3.5v17M9.5 9l4 4M13.5 9l-4 4"/>'),estatisticas:I('<path d="M4 20.5h16"/><rect x="5" y="12" width="3.4" height="6.5" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="12.5" rx="1.2"/><rect x="15.6" y="9.5" width="3.4" height="9" rx="1.2"/>'),revisao:I('<path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/>'),materias:I('<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/>'),checklist:I('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.3 2.8 2.8L16.2 9"/>'),mais:I('<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>')};
-const SEC=['metas','registro','erros','materias','checklist'];
-$$('#nav button').forEach(b=>{let v=b.dataset.view,lb=((b.querySelector('.lbl')||b).textContent||'').replace(/[\u00a0]/g,' ').trim();b.title=lb;if(SEC.includes(v))b.classList.add('sec');b.innerHTML='<span class="ico">'+ICONS[v]+'</span><span class="lbl">'+lb+'</span>'});
-(function(){const nav=$('#nav'),mb=document.createElement('button');mb.type='button';mb.id='moreBtn';mb.className='morebtn';mb.innerHTML='<span class="ico">'+ICONS.mais+'</span><span class="lbl">Mais</span>';nav.appendChild(mb);
-const sh=document.createElement('div');sh.className='more-sheet';sh.id='moreSheet';sh.innerHTML=[...nav.querySelectorAll('button.sec')].map(b=>`<button type="button" data-view="${b.dataset.view}"><span class="ico">${ICONS[b.dataset.view]}</span><span class="lbl">${b.title}</span></button>`).join('');document.body.appendChild(sh);
-mb.onclick=e=>{e.stopPropagation();sh.classList.toggle('open')};
-sh.onclick=e=>{let b=e.target.closest('button[data-view]');if(b){sh.classList.remove('open');showView(b.dataset.view)}};
-document.addEventListener('click',e=>{if(!sh.contains(e.target))sh.classList.remove('open')})})();
+const ICONS={inicio:I('<path d="M3.5 10.8 12 3.7l8.5 7.1"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),cronograma:I('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.2h2"/>'),metas:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1"/>'),registro:I('<path d="M4 20h4.2L19.3 8.9a2.3 2.3 0 0 0-3.2-3.2L5 16.8 4 20Z"/><path d="m14.2 7.6 3.2 3.2"/>'),erros:I('<path d="M6 3.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6V3.5Z"/><path d="M6 3.5v17M9.5 9l4 4M13.5 9l-4 4"/>'),estatisticas:I('<path d="M4 20.5h16"/><rect x="5" y="12" width="3.4" height="6.5" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="12.5" rx="1.2"/><rect x="15.6" y="9.5" width="3.4" height="9" rx="1.2"/>'),revisao:I('<path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/>'),materias:I('<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/>'),checklist:I('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.3 2.8 2.8L16.2 9"/>')};
+$$('#nav button').forEach(b=>{let v=b.dataset.view,lb=((b.querySelector('.lbl')||b).textContent||'').replace(/[\u00a0]/g,' ').trim();b.title=lb;b.innerHTML='<span class="ico">'+ICONS[v]+'</span><span class="lbl">'+lb+'</span>'});
+/* Menu 'Mais' removido: todas as seções já têm acesso direto na navegação. */
 
 /* ===== Backup/sincronização manual entre aparelhos ===== */
 const blobToURL=b=>new Promise(r=>{let f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
@@ -796,7 +834,7 @@ function idbAll(){return new Promise(res=>{try{let st=imagesDB.transaction('imag
 $('#bkExport').onclick=async()=>{let imgs=await idbAll(),o={app:'praxedes',version:1,exportedAt:new Date().toISOString(),db,images:{}};for(const k in imgs)o.images[k]=await blobToURL(imgs[k]);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='praxedes-backup-'+dateISO()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('#bkImport').onclick=()=>$('#bkFile').click();
 $('#bkFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let o=JSON.parse(await f.text());if(o.app!=='praxedes'||!o.db)throw 0;if(!confirm('Isto vai SUBSTITUIR os dados deste aparelho pelos do backup ('+(o.exportedAt||'').slice(0,10)+'). Continuar?'))return;for(const k in (o.images||{})){let b=await (await fetch(o.images[k])).blob();await imagePut(k,b)}db=o.db;save();alert('Dados importados com sucesso.')}catch(err){alert('Arquivo de backup inválido.')}};
-$('#nav').onclick=e=>{let b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)};
+$('#nav').onclick=e=>{const more=e.target.closest('#mobileMoreBtn');if(more){const expanded=$('#nav').classList.toggle('mobile-expanded');more.setAttribute('aria-expanded',String(expanded));return}let b=e.target.closest('button[data-view]');if(b){showView(b.dataset.view);$('#nav').classList.remove('mobile-expanded');$('#mobileMoreBtn').setAttribute('aria-expanded','false')}};
 function applyTheme(dark){document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';let m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#090d1a':'#eef0f8'}
 $('#themeBtn').onclick=()=>{let dark=!document.body.classList.contains('dark');applyTheme(dark);try{localStorage.setItem('assaad_theme',dark?'dark':'light')}catch(e){}};
 applyTheme(localStorage.getItem('assaad_theme')!=='light');
