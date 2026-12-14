@@ -758,6 +758,81 @@ body:not(.dark){color-scheme:light;
   #nav.mobile-expanded>button[data-view="metas"],#nav.mobile-expanded>button[data-view="registro"],#nav.mobile-expanded>button[data-view="erros"],#nav.mobile-expanded>button[data-view="materias"],#nav.mobile-expanded>button[data-view="checklist"]{display:flex!important}
   #nav.mobile-expanded .mobile-more-btn{background:var(--soft);color:var(--accent)}
 }
+
+/* ===== PRAXEDES: ajustes responsivos pontuais (v. celular compacto + tablet) ===== */
+/* TABLET (701–1000px): centraliza os 4 botões de ação do cronograma.
+   Causa: ":root body .competitive-days .activity-actions{justify-content:flex-end}" (especificidade maior)
+   vencia a regra de centralização anterior. Celular (<=700px) e desktop (>=1001px) não são afetados. */
+@media (min-width:701px) and (max-width:1000px){
+  :root body .competitive-days .activity .activity-actions{justify-content:center!important}
+}
+
+/* CELULAR (<=700px): compactação de proporções. Cores, estilos de card e conteúdo permanecem. */
+@media (max-width:700px){
+  :root body .main{padding-top:10px!important;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+  :root body .top{padding:12px 13px 11px!important;margin:0 0 10px!important}
+  :root body .top h1{font-size:20px!important;margin:3px 0 9px!important}
+  :root body .top .eyebrow{font-size:8.5px!important}
+  :root body .actions{gap:6px!important}
+  :root body .actions .btn{min-height:36px!important;padding:6px 8px!important;font-size:12px!important}
+
+  :root body .card{padding:12px!important}
+  :root body .section-title{font-size:15px!important;margin-bottom:8px!important}
+  :root body .grid{gap:9px!important}
+  :root body .stats{gap:8px!important}
+  :root body .stat-value{font-size:20px!important}
+  :root body .stat-label{font-size:10.5px!important}
+  :root body .card .small{font-size:11.5px}
+
+  /* Início: cabeçalho do desempenho semanal em uma linha e gráfico menor */
+  :root body .review-heading{gap:8px!important}
+  :root body .review-heading>.actions{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important}
+  :root body .review-heading>.actions .btn{flex:0 0 auto!important;min-height:34px!important;min-width:36px;padding:5px 10px!important}
+  :root body .review-heading>.actions>span{flex:1 1 auto;text-align:center;font-size:11px!important;white-space:nowrap}
+  :root body .pz-row{gap:10px 14px!important}
+  :root body .donut{width:96px!important;height:96px!important}
+  :root body .donut b{width:66px!important;height:66px!important;font-size:19px!important}
+
+  /* Estatísticas: painéis, barras e mapa de atividade */
+  :root body .chart-panel{padding:12px!important}
+  :root body .chart-head{margin-bottom:10px!important;gap:8px!important}
+  :root body .chart-kicker{font-size:9px!important}
+  :root body .chart-bars{min-height:0!important;height:auto!important;gap:4px!important;padding:8px 2px 8px!important}
+  :root body .chart-track{height:108px!important}
+  :root body .chart-col .bar-value{font-size:9.5px!important}
+  :root body .heatmap{gap:3px!important}
+
+  /* Cronograma: cabeçalho, controles e espaçamento externo (cartões das atividades e botões ficam como estão) */
+  :root body .competitive-head{margin:2px 0 9px!important;gap:7px!important}
+  :root body .competitive-head h2{font-size:17px!important;margin:2px 0!important}
+  :root body .competitive-head p{font-size:11.5px!important;line-height:1.4!important}
+  :root body .competitive-head>.btn{min-height:38px!important}
+  :root body .competitive-board{padding-top:10px!important;padding-bottom:10px!important}
+  :root body .weekbar{gap:8px!important}
+  :root body .weekbar h3{font-size:15px!important}
+  :root body .week-controls button{min-height:36px!important;padding:6px!important}
+  :root body .map-toolbar select{min-height:38px!important}
+  :root body .competitive-days.days,:root body .days.competitive-days{gap:8px!important}
+  :root body .competitive-days .day{min-height:0!important}
+
+  /* Revisão espaçada em cartões */
+  :root body .review-table tr{padding:11px!important;margin-bottom:9px!important;gap:6px 3px!important}
+  :root body .review-table td:nth-child(1){font-size:14px!important}
+  :root body .review-wrap{margin-top:8px!important}
+
+  /* Metas / formulários */
+  :root body .field input,:root body .field select,:root body .field textarea{min-height:40px!important}
+  :root body .study-goal-row{min-height:52px!important;padding:8px 0!important}
+  :root body .goal-preset{min-height:42px!important}
+
+  /* Navegação inferior mais baixa e proporcional */
+  :root body .sidebar{padding:4px!important;border-radius:22px!important;inset:auto 10px calc(8px + env(safe-area-inset-bottom,0px)) 10px!important}
+  :root body .nav button{min-height:46px!important;padding:6px 2px 5px!important;gap:3px!important;border-radius:17px!important}
+  :root body .nav .ico svg{width:19px!important;height:19px!important}
+  :root body .nav .lbl{font-size:9.5px!important}
+  :root body .more-sheet{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;padding:10px!important;gap:6px!important}
+  :root body .more-sheet button{padding:11px 4px!important}
+}
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -825,7 +900,7 @@ $('#closeModal').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='mo
 function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#pageTitle').textContent=({inicio:'Visão geral',cronograma:'Cronograma semanal',metas:'Metas de estudo',registro:'Registrar progresso',erros:'Caderno de erros',estatisticas:'Estatísticas',revisao:'Revisão espaçada',materias:'Matérias',checklist:'Checklist ENEM 2027'})[id];renderAll()}
 const I=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS={inicio:I('<path d="M3.5 10.8 12 3.7l8.5 7.1"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),cronograma:I('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.2h2"/>'),metas:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1"/>'),registro:I('<path d="M4 20h4.2L19.3 8.9a2.3 2.3 0 0 0-3.2-3.2L5 16.8 4 20Z"/><path d="m14.2 7.6 3.2 3.2"/>'),erros:I('<path d="M6 3.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6V3.5Z"/><path d="M6 3.5v17M9.5 9l4 4M13.5 9l-4 4"/>'),estatisticas:I('<path d="M4 20.5h16"/><rect x="5" y="12" width="3.4" height="6.5" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="12.5" rx="1.2"/><rect x="15.6" y="9.5" width="3.4" height="9" rx="1.2"/>'),revisao:I('<path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/>'),materias:I('<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/>'),checklist:I('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.3 2.8 2.8L16.2 9"/>')};
-$$('#nav button').forEach(b=>{let v=b.dataset.view,lb=((b.querySelector('.lbl')||b).textContent||'').replace(/[\u00a0]/g,' ').trim();b.title=lb;b.innerHTML='<span class="ico">'+ICONS[v]+'</span><span class="lbl">'+lb+'</span>'});
+$$('#nav button[data-view]').forEach(b=>{let v=b.dataset.view,lb=((b.querySelector('.lbl')||b).textContent||'').replace(/[\u00a0]/g,' ').trim();b.title=lb;b.innerHTML='<span class="ico">'+ICONS[v]+'</span><span class="lbl">'+lb+'</span>'});
 /* Menu 'Mais' removido: todas as seções já têm acesso direto na navegação. */
 
 /* ===== Backup/sincronização manual entre aparelhos ===== */
