@@ -863,6 +863,48 @@ body:not(.dark){color-scheme:light;
   :root body #nav .mobile-more-btn{min-height:46px;padding:6px 2px 5px!important;gap:3px!important;border-radius:17px!important}
   :root body #nav .mobile-more-btn .ico{font-size:15px!important;line-height:1!important;letter-spacing:1px}
 }
+
+/* ===== Widget de sequência de estudo (Início) ===== */
+.streak-card{max-width:560px;margin:0 0 16px;padding:18px 20px 16px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px #0003;color:var(--text)}
+.streak-card .sk-top{display:flex;align-items:center;gap:14px}
+.streak-card .sk-flame{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 12px #ff3b1a99)}
+.streak-card.sk-off .sk-flame{filter:grayscale(1) opacity(.45)}
+.streak-card .sk-title{flex:1;min-width:0;line-height:1.1}
+.streak-card .sk-title small{display:block;font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:700}
+.streak-card .sk-title strong{display:flex;align-items:baseline;gap:8px;font-size:30px;font-weight:800;margin-top:3px}
+.streak-card .sk-title strong span{font-size:13px;letter-spacing:.6px;color:var(--muted);font-weight:700}
+.streak-card .sk-book{width:30px;height:30px;color:var(--muted);flex:none}
+.streak-card .sk-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+.streak-card .sk-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.streak-card .sk-day em{font-style:normal;font-size:11px;color:var(--muted)}
+.streak-card .sk-dot{width:100%;max-width:40px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.streak-card .sk-dot svg{width:55%;height:55%}
+.streak-card .sk-done{background:radial-gradient(circle at 50% 30%,#7be34f,#38b02a);color:#0b2a0a;box-shadow:0 0 12px #3ddc2a55}
+.streak-card .sk-today{background:transparent;box-shadow:inset 0 0 0 2px #38b02a}
+.streak-card .sk-goal small{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:700}
+.streak-card .sk-row{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}
+.streak-card .sk-row strong{font-size:22px;font-weight:800}
+.streak-card .sk-row span{font-size:13px;color:var(--muted)}
+.streak-card .sk-row b{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.streak-card .sk-bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--text) 8%,transparent);overflow:hidden}
+.streak-card .sk-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#38b02a,#5fdc3c);box-shadow:0 0 12px #3ddc2a66;transition:width .4s ease}
+.streak-card .sk-msg{margin:12px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .streak-card{max-width:none;padding:13px 14px 12px;border-radius:20px;margin-bottom:12px}
+  .streak-card .sk-flame{width:38px;height:38px}
+  .streak-card .sk-title strong{font-size:25px}
+  .streak-card .sk-week{margin:12px 0 10px;padding-top:11px;gap:4px}
+  .streak-card .sk-dot{max-width:36px}
+  .streak-card .sk-row strong{font-size:19px}
+  .streak-card .sk-msg{margin-top:9px;font-size:11.5px}
+}
+
+.streak-card .sk-row strong{font-size:17px}
+.streak-card .sk-quote{margin:12px 0 0;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--text) 5%,transparent);border-left:3px solid #ff6a1a;font-size:13.5px;line-height:1.45;font-style:italic;color:var(--text)}
+@media (max-width:700px){
+  .streak-card .sk-row strong{font-size:16px}
+  .streak-card .sk-quote{margin-top:9px;padding:9px 11px;font-size:12.5px}
+}
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -882,7 +924,7 @@ body:not(.dark){color-scheme:light;
 <button type="button" id="mobileMoreBtn" class="mobile-more-btn" aria-expanded="false" aria-label="Mais seções"><span class="ico">•••</span><span class="lbl">Mais</span></button>
 </nav><div class="side-note">Seu espaço pessoal de organização e evolução acadêmica.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">SEU AMBIENTE DE ESTUDOS</div><h1 id="pageTitle">Visão geral</h1></div><div class="actions"><button class="btn secondary" id="bkExport" title="Baixar backup dos dados">⬇ Exportar</button><button class="btn secondary" id="bkImport" title="Carregar backup de outro aparelho">⬆ Importar</button><input type="file" id="bkFile" accept=".json,application/json" hidden><button class="btn secondary" id="themeBtn">◐ Tema</button><button class="btn" id="quickAdd">＋ Nova atividade</button></div></header>
-<section class="view active" id="inicio"><div id="dashPlus"></div>
+<section class="view active" id="inicio"><div id="streakWidget"></div><div id="dashPlus"></div>
 <div class="grid stats">
 <div class="card"><span class="stat-icon">◷</span><div class="stat-label">Horas estudadas</div><div class="stat-value" id="dashHours">0h</div><div class="small muted">Registros realizados</div></div>
 <div class="card"><span class="stat-icon">✓</span><div class="stat-label">Questões resolvidas</div><div class="stat-value" id="dashQuestions">0</div><div class="small muted">Total registrado</div></div>
@@ -1133,7 +1175,108 @@ function renderStatsPlus(){
  <div class="chart-panel"><div class="chart-kicker">Desempenho</div><h3 class="section-title" style="margin:4px 0 14px">Evolução semanal</h3>${evoHtml()}</div>`;
 }
 
-function renderAll(){renderDashPlus();renderStatsPlus();renderChecklist();renderDashboard();renderSchedule();renderGoals();renderProgress();renderErrors();renderStats();renderTopics();renderSubjects()}
+/* Sequência de estudo (streak): o fogo só acende quando TODAS as metas diárias do dia são batidas */
+const STREAK_QUOTES=[
+ 'A determinação é uma força que nunca cai.',
+ 'Um passo por dia constrói uma aprovação.',
+ 'Não precisa ser perfeito, precisa ser constante.',
+ 'Hoje você está mais perto do que ontem.',
+ 'Disciplina é fazer mesmo sem vontade.',
+ 'Cada questão resolvida é um ponto a mais no seu futuro.',
+ 'O cansaço passa, a aprovação fica.',
+ 'Quem estuda hoje, comemora amanhã.',
+ 'A sua meta de hoje é pequena perto do seu sonho.',
+ 'Foque no processo e o resultado vem.',
+ 'Pequenos esforços diários vencem grandes sonhos adiados.',
+ 'Você não está começando do zero, está continuando de onde parou.',
+ 'Persistir é mais forte do que desistir.',
+ 'A constância vale mais do que o talento.',
+ 'Mais um dia, mais um degrau.',
+ 'Estudar hoje é um presente para o seu eu do futuro.',
+ 'Quem não desiste já está na frente.',
+ 'O difícil de hoje é o fácil de amanhã.',
+ 'Sua vaga está sendo construída agora, uma hora de cada vez.',
+ 'Acredite no seu ritmo e não pare.',
+ 'Um dia ruim de estudo ainda vale mais do que um dia sem estudar.',
+ 'O sucesso é a soma de pequenos esforços repetidos todos os dias.',
+ 'Você já chegou longe demais para parar agora.',
+ 'Comece de onde está, use o que tem e avance.',
+ 'Quem sonha alto estuda mesmo quando ninguém está vendo.',
+ 'Hoje é mais uma chance de fazer melhor do que ontem.',
+ 'Errar faz parte, desistir é que não.',
+ 'A aprovação é consequência de quem não falha com a rotina.',
+ 'Cada hora de estudo é um investimento que ninguém tira de você.',
+ 'Seja mais forte do que a sua desculpa.',
+ 'A motivação te faz começar, o hábito te faz continuar.',
+ 'O seu esforço de hoje tem o endereço da sua conquista.',
+ 'Respire, organize e continue: você está no caminho certo.',
+ 'Grandes resultados pedem dias comuns bem aproveitados.',
+ 'Nenhum esforço é perdido quando o objetivo é claro.',
+ 'A sua dedicação de agora vai ter o nome de resultado depois.',
+ 'Quem persevera colhe, mesmo que demore.',
+ 'Faça hoje o que o seu futuro vai agradecer.',
+ 'Meta batida hoje, confiança maior amanhã.',
+ 'Cada dia de estudo é um tijolo no seu sonho.',
+ 'A única competição é contra quem você foi ontem.',
+ 'Seja paciente com o processo e exigente com a rotina.',
+ 'Persistência transforma o impossível em questão de tempo.',
+ 'Não conte os dias, faça os dias contarem.',
+ 'O que você faz todo dia pesa mais do que o que você faz de vez em quando.',
+ 'Cuide da sua rotina e a rotina cuida do seu futuro.',
+ 'Levante a cabeça: o seu esforço está funcionando.',
+ 'Quando bater o desânimo, lembre por que você começou.',
+ 'Um bom dia de estudo começa com a decisão de começar.',
+ 'O foco de hoje é a vitória de amanhã.',
+ 'Vá com calma, mas vá todos os dias.',
+ 'A sua melhor versão se constrói em silêncio, estudando.',
+ 'Você é capaz de mais do que imagina.',
+ 'Feito é melhor do que perfeito, e constante é melhor do que intenso.',
+ 'Tudo o que você precisa hoje é cumprir o plano de hoje.',
+ 'O caminho é longo, mas cada meta batida encurta a distância.',
+ 'Mantenha o fogo aceso: ele se alimenta de dias cumpridos.',
+ 'A vitória mora do lado de quem não abandona a rotina.'
+];
+function renderStreak(){
+ try{
+  const el=$('#streakWidget'); if(!el) return;
+  const today=dateISO();
+  const dayMetric=(d,k)=>{let v=(db.progress||[]).filter(x=>x.date===d).reduce((a,x)=>a+(+x[k]||0),0);
+   if(k==='hours'){v+=(db.studySessions||[]).filter(x=>x.date===d).reduce((a,x)=>a+(+x.hours||0),0);v+=hoursDeltaInRange(d,d)}
+   return v};
+  const goals=(db.goals&&db.goals.daily)||{};
+  const keys=goalKeys.map(g=>g[0]).filter(k=>(+goals[k]||0)>0);
+  const goalsMet=d=>{
+   if(!keys.length) return dailyHours(d)>0||['questions','classes','cards'].some(k=>dayMetric(d,k)>0);
+   return keys.every(k=>dayMetric(d,k)>=(+goals[k]));
+  };
+  const doneToday=goalsMet(today);
+  let streak=0,d=doneToday?today:shiftDate(today,-1);
+  while(goalsMet(d)&&streak<3650){streak++;d=shiftDate(d,-1)}
+  const monday=shiftDate(today,-((new Date().getDay()+6)%7));
+  const names=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const week=names.map((n,i)=>{const day=shiftDate(monday,i);let cls='sk-dot';
+   if(day===today) cls+=doneToday?' sk-done':' sk-today'; else if(day<today&&goalsMet(day)) cls+=' sk-done';
+   return `<div class="sk-day"><span class="${cls}">${cls.includes('sk-done')?chk:''}</span><em>${n}</em></div>`}).join('');
+  const ratios=keys.map(k=>Math.min(1,dayMetric(today,k)/(+goals[k])));
+  const pct=keys.length?Math.round(ratios.reduce((a,b)=>a+b,0)/keys.length*100):(doneToday?100:0);
+  const hit=ratios.filter(r=>r>=1).length;
+  const goalTxt=keys.length?`${hit} de ${keys.length} metas`:'Sem metas definidas';
+  const msg=doneToday?'Metas de hoje batidas. O fogo está aceso!':streak>0?'Bata as metas de hoje para manter o fogo aceso':'Bata as metas de hoje para acender o fogo';
+  const dn=Math.floor(Date.UTC(+today.slice(0,4),+today.slice(5,7)-1,+today.slice(8,10))/86400000);
+  const quote=STREAK_QUOTES[dn%STREAK_QUOTES.length];
+  el.innerHTML=`<div class="streak-card${doneToday?'':' sk-off'}" role="region" aria-label="Sequência de estudo">
+   <div class="sk-top"><svg class="sk-flame" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="skG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ff2a12"/></linearGradient></defs><path d="M34 3c2 10 12 16 16 29 4 13-3 28-18 28S9 48 12 35c1-6 5-10 9-15 0 6 3 9 7 9-1-10 1-18 6-26z" fill="url(#skG)"/><path d="M32 59c-5.5 0-9.5-3.5-9.5-8.5 0-4 4-6.5 6-11 2.5 2.5 3.5 5 3.5 7 1.7-.8 3.2-2.4 3.5-5 3 2.6 6.5 5 6.5 9 0 5.5-4.5 8.5-10 8.5z" fill="#fff"/></svg>
+    <div class="sk-title"><small>SEQUÊNCIA</small><strong>${streak}<span>${streak===1?'DIA':'DIAS'}</span></strong></div>
+    <svg class="sk-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6"/></svg></div>
+   <div class="sk-week">${week}</div>
+   <div class="sk-goal"><small>METAS DE HOJE</small><div class="sk-row"><strong>${goalTxt}</strong><b>${pct}%</b></div>
+    <div class="sk-bar"><i style="width:${pct}%"></i></div></div>
+   <p class="sk-msg">${msg}</p>
+   <blockquote class="sk-quote">“${quote}”</blockquote></div>`;
+ }catch(e){console.warn('streak',e)}
+}
+function renderAll(){renderStreak();renderDashPlus();renderStatsPlus();renderChecklist();renderDashboard();renderSchedule();renderGoals();renderProgress();renderErrors();renderStats();renderTopics();renderSubjects()}
 openDB().then(renderAll).catch(()=>{renderAll();console.warn('Armazenamento de imagens indisponível neste navegador.')});
 </script><script>
 (()=>{
