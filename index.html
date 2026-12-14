@@ -766,6 +766,12 @@ body:not(.dark){color-scheme:light;
 @media (min-width:701px) and (max-width:1000px){
   :root body .competitive-days .activity .activity-actions{justify-content:center!important}
 }
+/* TABLET de toque em qualquer largura (ex.: paisagem, 1000px+): centraliza e deixa os botões encolherem
+   só o necessário para caber no card, sem ficar colados/cortados nas laterais. Mouse/desktop não é afetado. */
+@media (min-width:701px) and (hover:none) and (pointer:coarse){
+  :root body .competitive-days .activity .activity-actions{justify-content:center!important;width:100%!important;gap:4px!important}
+  :root body .competitive-days .activity .activity-actions button{flex:0 1 31px!important;width:auto!important;max-width:31px!important;min-width:0!important;aspect-ratio:1/1;height:auto!important}
+}
 
 /* CELULAR (<=700px): compactação de proporções. Cores, estilos de card e conteúdo permanecem. */
 @media (max-width:700px){
@@ -832,6 +838,30 @@ body:not(.dark){color-scheme:light;
   :root body .nav .lbl{font-size:9.5px!important}
   :root body .more-sheet{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;padding:10px!important;gap:6px!important}
   :root body .more-sheet button{padding:11px 4px!important}
+}
+
+/* ===== Botão "Mais": só existe no celular ===== */
+@media (min-width:701px){
+  :root body #nav .mobile-more-btn{display:none!important}
+}
+@media (max-width:700px){
+  /* Menu aberto: 2 linhas de 5 colunas (principais + Mais em cima, demais seções embaixo) */
+  :root body #nav.mobile-expanded{grid-template-columns:repeat(5,minmax(0,1fr))!important;row-gap:4px!important}
+  :root body #nav.mobile-expanded>button[data-view="inicio"]{grid-column:1;grid-row:1}
+  :root body #nav.mobile-expanded>button[data-view="cronograma"]{grid-column:2;grid-row:1}
+  :root body #nav.mobile-expanded>button[data-view="estatisticas"]{grid-column:3;grid-row:1}
+  :root body #nav.mobile-expanded>button[data-view="revisao"]{grid-column:4;grid-row:1}
+  :root body #nav.mobile-expanded>.mobile-more-btn{grid-column:5;grid-row:1}
+  :root body #nav.mobile-expanded>button[data-view="metas"]{grid-column:1;grid-row:2}
+  :root body #nav.mobile-expanded>button[data-view="registro"]{grid-column:2;grid-row:2}
+  :root body #nav.mobile-expanded>button[data-view="erros"]{grid-column:3;grid-row:2}
+  :root body #nav.mobile-expanded>button[data-view="materias"]{grid-column:4;grid-row:2}
+  :root body #nav.mobile-expanded>button[data-view="checklist"]{grid-column:5;grid-row:2}
+  /* Rótulos sem estourar o botão (ex.: "Caderno de erros") */
+  :root body #nav .lbl{white-space:normal!important;text-align:center!important;line-height:1.1!important;max-width:100%!important;overflow-wrap:anywhere}
+  :root body #nav.mobile-expanded>button{min-height:52px!important;justify-content:flex-start!important}
+  :root body #nav .mobile-more-btn{min-height:46px;padding:6px 2px 5px!important;gap:3px!important;border-radius:17px!important}
+  :root body #nav .mobile-more-btn .ico{font-size:15px!important;line-height:1!important;letter-spacing:1px}
 }
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
