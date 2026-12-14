@@ -953,6 +953,215 @@ body:not(.dark){color-scheme:light;
   .pf-num{font-size:28px}
   .pf-foot{font-size:11px}
 }
+
+/* Registro de progresso: sessões por matéria e histórico diário compacto */
+.progress-form .progress-duration{display:flex;align-items:center;gap:8px}
+.progress-form .progress-duration input{min-width:0;flex:1}
+.progress-form .progress-duration span{color:var(--muted);font-size:13px;font-weight:700}
+.progress-auto-errors{min-height:42px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-weight:800;color:var(--text)}
+.progress-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress-day{border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--text) 3%,transparent);margin:10px 0;overflow:hidden}
+.progress-day summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress-day summary::-webkit-details-marker{display:none}
+.progress-day summary:after{content:"⌄";color:var(--muted);font-size:18px;transition:transform .2s}
+.progress-day[open] summary:after{transform:rotate(180deg)}
+.progress-day-main{min-width:0}
+.progress-day-title{font-weight:800;font-size:16px}
+.progress-day-stats{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:12px;margin-top:5px}
+.progress-day-body{padding:0 12px 12px}
+.progress-session{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-top:1px solid var(--line)}
+.progress-session-main{min-width:0;flex:1}
+.progress-session-subject{font-weight:750;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress-session-detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+.progress-session-actions{display:flex;gap:6px;flex:none}
+.progress-session-actions .btn{padding:7px 10px}
+.progress-subject-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 55%,transparent)}
+.progress-legacy{opacity:.82}
+@media(max-width:700px){
+ .progress-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .progress-form .field{min-width:0}
+ .progress-form .field.full{grid-column:1/-1}
+ .progress-form input,.progress-form select,.progress-form textarea{max-width:100%;min-width:0}
+ .progress-day summary{padding:12px}
+ .progress-day-body{padding:0 8px 8px}
+ .progress-session{padding:10px 6px;align-items:flex-start}
+ .progress-session-actions{flex-direction:column}
+ .progress-session-actions .btn{font-size:11px;padding:6px 8px}
+ .progress-day-stats{gap:4px 9px}
+}
+
+/* ===== PRAXEDES — tema claro refinado inspirado na referência ===== */
+body:not(.dark){
+  color-scheme:light;
+  --bg:#eef0f8;
+  --panel:#ffffff;
+  --panel-2:#f6f6fc;
+  --board:#f5f5fb;
+  --day:#ffffff;
+  --sidebar:#f7f6fc;
+  --text:#20243a;
+  --muted:#737b91;
+  --line:#e2e3ef;
+  --line-2:#d1d3e4;
+  --accent:#7b2fe8;
+  --accent-2:#6726d9;
+  --accent-soft:#a77af5;
+  --accent-text:#6726c9;
+  --soft:#eee7fb;
+  --glow:#e9e1fb;
+  --input:#ffffff;
+  --green:#159c82;
+  --orange:#f59a32;
+  --red:#ed4058;
+  --card-bg:#ffffff;
+  --chart-bg:#ffffff;
+  --shadow:0 8px 24px #29234b0d;
+  --card-shadow:0 4px 16px #2520440b;
+  --btn-grad:linear-gradient(135deg,#8739ed 0%,#6728d8 100%);
+  --btn-shadow:0 5px 14px #7b35df26;
+  --danger-bg:#fff0f1;
+  --danger-text:#c52e43;
+  --danger-line:#f4cbd1;
+  --warn-bg:#fff5e7;
+  --warn-text:#a85e0b;
+  --good-bg:#e8f7f2;
+  --good-text:#14745f;
+  --track:#ececf5;
+  --bar-grad:linear-gradient(180deg,#a77af5 0%,#742de0 100%);
+  --bar-today:linear-gradient(180deg,#ffb34f 0%,#f07835 100%);
+  --bar-glow:none;
+  --h0:#eeedf5;--h1:#ded4f8;--h2:#c4adf2;--h3:#a17ae9;--h4:#7b45dc;
+  --donut-glow:none;
+}
+body:not(.dark){
+  background:linear-gradient(180deg,#f0eff8 0%,#eceef7 100%)!important;
+  color:var(--text)!important;
+}
+body:not(.dark) .sidebar{
+  background:linear-gradient(180deg,#faf9ff 0%,#f1eff9 100%)!important;
+  border-color:#e0deed!important;
+  box-shadow:2px 0 18px #29234b08!important;
+}
+body:not(.dark) .brand,
+body:not(.dark) .top h1,
+body:not(.dark) .section-title,
+body:not(.dark) .card h2,
+body:not(.dark) .stat-value{color:#20243a!important}
+body:not(.dark) .brand span{color:#762ee0!important}
+body:not(.dark) .nav button{
+  color:#687087!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+}
+body:not(.dark) .nav button.active{
+  color:#fff!important;
+  background:linear-gradient(110deg,#8b39ee,#702bdc)!important;
+  border-color:transparent!important;
+  box-shadow:0 5px 13px #7734df30!important;
+}
+body:not(.dark) .nav button:hover:not(.active){
+  color:#6529c9!important;
+  background:#eee8fb!important;
+}
+body:not(.dark) .top,
+body:not(.dark) .card,
+body:not(.dark) .chart-panel,
+body:not(.dark) .competitive-board,
+body:not(.dark) .progress-day{
+  background:#fff!important;
+  border:1px solid #e1e2ee!important;
+  box-shadow:0 5px 18px #29234b0b!important;
+}
+body:not(.dark) .item,
+body:not(.dark) .competitive-days .day{
+  background:#f8f8fc!important;
+  border:1px solid #e5e5ef!important;
+  box-shadow:none!important;
+}
+body:not(.dark) .field input,
+body:not(.dark) .field select,
+body:not(.dark) .field textarea,
+body:not(.dark) .toolbar input,
+body:not(.dark) .toolbar select,
+body:not(.dark) .map-toolbar select{
+  background:#fff!important;
+  color:#252940!important;
+  border:1px solid #d9dbea!important;
+  box-shadow:inset 0 1px 2px #20204408!important;
+}
+body:not(.dark) .field input:focus,
+body:not(.dark) .field select:focus,
+body:not(.dark) .field textarea:focus{
+  border-color:#8a4be5!important;
+  box-shadow:0 0 0 3px #8a4be51c!important;
+}
+body:not(.dark) .btn:not(.secondary):not(.danger){
+  color:#fff!important;
+  background:linear-gradient(135deg,#8739ed,#6728d8)!important;
+  border-color:transparent!important;
+  box-shadow:0 4px 12px #7836dc26!important;
+}
+body:not(.dark) .btn.secondary{
+  color:#4c5067!important;
+  background:#f5f4fa!important;
+  border:1px solid #dedfeb!important;
+  box-shadow:none!important;
+}
+body:not(.dark) .btn.danger{
+  color:#c52e43!important;
+  background:#fff0f1!important;
+  border:1px solid #f4cbd1!important;
+  box-shadow:none!important;
+}
+body:not(.dark) .pill{background:#eee8fb!important;color:#6729ca!important}
+body:not(.dark) .pill.good{background:#e8f7f2!important;color:#14745f!important}
+body:not(.dark) .pill.warn{background:#fff5e7!important;color:#a85e0b!important}
+body:not(.dark) .progress{background:#e8e8f1!important}
+body:not(.dark) .progress span{background:linear-gradient(90deg,#a47af2,#702cdd)!important}
+body:not(.dark) .chart-panel{background:#fff!important}
+body:not(.dark) .chart-track{background:#f0eff6!important}
+body:not(.dark) .chart-track span{background:linear-gradient(180deg,#a77af5,#742de0)!important;box-shadow:none!important}
+body:not(.dark) .chart-col.today .chart-track span{background:linear-gradient(180deg,#ffb34f,#f07835)!important}
+body:not(.dark) .chart-col .bar-value{color:#34384e!important}
+body:not(.dark) .chart-col .bar-label,
+body:not(.dark) .chart-legend,
+body:not(.dark) .heat-labels,
+body:not(.dark) .heat-legend{color:#777e93!important}
+body:not(.dark) .competitive-board{background:#f7f7fc!important}
+body:not(.dark) .competitive-days .day{background:#fff!important}
+body:not(.dark) .competitive-days .day h3{color:#252940!important}
+body:not(.dark) .competitive-days .day>.btn{
+  color:#6b36c8!important;
+  border-color:#d9c9f5!important;
+  background:#f8f4ff!important;
+}
+body:not(.dark) .progress-day summary{background:#fff!important}
+body:not(.dark) .progress-session{border-color:#ececf3!important}
+body:not(.dark) .progress-subject-dot{background:#8138e5!important;box-shadow:0 0 8px #8138e533!important}
+body:not(.dark) .empty{background:#f7f6fb!important;color:#747b90!important;border-color:#e2e2ed!important}
+body:not(.dark) .modal-box{background:#fff!important;color:#252940!important;border-color:#dedfeb!important}
+body:not(.dark) .table th{background:#f6f5fb!important;color:#737b91!important}
+body:not(.dark) .table td,
+body:not(.dark) .table th{border-color:#e6e6ef!important}
+body:not(.dark) .review-table th{background:#f5f4fa!important;color:#737b91!important}
+body:not(.dark) .heat-cell{border-color:#e4e2ef!important}
+body:not(.dark) .donut b{background:#fff!important;color:#252940!important}
+body:not(.dark) .stat-icon{color:#7934df!important}
+body:not(.dark) .top .eyebrow,
+body:not(.dark) .muted{color:#747c91!important}
+@media(max-width:700px){
+  body:not(.dark) .sidebar{
+    background:rgba(250,249,255,.96)!important;
+    border:1px solid #e0deed!important;
+    box-shadow:0 -5px 22px #29234b0c!important;
+    backdrop-filter:blur(16px);
+  }
+  body:not(.dark) .nav button.active{
+    background:linear-gradient(135deg,#8739ed,#6728d8)!important;
+    color:#fff!important;
+  }
+}
+
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -987,7 +1196,28 @@ body:not(.dark){color-scheme:light;
 <div class="toolbar map-toolbar"><select id="scheduleFilter"><option value="">Todas as matérias</option></select></div><div class="days competitive-days" id="week"></div><div class="subject-summary" id="subjectSummary"></div></div>
 </section>
 <section class="view" id="metas"><div class="card"><h2 class="section-title">Minha rotina de estudos</h2><p class="muted small">Defina objetivos realistas. Os resultados são atualizados a partir dos registros e atividades concluídas.</p><div id="goalEditor"></div></div><div class="grid two" style="margin-top:16px"><div class="card"><h2 class="section-title"><span id="projTitle">Projeção mensal</span></h2><div id="projection"></div></div><div class="card"><h2 class="section-title">Como estou avançando</h2><div id="goalProgress"></div></div></div></section>
-<section class="view" id="registro"><div class="card"><h2 class="section-title">Registrar meu progresso</h2><form id="progressForm" class="formgrid"><div class="field"><label>Data</label><input type="date" name="date" required></div><div class="field"><label>Horas estudadas</label><input type="number" name="hours" min="0" step=".25" value="0"></div><div class="field"><label>Questões resolvidas</label><input type="number" name="questions" min="0" value="0"></div><div class="field"><label>Acertos</label><input type="number" name="correct" min="0" value="0"></div><div class="field"><label>Erros</label><input type="number" name="wrong" min="0" value="0"></div><div class="field"><label>Aulas concluídas</label><input type="number" name="classes" min="0" value="0"></div><div class="field"><label>Flashcards estudados</label><input type="number" name="cards" min="0" value="0"></div><div class="field full"><label>Observações</label><textarea name="notes" placeholder="Como foi seu estudo hoje?"></textarea></div><div class="field full"><button class="btn">Salvar registro</button></div></form></div><div class="card" style="margin-top:16px"><h2 class="section-title">Histórico de registros</h2><div id="progressHistory"></div></div></section>
+<section class="view" id="registro">
+<div class="card progress-entry-card">
+  <h2 class="section-title">Registrar meu progresso</h2>
+  <p class="muted small" style="margin-top:-5px">Registre cada matéria como uma sessão individual de estudo.</p>
+  <form id="progressForm" class="formgrid progress-form">
+    <div class="field full"><label>Matéria estudada <span aria-hidden="true">*</span></label><select name="subject" required><option value="">Selecione a matéria</option></select></div>
+    <div class="field"><label>Data</label><input type="date" name="date" required></div>
+    <div class="field"><label>Horas estudadas</label><div class="progress-duration"><input type="number" name="hours" min="0" max="24" step="1" value="0" aria-label="Horas"><span>h</span><input type="number" name="minutes" min="0" max="59" step="1" value="0" aria-label="Minutos"><span>min</span></div></div>
+    <div class="field"><label>Questões resolvidas</label><input type="number" name="questions" min="0" step="1" value="0"></div>
+    <div class="field"><label>Acertos</label><input type="number" name="correct" min="0" step="1" value="0"></div>
+    <div class="field"><label>Erros (calculados automaticamente)</label><div class="progress-auto-errors" id="progressAutoErrors" aria-live="polite">0</div></div>
+    <div class="field"><label>Aulas concluídas</label><input type="number" name="classes" min="0" step="1" value="0"></div>
+    <div class="field"><label>Flashcards revisados</label><input type="number" name="cards" min="0" step="1" value="0"></div>
+    <div class="field full"><label>Observações</label><textarea name="notes" placeholder="O que você estudou nesta sessão?"></textarea></div>
+    <div class="field full"><button class="btn" type="submit">Salvar sessão de estudo</button></div>
+  </form>
+</div>
+<div class="card progress-history-card" style="margin-top:16px">
+  <div class="progress-history-heading"><div><h2 class="section-title">Histórico de registros</h2><p class="muted small">Suas sessões organizadas por dia.</p></div></div>
+  <div id="progressHistory"></div>
+</div>
+</section>
 <section class="view" id="erros"><div class="grid stats"><div class="card"><div class="stat-label">Questões cadastradas</div><div class="stat-value" id="errTotal">0</div></div><div class="card"><div class="stat-label">Para refazer</div><div class="stat-value" id="errDue">0</div></div><div class="card"><div class="stat-label">Atrasadas</div><div class="stat-value" id="errLate">0</div></div><div class="card"><div class="stat-label">Corrigidas</div><div class="stat-value" id="errFixed">0</div></div></div><div class="toolbar"><input id="errorSearch" placeholder="Buscar por assunto ou matéria"><select id="errorFilter"><option value="">Todos os status</option><option value="due">Para refazer</option><option value="fixed">Corrigidas</option></select><button class="btn" id="addError">＋ Adicionar questão</button></div><div class="card"><div id="errorList" class="list"></div></div></section>
 <section class="view" id="estatisticas"><div id="statsPlus"></div><div class="grid stats"><div class="card"><div class="stat-label">Horas registradas</div><div class="stat-value" id="statHours">0h</div></div><div class="card"><div class="stat-label">Questões resolvidas</div><div class="stat-value" id="statQuestions">0</div></div><div class="card"><div class="stat-label">Taxa de acerto</div><div class="stat-value" id="statAccuracy">—</div></div><div class="card"><div class="stat-label">Flashcards</div><div class="stat-value" id="statCards">0</div></div></div><div class="card"><h2 class="section-title">Progresso do Checklist ENEM 2027</h2><p class="muted small">Horas vinculadas aos títulos e temas específicos, além dos conteúdos concluídos.</p><div class="grid stats" id="checkStatsSummary" style="margin:14px 0"></div><div id="checkStatsBySubject" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Horas estudadas por título e subtítulo</h2><div id="checkStatsTopics" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Registros recentes</h2><div id="statsHistory"></div></div></section>
 <section class="view" id="revisao"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:2px">Revisão espaçada</h2><p class="review-caption">Ordenado por prioridade: atrasadas e de hoje primeiro; as mais antigas e já revisadas ficam embaixo</p></div><button class="btn" id="addTopicBtn">＋ Novo tópico</button></div><div class="review-wrap"><table class="review-table"><thead><tr><th>Assunto</th><th>Dificuldade</th><th>Matéria</th><th>1º contato</th><th>Próxima revisão</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th><th>R9</th><th>Notas</th></tr></thead><tbody id="topicTable"></tbody></table></div><div id="topicEmpty" class="empty" style="display:none;margin-top:12px">Nenhum tópico cadastrado. Use “Novo tópico” para começar.</div><div id="topicFormWrap" class="hidden" style="margin-top:18px"><h3 class="section-title">Cadastrar tópico</h3><form id="topicForm" class="formgrid"><div class="field"><label>Assunto</label><input name="title" required placeholder="Ex.: Função quadrática"></div><div class="field"><label>Matéria</label><select name="subject" class="subjectSelect"></select></div><div class="field"><label>Data da primeira aula</label><input type="date" name="date" required></div><div class="field"><label>Dificuldade</label><select name="difficulty"><option>Fácil</option><option selected>Média</option><option>Difícil</option></select></div><div class="field full"><label>Notas</label><input name="notes" placeholder="Observações (opcional)"></div><div class="field full"><div class="actions"><button class="btn">＋ Cadastrar tópico</button><button type="button" class="btn secondary" id="cancelTopic">Cancelar</button></div></div></form></div></div></section>
@@ -1004,6 +1234,8 @@ let period='daily',editProgress=null,imagesDB;
 if(!db.langRenamed){const R=o=>{if(o&&o.subject==='Português')o.subject='Linguagens'};['activities','studySessions','topics','errors','progress'].forEach(k=>(db[k]||[]).forEach(R));db.subjects=[...new Set((db.subjects||[]).map(x=>x==='Português'?'Linguagens':x))];db.langRenamed=true;localStorage.setItem(KEY,JSON.stringify(db));}
 if(!db.checklist)db.checklist={};
 if(!db.studySessions)db.studySessions=[];
+// Compatibilidade: erros passam a ser sempre calculados (questões - acertos).
+(db.progress||[]).forEach(p=>{p.questions=Math.max(0,Number(p.questions)||0);p.correct=Math.min(p.questions,Math.max(0,Number(p.correct)||0));p.wrong=progressWrong(p)});
 if(!db.dailyHourOverrides)db.dailyHourOverrides={};
 if(!db.durationUnit){(db.activities||[]).forEach(a=>{if(a.duration!=null)a.duration=+(a.duration/60).toFixed(2)});db.durationUnit='hours';localStorage.setItem(KEY,JSON.stringify(db));}
 
@@ -1038,7 +1270,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function baseDailyHours(date){let h=0;db.progress.filter(p=>p.date===date).forEach(p=>h+=(+p.hours||0));(db.studySessions||[]).filter(x=>x.date===date).forEach(x=>h+=(+x.hours||0));return h}
 function dailyHours(date){return Object.prototype.hasOwnProperty.call(db.dailyHourOverrides||{},date)?Math.max(0,+db.dailyHourOverrides[date]||0):baseDailyHours(date)}
 function hoursDeltaInRange(start,end){return Object.entries(db.dailyHourOverrides||{}).reduce((n,[d,v])=>d>=start&&d<=end?n+(Math.max(0,+v||0)-baseDailyHours(d)):n,0)}
-function sums(){let out=db.progress.reduce((a,p)=>{a.hours+=+p.hours||0;a.questions+=+p.questions||0;a.correct+=+p.correct||0;a.wrong+=+p.wrong||0;a.classes+=+p.classes||0;a.cards+=+p.cards||0;return a},{hours:0,questions:0,correct:0,wrong:0,classes:0,cards:0});out.hours+=(db.studySessions||[]).reduce((n,x)=>n+(+x.hours||0),0);out.hours+=hoursDeltaInRange('0000-00-00','9999-99-99');return out}
+function sums(){let out=db.progress.reduce((a,p)=>{a.hours+=+p.hours||0;a.questions+=+p.questions||0;a.correct+=+p.correct||0;a.wrong+=progressWrong(p);a.classes+=+p.classes||0;a.cards+=+p.cards||0;return a},{hours:0,questions:0,correct:0,wrong:0,classes:0,cards:0});out.hours+=(db.studySessions||[]).reduce((n,x)=>n+(+x.hours||0),0);out.hours+=hoursDeltaInRange('0000-00-00','9999-99-99');return out}
 function dueErrors(){let t=dateISO();return db.errors.filter(e=>!e.fixed&&e.next<=t)}
 function metric(period,key){let s=sums();if(period==='daily'){let p=db.progress.filter(x=>x.date===dateISO());let v=p.reduce((a,x)=>a+(+x[key]||0),0);if(key==='hours'){v+=(db.studySessions||[]).filter(x=>x.date===dateISO()).reduce((a,x)=>a+(+x.hours||0),0);v+=hoursDeltaInRange(dateISO(),dateISO())}return v}if(period==='weekly'){let start=shiftDate(dateISO(),-((new Date().getDay()+6)%7));let v=db.progress.filter(x=>x.date>=start).reduce((a,x)=>a+(+x[key]||0),0);if(key==='hours'){v+=(db.studySessions||[]).filter(x=>x.date>=start).reduce((a,x)=>a+(+x.hours||0),0);v+=hoursDeltaInRange(start,'9999-99-99')}return v}return s[key]||0}
 const goalKeys=[['hours','Horas de estudo','h'],['questions','Questões',''],['classes','Aulas',''],['cards','Flashcards','']];
@@ -1065,7 +1297,7 @@ function checklistSectionOptions(subject,selected=''){const area=checklistAreaFo
 function activityModal(date='',a=null,linkedKey=''){openModal(a?'Editar atividade':'Selecione o tipo de atividade',`<form id="activityForm" class="formgrid"><div class="field"><label>Tipo</label><select name="type"><option>Aula</option><option>Flashcards</option><option>Questões</option><option>Revisão</option><option>Simulado</option><option>Redação</option><option>Personalizado</option></select></div><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field full"><label class="activity-checklist-label">Vincular ao título da Checklist ENEM 2027</label><select name="checklistKey" id="activityChecklistTopic">${checklistSectionOptions(a?.subject||db.subjects[0],a?.checklistKey||linkedKey)}</select><small class="muted">Vincule a atividade a um título principal da sua checklist.</small></div><input type="hidden" name="checklistSubtopic" value=""><div class="field full"><label>Nome / assunto da atividade</label><input name="title" placeholder="Ex.: Estudo de MMC e MDC"></div><div class="field"><label>Data</label><input type="date" name="date" value="${date||dateISO()}"></div><div class="field"><label>Horário</label><input type="time" name="time"></div><div class="field"><label>Duração estimada (horas)</label><input type="number" name="duration" min="0" step="0.25" value="1"></div><div class="field"><label>Quantidade planejada</label><input type="number" name="planned" min="0" value="0"></div><div class="field full"><label>Descrição / observações</label><textarea name="notes"></textarea></div><div class="field full"><button class="btn">Salvar atividade</button></div></form>`);let f=$('#activityForm');if(a){Object.entries(a).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});if(a.checklistKey&&a.checklistKey.split('|').length===3){let parts=a.checklistKey.split('|');f.elements.checklistKey.value=parts.slice(0,2).join('|');if(!f.elements.checklistSubtopic.value)f.elements.checklistSubtopic.value=parts[2]}}const updateSections=()=>{let chosen=f.elements.checklistKey.value;f.elements.checklistKey.innerHTML=checklistSectionOptions(f.elements.subject.value,chosen)};f.elements.subject.onchange=updateSections;f.onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(f));o.checklistSubtopic=(o.checklistSubtopic||'').trim();if(a)Object.assign(a,o);else db.activities.push({...o,id:crypto.randomUUID(),done:false,loggedHours:0});closeModal();save()}}
 window.logStudy=id=>{let a=db.activities.find(x=>x.id===id);if(!a)return;openModal('Registrar estudo realizado',`<form id="studyLogForm" class="formgrid"><div class="field full"><strong>${esc(a.title)}</strong><div class="small muted">${esc(a.subject||'')} · ${a.checklistKey?esc(a.checklistKey.split('|').slice(-1)[0])+(a.checklistSubtopic?' · '+esc(a.checklistSubtopic):''):'Sem título do checklist vinculado'}</div></div><div class="field"><label>Data do estudo</label><input name="date" type="date" value="${dateISO()}" required></div><div class="field"><label>Horas efetivamente estudadas</label><input name="hours" type="number" min="0.25" step="0.25" value="${a.duration||1}" required></div><div class="field full"><label style="display:flex;gap:8px;align-items:center"><input name="complete" type="checkbox" style="width:17px;height:17px"> Marcar a atividade como concluída</label></div><div class="field full"><button class="btn">Salvar horas estudadas</button></div></form>`);$('#studyLogForm').onsubmit=e=>{e.preventDefault();let f=e.target,o=Object.fromEntries(new FormData(f));let hours=+o.hours;if(!(hours>0))return;db.studySessions.push({id:crypto.randomUUID(),activityId:id,date:o.date,hours,subject:a.subject||'',title:a.title,checklistKey:a.checklistKey||'',checklistSubtopic:a.checklistSubtopic||''});a.loggedHours=(+a.loggedHours||0)+hours;if(f.elements.complete.checked)a.done=true;closeModal();save()}}
 $('#quickAdd').onclick=()=>activityModal();$('#addSchedule').onclick=()=>activityModal();
-window.activityModal=activityModal;window.toggleActivity=id=>{let a=db.activities.find(x=>x.id===id);a.done=!a.done;if(a.done){let k=a.type==='Aula'?'classes':a.type==='Flashcards'?'cards':a.type==='Questões'?'questions':null;if(k&&a.planned){db.progress.push({id:crypto.randomUUID(),date:dateISO(),hours:0,questions:k==='questions'?a.planned:0,classes:k==='classes'?1:0,cards:k==='cards'?a.planned:0,correct:0,wrong:0,notes:'Concluído pelo cronograma: '+a.title,source:a.id})}}save()};window.deleteActivity=id=>{if(confirm('Excluir esta atividade?')){db.activities=db.activities.filter(x=>x.id!==id);save()}};window.editActivity=id=>activityModal('',db.activities.find(x=>x.id===id));
+window.activityModal=activityModal;window.toggleActivity=id=>{let a=db.activities.find(x=>x.id===id);if(!a)return;a.done=!a.done;save()};window.deleteActivity=id=>{if(confirm('Excluir esta atividade?')){db.activities=db.activities.filter(x=>x.id!==id);save()}};window.editActivity=id=>activityModal('',db.activities.find(x=>x.id===id));
 let goalDraft=null,goalPreset='equilibrado',goalPeriod='month';
 const goalPresets={
  leve:{questions:20,classes:2,hours:2,cards:15},
@@ -1105,10 +1337,78 @@ window.adjustGoalDraft=(k,n)=>{if(!goalDraft)goalDraft={...db.goals.daily};goalD
 window.chooseGoalPreset=(p)=>{goalPreset=p;goalDraft={...goalPresets[p]};renderGoals()};
 window.saveGoalDraft=()=>{db.goals.daily={...goalDraft};save();alert('Metas diárias salvas!')};
 
+function fillProgressSubjects(selected=''){
+ const sel=$('#progressForm')?.elements.subject;if(!sel)return;
+ const current=selected||sel.value;
+ sel.innerHTML='<option value="">Selecione a matéria</option>'+subjectsOptions();
+ if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;
+}
+function progressDuration(p){return Math.max(0,(+p.hours||0))}
+function progressWrong(p){return Math.max(0,(Number(p.questions)||0)-(Number(p.correct)||0))}
+function updateProgressErrors(){const f=$('#progressForm');if(!f)return;const q=Math.max(0,Number(f.elements.questions.value)||0),c=Math.max(0,Number(f.elements.correct.value)||0);$('#progressAutoErrors').textContent=Math.max(0,q-c)}
+function formatStudyDuration(hours){
+ const total=Math.round((+hours||0)*60),h=Math.floor(total/60),m=total%60;
+ if(h&&m)return `${h}h ${m}min`;if(h)return `${h}h`;return `${m}min`;
+}
+function progressDateLabel(date){return date?fmt(date):'Data não informada'}
+function resetProgressForm(){const f=$('#progressForm');f.reset();f.elements.date.value=dateISO();f.elements.hours.value=0;f.elements.minutes.value=0;f.dataset.editing='';fillProgressSubjects('');updateProgressErrors()}
+function editProgressRecord(id){
+ const p=db.progress.find(x=>x.id===id);if(!p)return;
+ const f=$('#progressForm');fillProgressSubjects(p.subject||'');
+ const totalMinutes=Math.round(progressDuration(p)*60);
+ f.elements.subject.value=p.subject||'';
+ f.elements.date.value=p.date||dateISO();
+ f.elements.hours.value=Math.floor(totalMinutes/60);
+ f.elements.minutes.value=totalMinutes%60;
+ ['questions','correct','classes','cards'].forEach(k=>f.elements[k].value=Number(p[k])||0);
+ updateProgressErrors();
+ f.elements.notes.value=p.notes||'';
+ f.dataset.editing=id;
+ f.querySelector('button[type="submit"]').textContent='Salvar alterações';
+ f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+fillProgressSubjects('');
 $('#progressForm').elements.date.value=dateISO();
-$('#progressForm').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));if(+o.correct + +o.wrong > +o.questions){alert('Acertos e erros não podem superar o total de questões.');return}db.progress.push({...o,id:crypto.randomUUID()});e.target.reset();e.target.elements.date.value=dateISO();save()};
-function renderProgress(){let rows=db.progress.slice().sort((a,b)=>b.date.localeCompare(a.date));$('#progressHistory').innerHTML=rows.length?rows.map(p=>`<div class="item"><div><strong>${fmt(p.date)} · ${p.hours||0}h</strong><span class="small muted">${p.questions||0} questões · ${p.classes||0} aulas · ${p.cards||0} flashcards</span></div><button class="btn secondary small" onclick="deleteProgress('${p.id}')">Excluir</button></div>`).join(''):'<div class="empty">Seus registros aparecerão aqui.</div>'}
-window.deleteProgress=id=>{if(confirm('Excluir este registro?')){db.progress=db.progress.filter(p=>p.id!==id);save()}};
+$('#progressForm').elements.questions.addEventListener('input',updateProgressErrors);
+$('#progressForm').elements.correct.addEventListener('input',updateProgressErrors);
+updateProgressErrors();
+$('#progressForm').onsubmit=e=>{
+ e.preventDefault();
+ const f=e.currentTarget,o=Object.fromEntries(new FormData(f));
+ const hours=Number(o.hours)||0,minutes=Number(o.minutes)||0;
+ const questions=Number(o.questions)||0,correct=Number(o.correct)||0,wrong=Math.max(0,questions-correct);
+ const classes=Number(o.classes)||0,cards=Number(o.cards)||0;
+ const duration=hours+minutes/60;
+ if(!o.subject){alert('Selecione a matéria estudada.');return}
+ if(!o.date){alert('Informe a data do estudo.');return}
+ if(!Number.isInteger(hours)||hours<0||hours>24||!Number.isInteger(minutes)||minutes<0||minutes>59||(hours===24&&minutes>0)){alert('Informe uma duração válida, de até 24 horas.');return}
+ if([questions,correct,wrong,classes,cards].some(n=>!Number.isInteger(n)||n<0)){alert('As quantidades devem ser números inteiros iguais ou maiores que zero.');return}
+ if(correct>questions){alert('O número de acertos não pode ser maior que o total de questões.');return}
+ if(duration===0&&questions===0&&classes===0&&cards===0){alert('Este registro está vazio. Informe tempo estudado ou alguma atividade realizada.');return}
+ const record={date:o.date,subject:o.subject,hours:Math.round(duration*100)/100,questions,correct,wrong,classes,cards,notes:(o.notes||'').trim()};
+ const editing=f.dataset.editing;
+ if(editing){const old=db.progress.find(p=>p.id===editing);if(old)Object.assign(old,record)}
+ else db.progress.push({...record,id:crypto.randomUUID()});
+ resetProgressForm();save();
+};
+function renderProgress(){
+ fillProgressSubjects($('#progressForm')?.elements.subject.value||'');
+ const rows=(db.progress||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(!rows.length){$('#progressHistory').innerHTML='<div class="empty">Seus registros aparecerão aqui.</div>';return}
+ const groups={};rows.forEach(p=>{const key=p.date||'sem-data';(groups[key]||(groups[key]=[])).push(p)});
+ $('#progressHistory').innerHTML=Object.entries(groups).map(([date,items],index)=>{
+   const total=items.reduce((a,p)=>{a.hours+=progressDuration(p);a.questions+=Number(p.questions)||0;a.correct+=Number(p.correct)||0;a.wrong+=progressWrong(p);a.subjects.add(p.subject||'Registro antigo');return a},{hours:0,questions:0,correct:0,wrong:0,subjects:new Set()});
+   const classes=items.reduce((n,p)=>n+(Number(p.classes)||0),0),cards=items.reduce((n,p)=>n+(Number(p.cards)||0),0);
+   return `<details class="progress-day" ${index===0?'open':''}><summary><div class="progress-day-main"><div class="progress-day-title">${date==='sem-data'?'Data não informada':esc(progressDateLabel(date))}</div><div class="progress-day-stats"><span>${formatStudyDuration(total.hours)}</span><span>${total.questions} questões</span><span>${total.correct} acertos</span><span>${total.subjects.size} matérias</span></div></div></summary><div class="progress-day-body">${items.map(p=>{
+     const legacy=!p.subject;
+     const detail=[formatStudyDuration(progressDuration(p)),`${Number(p.questions)||0} questões`,`${Number(p.correct)||0} acertos`,`${progressWrong(p)} erros`,`${Number(p.classes)||0} aulas`,`${Number(p.cards)||0} flashcards`].join(' · ');
+     return `<div class="progress-session ${legacy?'progress-legacy':''}"><div class="progress-session-main"><div class="progress-session-subject"><span class="progress-subject-dot"></span>${esc(p.subject||'Registro antigo · sem matéria')}</div><div class="progress-session-detail">${detail}${p.notes?' · '+esc(p.notes):''}${p.source?' · Origem: cronograma':''}</div></div><div class="progress-session-actions"><button class="btn secondary small" type="button" onclick="editProgressRecord('${p.id}')">Editar</button><button class="btn danger small" type="button" onclick="deleteProgress('${p.id}')">Excluir</button></div></div>`;
+   }).join('')}</div></details>`;
+ }).join('');
+}
+window.editProgressRecord=editProgressRecord;
+window.deleteProgress=id=>{if(confirm('Excluir somente esta sessão de estudo?')){db.progress=db.progress.filter(p=>p.id!==id);save()}};
+
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('assaad_images',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>{imagesDB=r.result;res()};r.onerror=()=>rej(r.error)})}
 function imagePut(id,blob){return new Promise((res,rej)=>{let t=imagesDB.transaction('images','readwrite');t.objectStore('images').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 function imageGet(id){return new Promise(res=>{let r=imagesDB.transaction('images').objectStore('images').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
@@ -1122,7 +1422,7 @@ window.reviewError=async id=>{let x=db.errors.find(e=>e.id===id),imgs='';for(let
 window.finishReview=(id,correct)=>{let x=db.errors.find(e=>e.id===id);x.attempts.push({date:dateISO(),correct,note:$('#attemptNote').value});if(correct){x.fixed=true;x.fixedDate=dateISO()}else{x.fixed=false;x.next=shiftDate(dateISO(),7)}closeModal();save()};
 window.removeError=id=>{if(confirm('Excluir esta questão e suas imagens?')){let x=db.errors.find(e=>e.id===id);x.images.forEach(imageDelete);db.errors=db.errors.filter(e=>e.id!==id);save()}};
 window.editError=id=>{let x=db.errors.find(e=>e.id===id);openModal('Editar informações',`<form id="editErrorForm" class="formgrid"><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field"><label>Assunto</label><input name="topic" required></div><div class="field"><label>Motivo do erro</label><input name="reason"></div><div class="field"><label>Data do próximo refazer</label><input name="next" type="date"></div><div class="field full"><label>Resolução correta</label><textarea name="solution"></textarea></div><div class="field full"><button class="btn">Salvar alterações</button></div></form>`);let f=$('#editErrorForm');['subject','topic','reason','next','solution'].forEach(k=>f.elements[k].value=x[k]||'');f.onsubmit=e=>{e.preventDefault();Object.assign(x,Object.fromEntries(new FormData(f)));save();closeModal()}};
-function renderStats(){let s=sums(),acc=s.correct+s.wrong?Math.round(s.correct/(s.correct+s.wrong)*100)+'%':'—';$('#statHours').textContent=s.hours+'h';$('#statQuestions').textContent=s.questions;$('#statAccuracy').textContent=acc;$('#statCards').textContent=s.cards;$('#statsHistory').innerHTML=db.progress.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(p=>`<div class="item"><div><strong>${fmt(p.date)}</strong><div class="small muted">${p.hours}h · ${p.questions} questões · ${p.correct} acertos · ${p.wrong} erros</div></div></div>`).join('')||'<div class="empty">Registre seus estudos para gerar estatísticas.</div>';
+function renderStats(){let s=sums(),acc=s.correct+s.wrong?Math.round(s.correct/(s.correct+s.wrong)*100)+'%':'—';$('#statHours').textContent=s.hours+'h';$('#statQuestions').textContent=s.questions;$('#statAccuracy').textContent=acc;$('#statCards').textContent=s.cards;$('#statsHistory').innerHTML=db.progress.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(p=>`<div class="item"><div><strong>${fmt(p.date)}</strong><div class="small muted">${p.hours}h · ${p.questions} questões · ${p.correct} acertos · ${progressWrong(p)} erros</div></div></div>`).join('')||'<div class="empty">Registre seus estudos para gerar estatísticas.</div>';
 const all=Object.entries(ENEM_CHECKLIST).flatMap(([area,secs])=>secs.map(sec=>({area,section:sec.title,key:area+'|'+sec.title})));const done=all.filter(x=>db.checklist[x.key]).length;const totalHours=(db.studySessions||[]).reduce((n,x)=>n+(+x.hours||0),0);$('#checkStatsSummary').innerHTML=`<div class="card"><div class="stat-label">Títulos concluídos</div><div class="stat-value">${done}/${all.length}</div></div><div class="card"><div class="stat-label">Progresso do checklist</div><div class="stat-value">${all.length?Math.round(done/all.length*100):0}%</div></div><div class="card"><div class="stat-label">Horas vinculadas</div><div class="stat-value">${totalHours.toFixed(2).replace('.',',')}h</div></div>`;
 $('#checkStatsBySubject').innerHTML=Object.entries(ENEM_CHECKLIST).map(([area,secs])=>{let keys=secs.map(x=>area+'|'+x.title);let finished=keys.filter(k=>db.checklist[k]).length;let hours=(db.studySessions||[]).filter(x=>x.checklistKey&&x.checklistKey.startsWith(area+'|')).reduce((n,x)=>n+(+x.hours||0),0);return `<div class="item"><div style="flex:1"><strong>${esc(area)}</strong><div class="small muted">${finished}/${keys.length} títulos concluídos · ${hours.toFixed(2).replace('.',',')}h estudadas</div><div class="progress" style="margin-top:7px"><span style="width:${keys.length?finished/keys.length*100:0}%"></span></div></div><span class="pill">${keys.length?Math.round(finished/keys.length*100):0}%</span></div>`}).join('');
 let grouped={};(db.studySessions||[]).filter(x=>x.checklistKey).forEach(x=>{let parts=x.checklistKey.split('|');let key=parts.slice(0,2).join('|');let sub=x.checklistSubtopic||parts[2]||'Sem subtítulo específico';let id=key+'|'+sub;if(!grouped[id])grouped[id]={area:parts[0],section:parts[1],sub,hours:0};grouped[id].hours+=(+x.hours||0)});let ranked=Object.values(grouped).sort((a,b)=>b.hours-a.hours);$('#checkStatsTopics').innerHTML=ranked.length?ranked.map(x=>`<div class="item"><div style="flex:1"><strong>${esc(x.section)}</strong><div class="small muted">${esc(x.area)} · ${esc(x.sub)}</div></div><span class="pill">${x.hours.toFixed(2).replace('.',',')}h</span></div>`).join(''):'<div class="empty">As horas por título e subtítulo aparecerão aqui quando você registrar um estudo vinculado no Mapa Competitivo.</div>'}
@@ -1172,7 +1472,7 @@ const fh=v=>(+(+v).toFixed(2)+'').replace('.',',')+'h';
 let dashOff=0,statMode='week';
 function wkStart(off){return shiftDate(dateISO(),-((new Date().getDay()+6)%7)+off*7)}
 function rangeOf(mode,off){if(mode==='all')return['0000-00-00','9999-99-99'];if(mode==='month'){let m=dateISO().slice(0,7);return[m+'-01',m+'-31']}let a=wkStart(off||0);return[a,shiftDate(a,6)]}
-function agg(r){let o={hours:0,questions:0,correct:0,wrong:0,classes:0,reviews:0,bySubj:{}},inR=d=>d>=r[0]&&d<=r[1];db.progress.filter(p=>inR(p.date||'')).forEach(p=>{o.hours+=+p.hours||0;o.questions+=+p.questions||0;o.correct+=+p.correct||0;o.wrong+=+p.wrong||0;o.classes+=+p.classes||0});(db.studySessions||[]).filter(x=>inR(x.date||'')).forEach(x=>{o.hours+=+x.hours||0;let k=(x.checklistKey||'').split('|')[0]||x.subject||'Outros';o.bySubj[k]=(o.bySubj[k]||0)+(+x.hours||0)});o.hours+=hoursDeltaInRange(r[0],r[1]);db.topics.forEach(t=>(t.done||[]).forEach(d=>{if(inR(d))o.reviews++}));return o}
+function agg(r){let o={hours:0,questions:0,correct:0,wrong:0,classes:0,reviews:0,bySubj:{}},inR=d=>d>=r[0]&&d<=r[1];db.progress.filter(p=>inR(p.date||'')).forEach(p=>{o.hours+=+p.hours||0;o.questions+=+p.questions||0;o.correct+=+p.correct||0;o.wrong+=+p.wrong||0;o.classes+=+p.classes||0;let k=p.subject||'Outros';if((+p.hours||0)>0)o.bySubj[k]=(o.bySubj[k]||0)+(+p.hours||0)});(db.studySessions||[]).filter(x=>inR(x.date||'')).forEach(x=>{o.hours+=+x.hours||0;let k=(x.checklistKey||'').split('|')[0]||x.subject||'Outros';o.bySubj[k]=(o.bySubj[k]||0)+(+x.hours||0)});o.hours+=hoursDeltaInRange(r[0],r[1]);db.topics.forEach(t=>(t.done||[]).forEach(d=>{if(inR(d))o.reviews++}));return o}
 const pctAcc=o=>o.correct+o.wrong?Math.round(o.correct/(o.correct+o.wrong)*100):0;
 function donut(o){let t=o.correct+o.wrong,p=pctAcc(o);return `<div class="pz-row"><div class="donut" style="background:${t?`conic-gradient(#22c58b 0 ${p}%,#ef5b6b ${p}% 100%)`:'var(--line)'}"><b>${t?p+'%':'—'}</b></div><div><div><span style="color:#22c58b">●</span> <b>${o.correct}</b> acertos</div><div><span style="color:#ef5b6b">●</span> <b>${o.wrong}</b> erros</div><div class="muted small">${o.questions} questões respondidas</div></div></div>`}
 function bars(entries,fmtv,max){max=max||Math.max(...entries.map(e=>e[1]),0.0001);return entries.map(([k,v,c])=>`<div class="pz-bar"><i>${esc(k)}</i><div><span style="width:${v/max*100}%;background:${c||subjectColor(k,'')}"></span></div><em>${fmtv(v)}</em></div>`).join('')||'<div class="empty">Sem dados.</div>'}
@@ -1192,7 +1492,7 @@ window.setStatMode=m=>{statMode=m;renderStatsPlus()};
 
 function dailyStudy(date){
  let hours=dailyHours(date),questions=0,correct=0,wrong=0;
- db.progress.filter(p=>p.date===date).forEach(p=>{questions+=(+p.questions||0);correct+=(+p.correct||0);wrong+=(+p.wrong||0)});
+ db.progress.filter(p=>p.date===date).forEach(p=>{questions+=(+p.questions||0);correct+=(+p.correct||0);wrong+=progressWrong(p)});
  return {hours,questions,correct,wrong};
 }
 window.editDailyHours=function(date){
