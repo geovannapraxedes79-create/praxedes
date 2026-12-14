@@ -905,6 +905,54 @@ body:not(.dark){color-scheme:light;
   .streak-card .sk-row strong{font-size:16px}
   .streak-card .sk-quote{margin-top:9px;padding:9px 11px;font-size:12.5px}
 }
+
+/* Cartão de sequência: faixa horizontal compacta em tablet/computador (celular fica como está) */
+@media (min-width:701px){
+  .streak-card{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"top goal" "week week" "msg msg" "quote quote";column-gap:24px;align-items:center;padding:14px 20px;border-radius:20px;margin-bottom:14px}
+  .streak-card .sk-top{grid-area:top;gap:12px}
+  .streak-card .sk-book{display:none}
+  .streak-card .sk-flame{width:40px;height:40px}
+  .streak-card .sk-title strong{font-size:26px;margin-top:2px}
+  .streak-card .sk-title small,.streak-card .sk-goal small{font-size:10px}
+  .streak-card .sk-week{grid-area:week;margin:10px 0 8px;padding:10px 0 0;gap:6px}
+  .streak-card .sk-dot{max-width:30px}
+  .streak-card .sk-day{gap:4px}
+  .streak-card .sk-day em{font-size:10.5px}
+  .streak-card .sk-goal{grid-area:goal}
+  .streak-card .sk-row{margin:2px 0 6px}
+  .streak-card .sk-row strong{font-size:15px}
+  .streak-card .sk-bar{height:8px}
+  .streak-card .sk-msg{grid-area:msg;margin:0;font-size:11.5px}
+  .streak-card .sk-quote{grid-area:quote;margin:8px 0 0;padding:8px 12px;font-size:12.5px}
+}
+@media (min-width:1001px){
+  .streak-card{grid-template-columns:auto minmax(250px,1.1fr) minmax(220px,1fr);grid-template-areas:"top week goal" "quote quote msg";column-gap:34px;padding:14px 22px}
+  .streak-card .sk-week{margin:0;padding:0;border-top:0}
+  .streak-card .sk-quote{margin-top:12px}
+  .streak-card .sk-msg{margin-top:12px}
+}
+
+/* Início: "Desempenho semanal" compacto em blocos com gráficos de anel (Estatísticas permanece igual) */
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pf-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:128px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),color-mix(in srgb,var(--text) 4%,transparent)}
+.pf-label{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pf-ring{position:relative;width:68px;height:68px;flex:none;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 35%,transparent))}
+.pf-ring svg{width:100%;height:100%;display:block}
+.pf-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.pf-num{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.5px}
+.pf-foot{font-size:11.5px;color:var(--muted);line-height:1.35;min-width:0}
+.pf-foot b{color:var(--text)}
+.pf-bar{height:6px;border-radius:99px;margin-bottom:6px;background:color-mix(in srgb,var(--text) 9%,transparent);overflow:hidden}
+.pf-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2),var(--accent-soft));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 50%,transparent)}
+.pf-rev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){
+  .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .pf-tile{min-height:116px;padding:10px 11px;border-radius:16px}
+  .pf-ring{width:58px;height:58px}
+  .pf-ring b{font-size:13px}
+  .pf-num{font-size:28px}
+  .pf-foot{font-size:11px}
+}
 </style><script>(function(){var o=Storage.prototype.setItem;window.__pzOrig=function(k,v){o.call(localStorage,k,v)};Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(k==='assaad_v1'){o.call(this,'pz_dirty','1');if(window.__pzDirty)window.__pzDirty()}};try{if(localStorage.getItem('pz_session')||localStorage.getItem('pz_local_only'))document.documentElement.classList.add('pz-authed')}catch(e){}})();</script></head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -1131,7 +1179,15 @@ function bars(entries,fmtv,max){max=max||Math.max(...entries.map(e=>e[1]),0.0001
 function ckBySubject(){return Object.entries(ENEM_CHECKLIST).map(([a,secs])=>{let d=secs.filter(s=>db.checklist[a+'|'+s.title]).length;return[a,secs.length?d/secs.length*100:0,subjectColor(a,''),d,secs.length]})}
 function evoHtml(){let out=[];for(let i=-7;i<=0;i++){let a=agg(rangeOf('week',i));out.push([fmt(wkStart(i)).slice(0,5),pctAcc(a),a.hours])}return `<div class="pz-evo">${out.map(([l,p,h])=>`<div title="${h.toFixed(1)}h"><span style="height:${p}px"></span>${p}%<br>${l}</div>`).join('')}</div><div class="muted small" style="margin-top:6px">% de acertos por semana (últimas 8 semanas)</div>`}
 function renderDashPlus(){let r=rangeOf('week',dashOff),o=agg(r),ck=ckBySubject(),tot=ck.reduce((n,x)=>n+x[4],0),dn=ck.reduce((n,x)=>n+x[3],0),rev=db.topics.filter(t=>t.next).sort((a,b)=>a.next.localeCompare(b.next)).slice(0,4);
-$('#dashPlus').innerHTML=`<div class="card" style="margin-bottom:16px"><div class="review-heading"><h2 class="section-title">Desempenho semanal</h2><div class="actions"><button class="btn secondary small" onclick="dashOff--;renderDashPlus()">‹</button><span class="small muted">${fmt(r[0])} — ${fmt(r[1])}</span><button class="btn secondary small" onclick="dashOff++;renderDashPlus()">›</button><button class="btn secondary small" onclick="dashOff=0;renderDashPlus()">Hoje</button></div></div><div class="pz-row" style="justify-content:space-between">${donut(o)}<div><div class="stat-label">Horas na semana</div><div class="stat-value">${fh(o.hours)}</div></div><div><div class="stat-label">Checklist</div><div class="stat-value">${tot?Math.round(dn/tot*100):0}%</div><div class="small muted">${dn} concluídos · ${tot-dn} pendentes</div></div><div><div class="stat-label">Próximas revisões</div>${rev.map(t=>`<div class="small">${fmt(t.next)} · ${esc(t.title)}</div>`).join('')||'<div class="small muted">Nenhuma</div>'}</div></div><h3 class="section-title" style="margin-top:16px">Progresso por matéria (checklist)</h3>${bars(ck.map(x=>[x[0],x[1],x[2]]),v=>Math.round(v)+'%',100)}</div>`}
+const pfRing=(pct,id,c1,c2,track,center)=>{const C=2*Math.PI*29,p=Math.max(0,Math.min(100,pct));return `<div class="pf-ring"><svg viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${c1}"/><stop offset="1" style="stop-color:${c2}"/></linearGradient></defs><circle cx="36" cy="36" r="29" fill="none" stroke="${track}" stroke-width="8"/>${p>0?`<circle cx="36" cy="36" r="29" fill="none" stroke="url(#${id})" stroke-width="8" stroke-linecap="${p>=100?'butt':'round'}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-p/100)).toFixed(2)}" transform="rotate(-90 36 36)"/>`:''}</svg><b>${center}</b></div>`};
+const wg=+((db.goals&&db.goals.weekly&&db.goals.weekly.hours)||0),hp=wg>0?Math.min(100,Math.round(o.hours/wg*100)):0,acc=pctAcc(o),qt=o.correct+o.wrong,ckp=tot?Math.round(dn/tot*100):0;
+$('#dashPlus').innerHTML=`<div class="card pf-card" style="margin-bottom:16px"><div class="review-heading"><h2 class="section-title">Desempenho semanal</h2><div class="actions"><button class="btn secondary small" onclick="dashOff--;renderDashPlus()">‹</button><span class="small muted">${fmt(r[0])} — ${fmt(r[1])}</span><button class="btn secondary small" onclick="dashOff++;renderDashPlus()">›</button><button class="btn secondary small" onclick="dashOff=0;renderDashPlus()">Hoje</button></div></div>
+<div class="pf-grid">
+ <div class="pf-tile"><div class="pf-label">Acertos</div>${pfRing(acc,'pfA','#22c58b','#7af0c4',qt?'color-mix(in srgb,#ef5b6b 45%,transparent)':'color-mix(in srgb,var(--text) 14%,transparent)',qt?acc+'%':'—')}<div class="pf-foot"><span style="color:#22c58b">●</span> <b>${o.correct}</b> acertos · <span style="color:#ef5b6b">●</span> <b>${o.wrong}</b> erros</div></div>
+ <div class="pf-tile"><div class="pf-label">Horas na semana</div><div class="pf-num">${fh(o.hours)}</div><div class="pf-foot">${wg>0?`<div class="pf-bar"><i style="width:${hp}%"></i></div>${hp}% da meta de ${fh(wg)}`:'Sem meta semanal'}</div></div>
+ <div class="pf-tile"><div class="pf-label">Checklist</div>${pfRing(ckp,'pfC','var(--accent-2)','var(--accent-soft)','color-mix(in srgb,var(--text) 14%,transparent)',ckp+'%')}<div class="pf-foot"><b>${dn}</b> concluídos · <b>${tot-dn}</b> pendentes</div></div>
+ <div class="pf-tile"><div class="pf-label">Próximas revisões</div><div class="pf-num">${rev.length}</div><div class="pf-foot">${rev.slice(0,2).map(t=>`<div class="pf-rev">${fmt(t.next)} · ${esc(t.title)}</div>`).join('')||'Nenhuma pendente'}</div></div>
+</div></div>`}
 window.setStatMode=m=>{statMode=m;renderStatsPlus()};
 
 function dailyStudy(date){
