@@ -1474,6 +1474,73 @@ body:not(.dark) .ic-sun{display:none}
 }
 @media(prefers-reduced-motion:reduce){.fx-enter *{animation:none!important}}
 </style>
+<style id="pzRegistro">
+.reg-card{position:relative;overflow:hidden;padding:18px 20px 20px}
+.reg-card:before{content:"";position:absolute;right:-110px;top:-90px;width:460px;height:280px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 20%,transparent),transparent);pointer-events:none}
+.reg-card>*{position:relative}
+.reg-tabs{display:flex;width:max-content;max-width:100%;margin:0 auto 14px;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel-2)}
+.reg-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 22px;border-radius:999px;background:transparent;color:var(--text);font-weight:600;font-size:14px;transition:background .2s,box-shadow .2s,color .2s,transform .15s}
+.reg-tab svg{width:18px;height:18px;flex:none}
+.reg-tab.on{background:var(--btn-grad);color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+.reg-tab:active{transform:scale(.97)}
+.reg-live{position:absolute;top:7px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--accent-soft);box-shadow:0 0 8px var(--accent);animation:regPulse 1.6s ease-in-out infinite}
+.reg-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.reg-ico{flex:none;width:52px;height:52px;border-radius:15px;border:1px solid var(--line-2);background:linear-gradient(145deg,var(--soft),var(--panel-2));display:grid;place-items:center;color:var(--accent-text);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+.reg-ico svg{width:28px;height:28px}
+.reg-head h2{margin:0;font-size:22px;letter-spacing:-.4px}.reg-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.reg-f{display:grid;gap:5px;min-width:0;align-content:start}.reg-f.full{grid-column:1/-1}
+.reg-f label,.reg-lab label{font-size:13px;font-weight:700;color:var(--text)}
+.reg-lab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reg-err{font-size:11px;font-weight:700;color:var(--muted);padding:1px 9px;border:1px solid var(--line);border-radius:999px}.reg-err b{color:var(--accent-text)}
+.reg-in{position:relative;display:flex;align-items:center;min-width:0}
+.reg-in .lead{position:absolute;left:12px;width:18px;height:18px;color:var(--accent-text);pointer-events:none}
+.reg-in input,.reg-in select,.reg-in textarea,.tm-m input,.tm-m textarea{width:100%;min-width:0;min-height:42px;padding:0 12px 0 40px;border-radius:12px;border:1px solid var(--line-2);background:var(--input);color:var(--text);outline:0;transition:border-color .2s,box-shadow .2s}
+.reg-in.plain select{padding-left:12px}
+.reg-in select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer}
+.reg-in.sel:after{content:"";position:absolute;right:14px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);pointer-events:none}
+.reg-in select:disabled,.tm-b:disabled,.reg-btn:disabled{opacity:.5;cursor:not-allowed}
+.reg-in.ta textarea{min-height:68px;padding:10px 12px 10px 40px;resize:vertical}.reg-in.ta .lead{top:12px}
+.reg-in input:focus,.reg-in select:focus,.reg-in textarea:focus,.tm-m input:focus,.tm-m textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+.reg-dur{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}.reg-dur b{color:var(--muted);font-size:13px}
+.reg-actions{display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.reg-btn{flex:1 1 220px;min-height:46px;border-radius:14px!important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s,transform .15s,box-shadow .2s}
+.reg-btn svg{width:18px;height:18px}.reg-btn:active:not(:disabled){transform:scale(.985)}
+.reg-btn.pulse{animation:regGlow 2s ease-in-out infinite}
+.tm-top{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.tm-sel{display:grid;gap:12px}
+.tm-display{position:relative;border:1px solid var(--line-2);border-radius:22px;padding:14px 14px 14px;text-align:center;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 15%,var(--panel-2)),var(--panel-2) 72%);transition:box-shadow .3s,border-color .3s}
+.tm-display[data-state=running]{border-color:var(--accent);box-shadow:0 0 28px color-mix(in srgb,var(--accent) 28%,transparent)}
+.tm-st{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2)}
+.tm-st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+[data-state=running] .tm-st i{background:var(--accent-soft);box-shadow:0 0 8px var(--accent);animation:regPulse 1.4s ease-in-out infinite}
+[data-state=paused] .tm-st i{background:var(--orange)}[data-state=finished] .tm-st i{background:var(--green)}
+.tm-arc{display:block;margin:0 auto -4px;width:min(290px,72%);height:auto}.tm-arc path{fill:none;stroke-linecap:round;stroke-width:5}
+.tm-arc .bg{stroke:color-mix(in srgb,var(--accent) 20%,transparent)}.tm-arc .fg{stroke:var(--accent);filter:drop-shadow(0 0 6px var(--accent));transition:stroke-dashoffset .3s linear}
+.tm-digits{display:flex;justify-content:center;align-items:center;font-size:clamp(40px,9.5vw,76px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--text);text-shadow:0 0 24px color-mix(in srgb,var(--accent) 55%,transparent)}
+.tm-d{display:inline-block;width:.64em;text-align:center}.tm-c{display:inline-block;width:.34em;text-align:center}
+[data-state=running] .tm-c{animation:regBlink 1s ease-in-out infinite}
+.tm-ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tm-b{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 8px;border-radius:999px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--text);font-weight:700;font-size:14px;transition:background .2s,box-shadow .2s,transform .15s,border-color .2s;touch-action:manipulation}
+.tm-b svg{width:17px;height:17px;flex:none}
+.tm-b.pri{background:var(--btn-grad);border-color:transparent;color:#fff;box-shadow:var(--btn-shadow),0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.tm-b:active:not(:disabled){transform:scale(.96)}
+.tm-total{margin-top:10px;font-size:13px;color:var(--muted)}.tm-total b{color:var(--text)}
+.tm-msg{margin-top:10px;font-size:13px;font-weight:600;color:var(--danger-text);background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:10px;padding:7px 10px}
+.tm-sec{margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.tm-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tm-m{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;padding:9px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);font-size:12.5px;font-weight:600;color:var(--muted);transition:transform .2s,border-color .2s}
+.tm-m .ti{width:18px;height:18px;color:var(--accent-text)}.tm-m input,.tm-m textarea{grid-column:1/-1;min-height:38px;padding:0 10px;color:var(--text)}
+.tm-obs{margin-top:10px}.tm-obs textarea{min-height:58px;padding:8px 10px;resize:vertical}
+.tm-link{background:none;color:var(--muted);font-size:13px;font-weight:600;padding:8px 10px;text-decoration:underline}
+.reg-badge{font-size:11px;font-weight:700;color:var(--accent-text);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;background:var(--soft)}
+@media(hover:hover){.reg-tab:not(.on):hover{background:var(--soft)}.tm-m:hover,.tm-display:hover{transform:translateY(-2px);border-color:var(--line-2)}.tm-b:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}.reg-btn:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 38%,transparent)}}
+@keyframes regPulse{50%{opacity:.4}}@keyframes regBlink{50%{opacity:.35}}@keyframes regGlow{50%{box-shadow:0 0 26px color-mix(in srgb,var(--accent) 55%,transparent)}}
+@media(max-width:900px){.tm-top{grid-template-columns:1fr}.tm-sel{grid-template-columns:1fr 1fr}.tm-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.reg-card{padding:14px!important}.reg-tabs{width:100%}.reg-tab{flex:1;padding:0 8px}.reg-grid{gap:10px}.reg-f.w{grid-column:1/-1}.reg-head h2{font-size:19px}.tm-sel{grid-template-columns:1fr}.tm-ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}.reg-in input,.reg-in select,.reg-in textarea,.tm-m input,.tm-m textarea,.tm-m textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.reg-live,.tm-c,.tm-st i,.reg-btn.pulse{animation:none!important}.tm-arc .fg{transition:none}}
+</style>
+
 </head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -1509,21 +1576,50 @@ body:not(.dark) .ic-sun{display:none}
 </section>
 <section class="view" id="metas"><div class="card"><h2 class="section-title">Minha rotina de estudos</h2><p class="muted small">Defina objetivos realistas. Os resultados são atualizados a partir dos registros e atividades concluídas.</p><div id="goalEditor"></div></div><div class="grid two" style="margin-top:16px"><div class="card"><h2 class="section-title"><span id="projTitle">Projeção mensal</span></h2><div id="projection"></div></div><div class="card"><h2 class="section-title">Como estou avançando</h2><div id="goalProgress"></div></div></div></section>
 <section class="view" id="registro">
-<div class="card progress-entry-card">
-  <h2 class="section-title">Registrar meu progresso</h2>
-  <p class="muted small" style="margin-top:-5px">Registre cada matéria como uma sessão individual de estudo.</p>
-  <form id="progressForm" class="formgrid progress-form">
-    <div class="field full"><label>Matéria estudada <span aria-hidden="true">*</span></label><select name="subject" required><option value="">Selecione a matéria</option></select></div>
-    <div class="field"><label>Data</label><input type="date" name="date" required></div>
-    <div class="field"><label>Horas estudadas</label><div class="progress-duration"><input type="number" name="hours" min="0" max="24" step="1" value="0" aria-label="Horas"><span>h</span><input type="number" name="minutes" min="0" max="59" step="1" value="0" aria-label="Minutos"><span>min</span></div></div>
-    <div class="field"><label>Questões resolvidas</label><input type="number" name="questions" min="0" step="1" value="0"></div>
-    <div class="field"><label>Acertos</label><input type="number" name="correct" min="0" step="1" value="0"></div>
-    <div class="field"><label>Erros (calculados automaticamente)</label><div class="progress-auto-errors" id="progressAutoErrors" aria-live="polite">0</div></div>
-    <div class="field"><label>Aulas concluídas</label><input type="number" name="classes" min="0" step="1" value="0"></div>
-    <div class="field"><label>Flashcards revisados</label><input type="number" name="cards" min="0" step="1" value="0"></div>
-    <div class="field full"><label>Observações</label><textarea name="notes" placeholder="O que você estudou nesta sessão?"></textarea></div>
-    <div class="field full"><button class="btn" type="submit">Salvar sessão de estudo</button></div>
-  </form>
+<div class="card progress-entry-card reg-card" id="regCard">
+  <div class="reg-tabs" role="tablist" aria-label="Modalidade de registro">
+    <button type="button" class="reg-tab on" role="tab" aria-selected="true" aria-controls="regPanelManual" data-tab="manual"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registro Manual</span></button>
+    <button type="button" class="reg-tab" role="tab" aria-selected="false" aria-controls="regPanelTimer" data-tab="timer"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6M18.5 6.3l1.2-1.2"/></svg><span>Cronômetro</span><i class="reg-live" id="regLive" hidden></i></button>
+  </div>
+  <div id="regPanelManual" role="tabpanel">
+    <div class="reg-head"><div class="reg-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="m8.5 12.3 2.5 2.5 4.5-5"/></svg></div><div><h2>Registro Manual</h2><p>Preencha os dados da sua sessão de estudos.</p></div></div>
+    <form id="progressForm" class="reg-grid">
+      <div class="reg-f w"><label>Matéria</label><div class="reg-in sel"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/></svg><select name="subject" required><option value="">Selecione a matéria</option></select></div></div>
+      <div class="reg-f w"><label>Conteúdo</label><div class="reg-in sel"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v13"/></svg><select name="content"><option value="">Sem conteúdo específico</option></select></div></div>
+      <div class="reg-f w"><label>Data da sessão</label><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" name="date" required></div></div>
+      <div class="reg-f w"><label>Horas estudadas</label><div class="reg-dur"><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><input type="number" name="hours" min="0" max="24" step="1" value="0" aria-label="Horas"></div><b>h</b><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><input type="number" name="minutes" min="0" max="59" step="1" value="0" aria-label="Minutos"></div><b>min</b></div></div>
+      <div class="reg-f"><label>Questões resolvidas</label><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 16.8h.01"/></svg><input type="number" name="questions" min="0" step="1" value="0"></div></div>
+      <div class="reg-f"><div class="reg-lab"><label>Acertos</label><span class="reg-err" aria-live="polite">Erros: <b id="progressAutoErrors">0</b></span></div><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><input type="number" name="correct" min="0" step="1" value="0"></div></div>
+      <div class="reg-f"><label>Aulas concluídas</label><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z"/><path d="M6.5 11.5v4.2c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.2M21.5 9.5v5"/></svg><input type="number" name="classes" min="0" step="1" value="0"></div></div>
+      <div class="reg-f"><label>Flashcards revisados</label><div class="reg-in"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="12" rx="2.5"/><path d="M7.5 7.5V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-1"/></svg><input type="number" name="cards" min="0" step="1" value="0"></div></div>
+      <div class="reg-f full"><label>Observações <span class="muted">(opcional)</span></label><div class="reg-in ta"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-9l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5Z"/><path d="M8.5 10h7M8.5 13h4"/></svg><textarea name="notes" placeholder="Ex: exercícios, dúvidas, tópico estudado..."></textarea></div></div>
+      <div class="reg-f full reg-actions"><button class="btn reg-btn" type="submit"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span id="regSaveLabel">Salvar sessão de estudos</span></button><button class="btn secondary reg-btn" type="button" id="regCancelEdit" hidden>Cancelar edição</button></div>
+    </form>
+  </div>
+  <div id="regPanelTimer" role="tabpanel" hidden>
+    <div class="tm-top">
+      <div class="tm-left">
+        <div class="reg-head"><div class="reg-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6M18.5 6.3l1.2-1.2"/></svg></div><div><h2>Cronômetro</h2><p>Controle seu tempo de estudo com precisão.</p></div></div>
+        <div class="tm-sel"><div class="reg-f"><label for="tmSubject">Matéria</label><div class="reg-in sel plain"><select id="tmSubject"></select></div></div><div class="reg-f"><label for="tmContent">Conteúdo</label><div class="reg-in sel plain"><select id="tmContent"></select></div></div></div>
+      </div>
+      <div class="tm-display" id="tmBox" data-state="idle">
+        <span class="tm-st"><i></i><span id="tmStatus">Pronto</span></span>
+        <svg class="tm-arc" viewBox="0 0 300 92" aria-hidden="true"><path class="bg" d="M34 86A128 128 0 0 1 266 86"/><path class="fg" id="tmArc" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M34 86A128 128 0 0 1 266 86"/><svg x="136" y="42" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6M18.5 6.3l1.2-1.2"/></svg></svg>
+        <div class="tm-digits" id="tmDigits" role="timer" aria-label="Tempo da sessão"><span class="tm-d">0</span><span class="tm-d">0</span><span class="tm-c">:</span><span class="tm-d">0</span><span class="tm-d">0</span><span class="tm-c">:</span><span class="tm-d">0</span><span class="tm-d">0</span></div>
+        <div class="tm-ctrl"><button type="button" class="tm-b" id="tm_start"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></svg><span>Iniciar</span></button><button type="button" class="tm-b" id="tm_pause" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/></svg><span>Pausar</span></button><button type="button" class="tm-b" id="tm_resume" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/></svg><span>Continuar</span></button><button type="button" class="tm-b" id="tm_finish" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5h12l-2 4 2 4H5"/></svg><span>Finalizar</span></button></div>
+        <div class="tm-total" id="tmTotal" hidden></div><div class="tm-msg" id="tmMsg" role="alert" hidden></div>
+      </div>
+    </div>
+    <h3 class="tm-sec">Registrar informações da sessão <span class="muted">(opcional)</span></h3>
+    <div class="tm-mini">
+      <label class="tm-m"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 16.8h.01"/></svg><span>Questões resolvidas</span><input id="tmQ" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+      <label class="tm-m"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>Acertos</span><input id="tmC" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+      <label class="tm-m"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v13"/></svg><span>Aulas concluídas</span><input id="tmCl" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+      <label class="tm-m"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="12" rx="2.5"/><path d="M7.5 7.5V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-1"/></svg><span>Flashcards revisados</span><input id="tmCd" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+    </div>
+    <label class="tm-m tm-obs"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-9l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5Z"/><path d="M8.5 10h7M8.5 13h4"/></svg><span>Observações</span><textarea id="tmN" placeholder="Ex: exercícios, dúvidas, tópico estudado..."></textarea></label>
+    <div class="reg-actions"><button class="btn reg-btn" type="button" id="tmSave" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>Finalizar sessão e salvar no histórico</span></button><button class="tm-link" type="button" id="tmDiscard" hidden>Descartar sessão</button></div>
+  </div>
 </div>
 <div class="card progress-history-card" style="margin-top:16px">
   <div class="progress-history-heading"><div><h2 class="section-title">Histórico de registros</h2><p class="muted small">Suas sessões organizadas por dia.</p></div></div>
@@ -1664,12 +1760,14 @@ function formatStudyDuration(hours){
  return fmtHM(hours);
 }
 function progressDateLabel(date){return date?fmt(date):'Data não informada'}
-function resetProgressForm(){const f=$('#progressForm');f.reset();f.elements.date.value=dateISO();f.elements.hours.value=0;f.elements.minutes.value=0;f.dataset.editing='';fillProgressSubjects('');updateProgressErrors()}
+function resetProgressForm(){const f=$('#progressForm');f.reset();f.elements.date.value=dateISO();f.elements.hours.value=0;f.elements.minutes.value=0;f.dataset.editing='';fillProgressSubjects('');updateProgressErrors();$('#regSaveLabel').textContent='Salvar sessão de estudos';$('#regCancelEdit').hidden=true;if(window.regRefresh)regRefresh()}
 function editProgressRecord(id){
  const p=db.progress.find(x=>x.id===id);if(!p)return;
+ regTab('manual');
  const f=$('#progressForm');fillProgressSubjects(p.subject||'');
  const totalMinutes=Math.round(progressDuration(p)*60);
  f.elements.subject.value=p.subject||'';
+ regFillContent(f.elements.content,p.subject||'','Sem conteúdo específico',regValueFromRecord(p));
  f.elements.date.value=p.date||dateISO();
  f.elements.hours.value=Math.floor(totalMinutes/60);
  f.elements.minutes.value=totalMinutes%60;
@@ -1677,7 +1775,7 @@ function editProgressRecord(id){
  updateProgressErrors();
  f.elements.notes.value=p.notes||'';
  f.dataset.editing=id;
- f.querySelector('button[type="submit"]').textContent='Salvar alterações';
+ $('#regSaveLabel').textContent='Salvar alterações';$('#regCancelEdit').hidden=false;
  f.scrollIntoView({behavior:'smooth',block:'start'});
 }
 fillProgressSubjects('');
@@ -1698,14 +1796,14 @@ $('#progressForm').onsubmit=e=>{
  if([questions,correct,wrong,classes,cards].some(n=>!Number.isInteger(n)||n<0)){alert('As quantidades devem ser números inteiros iguais ou maiores que zero.');return}
  if(correct>questions){alert('O número de acertos não pode ser maior que o total de questões.');return}
  if(duration===0&&questions===0&&classes===0&&cards===0){alert('Este registro está vazio. Informe tempo estudado ou alguma atividade realizada.');return}
- const record={date:o.date,subject:o.subject,hours:Math.round(duration*100)/100,questions,correct,wrong,classes,cards,notes:(o.notes||'').trim()};
+ const record={date:o.date,subject:o.subject,hours:Math.round(duration*100)/100,questions,correct,wrong,classes,cards,notes:(o.notes||'').trim(),...regContentMeta(o.subject,o.content)};
  const editing=f.dataset.editing;
  if(editing){const old=db.progress.find(p=>p.id===editing);if(old)Object.assign(old,record)}
  else db.progress.push({...record,id:crypto.randomUUID()});
  resetProgressForm();save();
 };
 function renderProgress(){
- fillProgressSubjects($('#progressForm')?.elements.subject.value||'');
+ fillProgressSubjects($('#progressForm')?.elements.subject.value||'');if(window.regRefresh)regRefresh();
  const rows=(db.progress||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  if(!rows.length){$('#progressHistory').innerHTML='<div class="empty">Seus registros aparecerão aqui.</div>';return}
  const groups={};rows.forEach(p=>{const key=p.date||'sem-data';(groups[key]||(groups[key]=[])).push(p)});
@@ -1715,12 +1813,93 @@ function renderProgress(){
    return `<details class="progress-day" ${index===0?'open':''}><summary><div class="progress-day-main"><div class="progress-day-title">${date==='sem-data'?'Data não informada':esc(progressDateLabel(date))}</div><div class="progress-day-stats"><span>${formatStudyDuration(total.hours)}</span><span>${total.questions} questões</span><span>${total.correct} acertos</span><span>${total.subjects.size} matérias</span></div></div></summary><div class="progress-day-body">${items.map(p=>{
      const legacy=!p.subject;
      const detail=[formatStudyDuration(progressDuration(p)),`${Number(p.questions)||0} questões`,`${Number(p.correct)||0} acertos`,`${progressWrong(p)} erros`,`${Number(p.classes)||0} aulas`,`${Number(p.cards)||0} flashcards`].join(' · ');
-     return `<div class="progress-session ${legacy?'progress-legacy':''}"><div class="progress-session-main"><div class="progress-session-subject"><span class="progress-subject-dot"></span>${esc(p.subject||'Registro antigo · sem matéria')}</div><div class="progress-session-detail">${detail}${p.notes?' · '+esc(p.notes):''}${p.source?' · Origem: cronograma':''}</div></div><div class="progress-session-actions"><button class="btn secondary small" type="button" onclick="editProgressRecord('${p.id}')">Editar</button><button class="btn danger small" type="button" onclick="deleteProgress('${p.id}')">Excluir</button></div></div>`;
+     return `<div class="progress-session ${legacy?'progress-legacy':''}"><div class="progress-session-main"><div class="progress-session-subject"><span class="progress-subject-dot"></span>${esc(p.subject||'Registro antigo · sem matéria')}${p.mode==='cronometro'?'<span class="reg-badge">⏱ Cronômetro</span>':''}</div><div class="progress-session-detail">${p.content?esc(p.content)+' · ':''}${detail}${p.notes?' · '+esc(p.notes):''}${p.source?' · Origem: cronograma':''}</div></div><div class="progress-session-actions"><button class="btn secondary small" type="button" onclick="editProgressRecord('${p.id}')">Editar</button><button class="btn danger small" type="button" onclick="deleteProgress('${p.id}')">Excluir</button></div></div>`;
    }).join('')}</div></details>`;
  }).join('');
 }
 window.editProgressRecord=editProgressRecord;
 window.deleteProgress=id=>{if(confirm('Excluir somente esta sessão de estudo?')){db.progress=db.progress.filter(p=>p.id!==id);save()}};
+/* ===== Registro: seletor Manual/Cronômetro e cronômetro por timestamps ===== */
+window.linkedStudy=()=>(db.studySessions||[]).concat((db.progress||[]).filter(p=>p.checklistKey));
+(function(){
+const K='praxedes_timer_v1',TB='praxedes_reg_tab',G=id=>document.getElementById(id);
+const L={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const load=()=>{try{const s=JSON.parse(L.g(K)||'null');return s&&['running','paused','finished'].includes(s.status)?s:null}catch(e){return null}};
+const store=s=>s?L.s(K,JSON.stringify(s)):L.d(K);
+const el=s=>s?(s.accMs||0)+(s.status==='running'?Math.max(0,Date.now()-s.startedAt):0):0;
+const p2=n=>String(n).padStart(2,'0');
+const clock=ms=>{const t=Math.floor(ms/1000);return p2(Math.min(99,Math.floor(t/3600)))+p2(Math.floor(t%3600/60))+p2(t%60)};
+const long=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60);return (h?h+'h ':'')+(h||m?m+'min ':'')+t%60+'s'};
+function opts(sub,ph){let h='<option value="">'+esc(ph)+'</option>';if(!sub)return h;let s;try{s=ENEM_CHECKLIST[sub]}catch(e){}h+='<option value="__geral">Conteúdo geral</option>';(s||[]).forEach(x=>{h+='<optgroup label="'+esc(x.title)+'"><option value="'+esc(x.title)+'||">Todo o título</option>'+(x.topics||[]).map(t=>'<option value="'+esc(x.title+'||'+t)+'">'+esc(t)+'</option>').join('')+'</optgroup>'});return h}
+function fill(sel,sub,ph,val){if(!sel)return;sel.innerHTML=opts(sub,ph);sel.value=val&&[...sel.options].some(o=>o.value===val)?val:'';sel.disabled=!sub}
+function meta(sub,v){if(!v)return{content:'',checklistKey:'',checklistSubtopic:''};if(v==='__geral')return{content:'Conteúdo geral',checklistKey:'',checklistSubtopic:''};const i=v.indexOf('||'),sec=v.slice(0,i),top=v.slice(i+2);return{content:top||sec,checklistKey:sub+'|'+sec,checklistSubtopic:top}}
+function fromRec(p){if(p.checklistKey)return p.checklistKey.split('|').slice(1).join('|')+'||'+(p.checklistSubtopic||'');return p.content?'__geral':''}
+const rd=()=>({q:G('tmQ').value,c:G('tmC').value,cl:G('tmCl').value,cd:G('tmCd').value,n:G('tmN').value});
+const wr=f=>{f=f||{};G('tmQ').value=f.q||0;G('tmC').value=f.c||0;G('tmCl').value=f.cl||0;G('tmCd').value=f.cd||0;G('tmN').value=f.n||''};
+function msg(t){const e=G('tmMsg');e.textContent=t||'';e.hidden=!t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>msg(''),5000)}
+function refresh(){
+ const st=load(),m=G('progressForm'),ts=G('tmSubject');if(!m||!ts)return;
+ fill(m.elements.content,m.elements.subject.value,'Sem conteúdo específico',m.elements.content.value);
+ const cur=st?st.subject:ts.value;
+ ts.innerHTML='<option value="">Selecione a matéria</option>'+subjectsOptions();
+ if(cur&&![...ts.options].some(o=>o.value===cur))ts.add(new Option(cur,cur));
+ ts.value=cur||'';
+ fill(G('tmContent'),ts.value,'Selecione o conteúdo',st?st.content:G('tmContent').value);
+ ts.disabled=!!st;if(st)G('tmContent').disabled=true;
+}
+let lastC='',iv=null;
+function render(){
+ const st=load(),s=st?st.status:'idle',ms=el(st),c=clock(ms);
+ if(c!==lastC){lastC=c;const d=G('tmDigits').querySelectorAll('.tm-d');[...c].forEach((x,i)=>d[i].textContent=x)}
+ G('tmArc').style.strokeDashoffset=100-(ms%60000)/600;
+ G('tmBox').dataset.state=s;
+ G('tmStatus').textContent={idle:'Pronto',running:'Em andamento',paused:'Pausado',finished:'Finalizado'}[s];
+ const on={start:s==='idle',pause:s==='running',resume:s==='paused',finish:s==='running'||s==='paused'};
+ ['start','pause','resume','finish'].forEach(k=>{const b=G('tm_'+k);b.disabled=!on[k];b.classList.toggle('pri',on[k]&&k!=='finish')});
+ G('tmSave').disabled=s==='idle';G('tmSave').classList.toggle('pulse',s==='finished');G('tmDiscard').hidden=s==='idle';
+ const t=G('tmTotal');t.hidden=s!=='finished';if(s==='finished')t.innerHTML='Tempo total da sessão: <b>'+long(ms)+'</b>';
+ G('regLive').hidden=s==='idle';
+ if(s==='running'&&!iv)iv=setInterval(render,250);if(s!=='running'&&iv){clearInterval(iv);iv=null}
+}
+function tab(t){const tm=t==='timer';G('regPanelManual').hidden=tm;G('regPanelTimer').hidden=!tm;document.querySelectorAll('.reg-tab').forEach(b=>{const o=b.dataset.tab===t;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});L.s(TB,t);if(tm)render()}
+function clearUI(){G('tmSubject').value='';G('tmSubject').disabled=false;fill(G('tmContent'),'','Selecione o conteúdo');wr(null)}
+function save1(){
+ let st=load();if(!st)return;
+ if(st.status==='running'){st.accMs=el(st);st.startedAt=null;st.status='finished';store(st)}
+ const ms=st.accMs||0,f=rd(),q=+f.q||0,c=+f.c||0,cl=+f.cl||0,cd=+f.cd||0;
+ if([q,c,cl,cd].some(n=>!Number.isInteger(n)||n<0)){msg('As quantidades devem ser números inteiros iguais ou maiores que zero.');render();return}
+ if(c>q){msg('O número de acertos não pode ser maior que o total de questões.');render();return}
+ if(ms<1000){msg('Nenhum tempo foi contabilizado nesta sessão.');render();return}
+ if(ms<60000&&!confirm('A sessão tem menos de 1 minuto. Deseja salvar mesmo assim?')){render();return}
+ store(null);
+ if(!db.progress.some(p=>p.sessionId===st.id))db.progress.push({id:crypto.randomUUID(),sessionId:st.id,mode:'cronometro',date:st.date||dateISO(),subject:st.subject,hours:Math.round(ms/3600000*10000)/10000,questions:q,correct:c,wrong:Math.max(0,q-c),classes:cl,cards:cd,notes:(f.n||'').trim(),...meta(st.subject,st.content)});
+ clearUI();render();save();
+}
+function upd(fn){const st=load();if(st&&fn(st)!==false){store(st)}render()}
+G('tm_start').onclick=()=>{
+ if(load())return;const sub=G('tmSubject').value,con=G('tmContent').value;
+ if(!sub||!con){msg('Selecione a matéria e o conteúdo para iniciar.');(sub?G('tmContent'):G('tmSubject')).focus();return}
+ msg('');store({id:crypto.randomUUID(),status:'running',accMs:0,startedAt:Date.now(),date:dateISO(),subject:sub,content:con,fields:rd()});
+ refresh();render();
+};
+G('tm_pause').onclick=()=>upd(s=>{if(s.status!=='running')return false;s.accMs=el(s);s.startedAt=null;s.status='paused'});
+G('tm_resume').onclick=()=>upd(s=>{if(s.status!=='paused')return false;s.startedAt=Date.now();s.status='running'});
+G('tm_finish').onclick=()=>upd(s=>{if(s.status==='finished')return false;s.accMs=el(s);s.startedAt=null;s.status='finished'});
+G('tmSave').onclick=save1;
+G('tmDiscard').onclick=()=>{if(confirm('Descartar esta sessão? O tempo não será registrado.')){store(null);clearUI();render()}};
+document.querySelectorAll('.reg-tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const mf=G('progressForm');
+mf.elements.subject.addEventListener('change',()=>fill(mf.elements.content,mf.elements.subject.value,'Sem conteúdo específico'));
+G('tmSubject').addEventListener('change',()=>fill(G('tmContent'),G('tmSubject').value,'Selecione o conteúdo'));
+G('regCancelEdit').onclick=()=>resetProgressForm();
+['tmQ','tmC','tmCl','tmCd','tmN'].forEach(i=>G(i).addEventListener('input',()=>{const st=load();if(st){st.fields=rd();store(st)}}));
+window.addEventListener('storage',e=>{if(e.key===K){const st=load();refresh();wr(st?st.fields:null);render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+['pageshow','focus'].forEach(ev=>window.addEventListener(ev,render));
+Object.assign(window,{regRefresh:refresh,regTab:tab,regFillContent:fill,regContentMeta:meta,regValueFromRecord:fromRec});
+setTimeout(()=>{refresh();const st=load();if(st)wr(st.fields);tab(st?'timer':(L.g(TB)||'manual'));render()},0);
+})();
+
 
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('assaad_images',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>{imagesDB=r.result;res()};r.onerror=()=>rej(r.error)})}
 function imagePut(id,blob){return new Promise((res,rej)=>{let t=imagesDB.transaction('images','readwrite');t.objectStore('images').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
@@ -1736,9 +1915,9 @@ window.finishReview=(id,correct)=>{let x=db.errors.find(e=>e.id===id);x.attempts
 window.removeError=id=>{if(confirm('Excluir esta questão e suas imagens?')){let x=db.errors.find(e=>e.id===id);x.images.forEach(imageDelete);db.errors=db.errors.filter(e=>e.id!==id);save()}};
 window.editError=id=>{let x=db.errors.find(e=>e.id===id);openModal('Editar informações',`<form id="editErrorForm" class="formgrid"><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field"><label>Assunto</label><input name="topic" required></div><div class="field"><label>Motivo do erro</label><input name="reason"></div><div class="field"><label>Data do próximo refazer</label><input name="next" type="date"></div><div class="field full"><label>Resolução correta</label><textarea name="solution"></textarea></div><div class="field full"><button class="btn">Salvar alterações</button></div></form>`);let f=$('#editErrorForm');['subject','topic','reason','next','solution'].forEach(k=>f.elements[k].value=x[k]||'');f.onsubmit=e=>{e.preventDefault();Object.assign(x,Object.fromEntries(new FormData(f)));save();closeModal()}};
 function renderStats(){let s=sums(),acc=s.correct+s.wrong?Math.round(s.correct/(s.correct+s.wrong)*100)+'%':'—';$('#statHours').textContent=fmtHM(s.hours);$('#statQuestions').textContent=s.questions;$('#statAccuracy').textContent=acc;$('#statCards').textContent=s.cards;$('#statsHistory').innerHTML=db.progress.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(p=>`<div class="item"><div><strong>${fmt(p.date)}</strong><div class="small muted">${fmtHM(p.hours)} · ${p.questions} questões · ${p.correct} acertos · ${progressWrong(p)} erros</div></div></div>`).join('')||'<div class="empty">Registre seus estudos para gerar estatísticas.</div>';
-const all=Object.entries(ENEM_CHECKLIST).flatMap(([area,secs])=>secs.map(sec=>({area,section:sec.title,key:area+'|'+sec.title})));const done=all.filter(x=>db.checklist[x.key]).length;const totalHours=(db.studySessions||[]).reduce((n,x)=>n+(+x.hours||0),0);$('#checkStatsSummary').innerHTML=`<div class="card"><div class="stat-label">Títulos concluídos</div><div class="stat-value">${done}/${all.length}</div></div><div class="card"><div class="stat-label">Progresso do checklist</div><div class="stat-value">${all.length?Math.round(done/all.length*100):0}%</div></div><div class="card"><div class="stat-label">Horas vinculadas</div><div class="stat-value">${fmtHM(totalHours)}</div></div>`;
-$('#checkStatsBySubject').innerHTML=Object.entries(ENEM_CHECKLIST).map(([area,secs])=>{let keys=secs.map(x=>area+'|'+x.title);let finished=keys.filter(k=>db.checklist[k]).length;let hours=(db.studySessions||[]).filter(x=>x.checklistKey&&x.checklistKey.startsWith(area+'|')).reduce((n,x)=>n+(+x.hours||0),0);return `<div class="item"><div style="flex:1"><strong>${esc(area)}</strong><div class="small muted">${finished}/${keys.length} títulos concluídos · ${fmtHM(hours)} estudadas</div><div class="progress" style="margin-top:7px"><span style="width:${keys.length?finished/keys.length*100:0}%"></span></div></div><span class="pill">${keys.length?Math.round(finished/keys.length*100):0}%</span></div>`}).join('');
-let grouped={};(db.studySessions||[]).filter(x=>x.checklistKey).forEach(x=>{let parts=x.checklistKey.split('|');let key=parts.slice(0,2).join('|');let sub=x.checklistSubtopic||parts[2]||'Sem subtítulo específico';let id=key+'|'+sub;if(!grouped[id])grouped[id]={area:parts[0],section:parts[1],sub,hours:0};grouped[id].hours+=(+x.hours||0)});let ranked=Object.values(grouped).sort((a,b)=>b.hours-a.hours);$('#checkStatsTopics').innerHTML=ranked.length?ranked.map(x=>`<div class="item"><div style="flex:1"><strong>${esc(x.section)}</strong><div class="small muted">${esc(x.area)} · ${esc(x.sub)}</div></div><span class="pill">${fmtHM(x.hours)}</span></div>`).join(''):'<div class="empty">As horas por título e subtítulo aparecerão aqui quando você registrar um estudo vinculado no Mapa Competitivo.</div>'}
+const all=Object.entries(ENEM_CHECKLIST).flatMap(([area,secs])=>secs.map(sec=>({area,section:sec.title,key:area+'|'+sec.title})));const done=all.filter(x=>db.checklist[x.key]).length;const totalHours=linkedStudy().reduce((n,x)=>n+(+x.hours||0),0);$('#checkStatsSummary').innerHTML=`<div class="card"><div class="stat-label">Títulos concluídos</div><div class="stat-value">${done}/${all.length}</div></div><div class="card"><div class="stat-label">Progresso do checklist</div><div class="stat-value">${all.length?Math.round(done/all.length*100):0}%</div></div><div class="card"><div class="stat-label">Horas vinculadas</div><div class="stat-value">${fmtHM(totalHours)}</div></div>`;
+$('#checkStatsBySubject').innerHTML=Object.entries(ENEM_CHECKLIST).map(([area,secs])=>{let keys=secs.map(x=>area+'|'+x.title);let finished=keys.filter(k=>db.checklist[k]).length;let hours=linkedStudy().filter(x=>x.checklistKey&&x.checklistKey.startsWith(area+'|')).reduce((n,x)=>n+(+x.hours||0),0);return `<div class="item"><div style="flex:1"><strong>${esc(area)}</strong><div class="small muted">${finished}/${keys.length} títulos concluídos · ${fmtHM(hours)} estudadas</div><div class="progress" style="margin-top:7px"><span style="width:${keys.length?finished/keys.length*100:0}%"></span></div></div><span class="pill">${keys.length?Math.round(finished/keys.length*100):0}%</span></div>`}).join('');
+let grouped={};linkedStudy().filter(x=>x.checklistKey).forEach(x=>{let parts=x.checklistKey.split('|');let key=parts.slice(0,2).join('|');let sub=x.checklistSubtopic||parts[2]||'Sem subtítulo específico';let id=key+'|'+sub;if(!grouped[id])grouped[id]={area:parts[0],section:parts[1],sub,hours:0};grouped[id].hours+=(+x.hours||0)});let ranked=Object.values(grouped).sort((a,b)=>b.hours-a.hours);$('#checkStatsTopics').innerHTML=ranked.length?ranked.map(x=>`<div class="item"><div style="flex:1"><strong>${esc(x.section)}</strong><div class="small muted">${esc(x.area)} · ${esc(x.sub)}</div></div><span class="pill">${fmtHM(x.hours)}</span></div>`).join(''):'<div class="empty">As horas por título e subtítulo aparecerão aqui quando você registrar um estudo vinculado no Mapa Competitivo.</div>'}
 $('#topicForm').elements.date.value=dateISO();$('#addTopicBtn').onclick=()=>$('#topicFormWrap').classList.remove('hidden');$('#cancelTopic').onclick=()=>$('#topicFormWrap').classList.add('hidden');$('#topicForm').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));db.topics.push({...o,id:crypto.randomUUID(),next:shiftDate(o.date,1),step:0,done:[],notes:o.notes||''});e.target.reset();e.target.elements.date.value=dateISO();$('#topicFormWrap').classList.add('hidden');save()};
 function renderTopics(){let intervals=[1,7,30,60,90,120,150,180,210];$('#topicEmpty').style.display=db.topics.length?'none':'block';const _today=dateISO(),_rank=t=>{let n=(t.done||[]).length;if(n>=intervals.length)return[3,0,0];let due=t.next&&t.next<=_today;return due?[0,t.next,0]:[1,-n,t.date||'']};$('#topicTable').innerHTML=[...db.topics].sort((a,b)=>{let x=_rank(a),y=_rank(b);if(x[0]!==y[0])return x[0]-y[0];if(x[0]===0)return String(x[1]).localeCompare(String(y[1]));if(x[0]===1){if(x[1]!==y[1])return x[1]-y[1];return String(y[2]).localeCompare(String(x[2]))}return 0}).map(t=>{let done=t.done||[],sc=subjectColor(t.subject,''),old=t.difficulty||'Média',dif=old==='Muito fácil'?'Fácil':old==='Muito difícil'?'Difícil':old;return `<tr class="review-topic-row" style="--topic-color:${sc}"><td class="topic-name"><span class="topic-subject-mark"></span>${esc(t.title)}</td><td><select class="pz-diff difficulty-select" style="--difficulty-color:${difficultyColor(dif)}" onchange="setDifficulty('${t.id}',this.value);this.style.setProperty('--difficulty-color',difficultyColor(this.value))">${DIFFS.map(d=>`<option ${d===dif?'selected':''}>${d}</option>`).join('')}</select></td><td><span class="subject-tag">${esc(t.subject)}</span></td><td>${fmt(t.date)}</td><td>${fmt(t.next)}</td>${intervals.map((days,i)=>`<td><input type="checkbox" aria-label="Revisão ${i+1}" ${done.length>i?'checked':''} onchange="markTopicReview('${t.id}',${i},this.checked)"></td>`).join('')}<td><input class="notes-input" value="${esc(t.notes||'')}" placeholder="Notas" onchange="saveTopicNote('${t.id}',this.value)"></td></tr>`}).join('')}
 window.markTopicReview=(id,index,checked)=>{let t=db.topics.find(x=>x.id===id);if(!t)return;t.done=t.done||[];if(checked){while(t.done.length<=index)t.done.push(dateISO());t.step=Math.min(index+1,8);t.next=shiftDate(dateISO(),intervalsForTopic(t.step))}else{t.done=t.done.slice(0,index);t.step=t.done.length;t.next=shiftDate(t.date, t.step===0?1:[1,7,30,60,90,120,150,180,210][Math.max(0,t.step-1)])}save()};
