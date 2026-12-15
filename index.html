@@ -1424,11 +1424,11 @@ body:not(.dark) .ic-sun{display:none}
 @keyframes fxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* entrada suave ao trocar de página (todas as telas) */
 @media(prefers-reduced-motion:no-preference){
- .fx-enter>.card,.fx-enter>.chart-panel,.fx-enter>div>.card,.fx-enter>div>.chart-panel,.fx-enter .stats>.card,.fx-enter .sd-row2>.chart-panel{animation:fxIn .42s cubic-bezier(.2,.7,.2,1) backwards}
- .fx-enter>:nth-child(2),.fx-enter>div>:nth-child(2){animation-delay:.05s!important}
- .fx-enter>:nth-child(3),.fx-enter>div>:nth-child(3){animation-delay:.1s!important}
- .fx-enter>:nth-child(4),.fx-enter>div>:nth-child(4){animation-delay:.15s!important}
- .fx-enter>:nth-child(n+5),.fx-enter>div>:nth-child(n+5){animation-delay:.2s!important}
+ .fx-enter>*:not(#dashPlus):not(#statsPlus),.fx-enter>#dashPlus>*,.fx-enter>#statsPlus>*{animation:fxIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+ .fx-enter>:nth-child(2),.fx-enter>#dashPlus>:nth-child(2),.fx-enter>#statsPlus>:nth-child(2){animation-delay:.05s!important}
+ .fx-enter>:nth-child(3),.fx-enter>#dashPlus>:nth-child(3),.fx-enter>#statsPlus>:nth-child(3){animation-delay:.1s!important}
+ .fx-enter>:nth-child(4),.fx-enter>#dashPlus>:nth-child(4),.fx-enter>#statsPlus>:nth-child(4){animation-delay:.15s!important}
+ .fx-enter>:nth-child(n+5),.fx-enter>#dashPlus>:nth-child(n+5),.fx-enter>#statsPlus>:nth-child(n+5){animation-delay:.2s!important}
 }
 /* ponteiro fino (mouse): luz, elevação, inclinação */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -1449,6 +1449,11 @@ body:not(.dark) .ic-sun{display:none}
  :root .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--accent,#9b6cff) 60%,transparent)}
  :root .btn.danger:not(:disabled):hover{box-shadow:0 10px 24px -8px #ff7d8888}
  :root .btn:not(:disabled):active{transform:translateY(0) scale(.96);filter:brightness(.95);transition-duration:.08s}
+ /* controles: metas (Leve/Equilibrado/Ousado), Semana/Mês, +/−, semana anterior/próxima */
+ .goal-preset{--fx-c:currentColor}
+ .goal-period button,.week-controls button,.study-goal-actions button,.study-goal-minus{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s,color .2s}
+ .goal-period button:hover,.week-controls button:hover,.study-goal-actions button:hover,.study-goal-minus:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent,#9b6cff) 45%,transparent),0 8px 16px -8px color-mix(in srgb,var(--accent,#9b6cff) 70%,transparent)}
+ .goal-period button:active,.week-controls button:active,.study-goal-actions button:active,.study-goal-minus:active,.goal-preset:active{transform:scale(.94)!important;transition-duration:.08s}
  /* ícones */
  .nav button .ico,.stat-icon,.sd-ml svg{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
  .nav button:hover .ico{transform:translateY(-1px) scale(1.14)}
@@ -1464,7 +1469,7 @@ body:not(.dark) .ic-sun{display:none}
 }
 /* telas de toque: apenas feedback de toque, sem efeitos de cursor */
 @media(hover:none),(pointer:coarse){
- .btn:active,.nav button:active{transform:scale(.96)}
+ .btn:active,.nav button:active,.goal-preset:active,.goal-period button:active,.week-controls button:active{transform:scale(.96)}
  .btn,.nav button{transition:transform .12s ease}
 }
 @media(prefers-reduced-motion:reduce){.fx-enter *{animation:none!important}}
@@ -2111,9 +2116,9 @@ let lastChk=0;document.addEventListener('visibilitychange',()=>{if(!sess())retur
  document.addEventListener('click',e=>{if(rm.matches)return;const b=e.target.closest&&e.target.closest('[data-view]');if(!b)return;const v=document.getElementById(b.dataset.view);if(!v)return;
   v.classList.remove('fx-enter');void v.offsetWidth;v.classList.add('fx-enter');clearTimeout(v._fxT);v._fxT=setTimeout(()=>v.classList.remove('fx-enter'),900)},true);
  if(!fine.matches||rm.matches)return;
- const SURF='.card,.chart-panel,.pf-tile,.goal,.competitive-days .day,[data-fx]';
+ const SURF='.card,.chart-panel,.pf-tile,.goal-preset,.competitive-days .day,[data-fx]';
  const TILT='.stats>.card,.pf-tile,[data-tilt]';
- const SKIP='.activity,dialog,.modal,[role="dialog"],[data-fx="off"]';
+ const SKIP='.activity,.goal,dialog,.modal,[role="dialog"],[data-fx="off"]';
  let cur=null,raf=0,px=-1,py=-1,down=false;
  const editing=el=>{const a=document.activeElement;return !!(a&&el.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))};
  function prep(el){if(el.classList.contains('fx-s'))return;if(getComputedStyle(el).position==='static')el.classList.add('fx-rel');el.classList.add('fx-s')}
