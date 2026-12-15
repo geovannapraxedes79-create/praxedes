@@ -1416,6 +1416,59 @@ body:not(.dark) .ic-sun{display:none}
 }
 @media(prefers-reduced-motion:reduce){.sd-bar{transition:none}}
 </style>
+<style id="fxStyles">
+/* ===== Sistema global de microinterações (fx) =====
+   Reutilizável: qualquer card/painel entra automaticamente; use data-fx (luz/elevação) e data-tilt (inclinação). */
+@property --fx-x{syntax:"<length>";inherits:true;initial-value:0px}
+@property --fx-y{syntax:"<length>";inherits:true;initial-value:0px}
+@keyframes fxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* entrada suave ao trocar de página (todas as telas) */
+@media(prefers-reduced-motion:no-preference){
+ .fx-enter>.card,.fx-enter>.chart-panel,.fx-enter>div>.card,.fx-enter>div>.chart-panel,.fx-enter .stats>.card,.fx-enter .sd-row2>.chart-panel{animation:fxIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+ .fx-enter>:nth-child(2),.fx-enter>div>:nth-child(2){animation-delay:.05s!important}
+ .fx-enter>:nth-child(3),.fx-enter>div>:nth-child(3){animation-delay:.1s!important}
+ .fx-enter>:nth-child(4),.fx-enter>div>:nth-child(4){animation-delay:.15s!important}
+ .fx-enter>:nth-child(n+5),.fx-enter>div>:nth-child(n+5){animation-delay:.2s!important}
+}
+/* ponteiro fino (mouse): luz, elevação, inclinação */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :root .fx-rel{position:relative}
+ :root .fx-s.fx-s{transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .25s}
+ :root .fx-s.fx-on{transform:perspective(1000px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) translateY(var(--fx-ty,-3px));transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .25s,--fx-x .16s ease-out,--fx-y .16s ease-out}
+ .fx-s::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(260px circle at var(--fx-x) var(--fx-y),color-mix(in srgb,var(--fx-c,var(--accent-soft,#b18aff)) var(--fx-a,15%),transparent),transparent 70%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-c,var(--accent-soft,#b18aff)) 30%,transparent),0 18px 34px -16px #000b}
+ .fx-s.fx-on::after{opacity:1;transition:opacity .25s ease}
+ .fx-s::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .4s ease;padding:1px;
+  background:radial-gradient(180px circle at var(--fx-x) var(--fx-y),color-mix(in srgb,var(--fx-c,var(--accent-soft,#b18aff)) 85%,#fff),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+ .fx-s.fx-on::before{opacity:.9;transition:opacity .25s ease}
+ body:not(.dark) .fx-s{--fx-a:10%}
+ /* botões */
+ .btn{transition:transform .18s cubic-bezier(.2,.7,.2,1),filter .2s,box-shadow .25s,background .2s}
+ :root .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--accent,#9b6cff) 60%,transparent)}
+ :root .btn.danger:not(:disabled):hover{box-shadow:0 10px 24px -8px #ff7d8888}
+ :root .btn:not(:disabled):active{transform:translateY(0) scale(.96);filter:brightness(.95);transition-duration:.08s}
+ /* ícones */
+ .nav button .ico,.stat-icon,.sd-ml svg{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+ .nav button:hover .ico{transform:translateY(-1px) scale(1.14)}
+ .nav button:active{transform:scale(.97)}
+ .card:hover .stat-icon,.sd-metric:hover .sd-ml svg{transform:scale(1.12) rotate(-6deg)}
+ /* gráficos: pequenos retornos */
+ .sd-cell{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+ .sd-cell:hover{transform:scale(1.08);z-index:2;position:relative;box-shadow:0 6px 14px -4px #0008}
+ .sd-bcol:hover .sd-bar{filter:brightness(1.14);transform:translateY(-2px)}
+ .sd-bar{transition:height .6s cubic-bezier(.22,.8,.26,1),transform .2s,filter .2s}
+ .sl-item{transition:background .2s}
+ .sl-item:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+}
+/* telas de toque: apenas feedback de toque, sem efeitos de cursor */
+@media(hover:none),(pointer:coarse){
+ .btn:active,.nav button:active{transform:scale(.96)}
+ .btn,.nav button{transition:transform .12s ease}
+}
+@media(prefers-reduced-motion:reduce){.fx-enter *{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="authGate"><div class="pz-card">
@@ -2049,4 +2102,43 @@ let lastChk=0;document.addEventListener('visibilitychange',()=>{if(!sess())retur
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script id="fxSystem">
+/* Microinterações globais — um único listener delegado, só mouse, sem lógica de negócio. */
+(function(){
+ if(window.__fxBound)return;window.__fxBound=1;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ /* entrada suave ao trocar de página (vale também para toque) */
+ document.addEventListener('click',e=>{if(rm.matches)return;const b=e.target.closest&&e.target.closest('[data-view]');if(!b)return;const v=document.getElementById(b.dataset.view);if(!v)return;
+  v.classList.remove('fx-enter');void v.offsetWidth;v.classList.add('fx-enter');clearTimeout(v._fxT);v._fxT=setTimeout(()=>v.classList.remove('fx-enter'),900)},true);
+ if(!fine.matches||rm.matches)return;
+ const SURF='.card,.chart-panel,.pf-tile,.goal,.competitive-days .day,[data-fx]';
+ const TILT='.stats>.card,.pf-tile,[data-tilt]';
+ const SKIP='.activity,dialog,.modal,[role="dialog"],[data-fx="off"]';
+ let cur=null,raf=0,px=-1,py=-1,down=false;
+ const editing=el=>{const a=document.activeElement;return !!(a&&el.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))};
+ function prep(el){if(el.classList.contains('fx-s'))return;if(getComputedStyle(el).position==='static')el.classList.add('fx-rel');el.classList.add('fx-s')}
+ function leave(el){if(!el)return;el.classList.remove('fx-on');el.style.setProperty('--fx-rx','0deg');el.style.setProperty('--fx-ry','0deg')}
+ function frame(){
+  raf=0;if(px<0)return;
+  let t=document.elementFromPoint(px,py),el=null;
+  if(t&&!down&&!t.closest(SKIP)){el=t.closest(SURF)}
+  if(el!==cur){leave(cur);cur=el;
+   if(el){prep(el);const r=el.getBoundingClientRect();el.style.setProperty('--fx-x',(px-r.left)+'px');el.style.setProperty('--fx-y',(py-r.top)+'px');
+    const calm=editing(el);el.style.setProperty('--fx-ty',calm?'0px':(r.height>280?'-2px':'-4px'));
+    void el.offsetWidth;el.classList.add('fx-on')}
+   return}
+  if(!el)return;
+  const r=el.getBoundingClientRect(),x=px-r.left,y=py-r.top;
+  el.style.setProperty('--fx-x',x+'px');el.style.setProperty('--fx-y',y+'px');
+  if(el.matches(TILT)&&!editing(el)){el.style.setProperty('--fx-rx',((.5-y/r.height)*5).toFixed(2)+'deg');el.style.setProperty('--fx-ry',((x/r.width-.5)*5).toFixed(2)+'deg')}
+ }
+ const queue=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;queue()},{passive:true});
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){down=true;leave(cur);cur=null}},true);
+ document.addEventListener('pointerup',()=>{down=false;queue()},true);
+ document.addEventListener('scroll',queue,{passive:true,capture:true});
+ document.documentElement.addEventListener('pointerleave',()=>{px=-1;leave(cur);cur=null});
+ window.addEventListener('blur',()=>{px=-1;leave(cur);cur=null});
+})();
+</script>
 </body></html>
