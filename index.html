@@ -1571,6 +1571,221 @@ body.pz-focus .main{padding-top:calc(46px + env(safe-area-inset-top,0px))!import
 @media(prefers-reduced-motion:reduce){.reg-live,.tm-c,.tm-st i,.reg-btn.pulse{animation:none!important}.tm-arc .fg{transition:none}}
 </style>
 
+<style id="ceStyles">
+/* ===== Caderno de Erros — redesign Praxedes ===== */
+#erros,.ce-ov,.ce-zoomov,#modal{--ce-violet:#8b5cf6;--ce-violet-t:#b79cff;--ce-green:#22c58b;--ce-amber:#f5a524;--ce-rose:#ff6b93}
+body:not(.dark) #erros,body:not(.dark) .ce-ov,body:not(.dark) #modal{--ce-violet-t:#5b3fd6;--ce-green:#15966b;--ce-amber:#b86b00;--ce-rose:#d6345f}
+#erros .ce{display:flex;flex-direction:column;gap:14px;width:100%}
+#erros .ce *{box-sizing:border-box}
+#erros .ce button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+#erros .ce-sub{margin:-4px 2px 0;color:var(--muted);font-size:14px}
+#erros svg{display:block}
+/* KPIs */
+.ce-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ce-kpi{--k:var(--ce-violet-t);display:flex;align-items:center;gap:13px;padding:12px 18px;border-radius:18px;background:var(--card-bg,var(--panel));border:1px solid var(--line);box-shadow:var(--card-shadow);transition:transform .22s ease,border-color .22s,box-shadow .22s;min-width:0}
+.ce-kpi:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--k) 45%,var(--line));box-shadow:0 12px 28px #02040d55,0 0 24px color-mix(in srgb,var(--k) 14%,transparent)}
+.ce-kpi.amber{--k:var(--ce-amber)}.ce-kpi.rose{--k:var(--ce-rose)}
+.ce-kic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 16%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 42%,transparent)}
+.ce-kic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ce-kv{font-size:25px;font-weight:800;line-height:1;letter-spacing:-.5px;color:var(--text)}
+.ce-kl .sh{display:none}.ce-kl{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Barra de ferramentas */
+.ce-tools{display:grid;grid-template-columns:minmax(160px,1fr) 232px 224px auto;gap:10px;align-items:center}
+.ce-field{position:relative;display:block;min-width:0}
+.ce-field .ce-lead,.ce-field .ce-chev{position:absolute;top:50%;transform:translateY(-50%);width:19px;height:19px;pointer-events:none;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-field .ce-lead{left:14px}.ce-field .ce-chev{right:13px;width:17px;height:17px}
+.ce-field input,.ce-field select{width:100%;height:46px;border-radius:15px;border:1px solid var(--line-2,var(--line));background:var(--panel-2,var(--panel));color:var(--text);padding:0 14px 0 43px;font-size:15px;outline:0;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;margin:0}
+.ce-field select{padding-right:38px;cursor:pointer;text-overflow:ellipsis}
+.ce-field input::placeholder{color:var(--muted)}
+.ce-field input:focus,.ce-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ce-add{height:46px;padding:0 22px;border-radius:15px;background:var(--btn-grad,linear-gradient(135deg,#8b5cf6,#6846c9));color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--btn-shadow);border:1px solid #ffffff1f;transition:transform .18s,box-shadow .2s,filter .2s;white-space:nowrap}
+.ce-add svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.ce-add:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 26px #7c4dff55}
+.ce-add:active{transform:scale(.97)}
+/* Lista e cartões */
+.ce-list{display:flex;flex-direction:column;gap:11px}
+.ce-card{--sc:var(--ce-violet);position:relative;display:grid;grid-template-columns:152px minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--card-bg,var(--panel));border:1px solid var(--line);box-shadow:var(--card-shadow),inset 0 1px 0 #ffffff0a;transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s,opacity .35s;animation:ceIn .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms);overflow:hidden}
+.ce-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--st,var(--ce-violet));opacity:.9}
+.ce-card.late{--st:var(--ce-rose)}.ce-card.today{--st:var(--ce-amber)}.ce-card.sched{--st:var(--ce-violet)}
+.ce-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 16px 36px #02040d66,0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent),0 0 30px color-mix(in srgb,var(--accent) 12%,transparent)}
+.ce-card.ce-out{animation:ceOut .42s ease forwards;pointer-events:none}
+@keyframes ceIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ceOut{0%{opacity:1;max-height:200px}60%{opacity:0;transform:translateX(40px) scale(.98);max-height:200px}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-11px;border-width:0;transform:translateX(40px)}}
+.ce-thumb{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;padding:0;display:block;background:#f3f4f8;border:1px solid var(--line-2,var(--line));cursor:zoom-in;color:#6b7280}
+.ce-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.ce-card:hover .ce-thumb img{transform:scale(1.06)}
+.ce-thumb .ce-noimg{display:grid;place-items:center;width:100%;height:100%;background:var(--panel-2)}
+.ce-thumb .ce-noimg svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.5}
+.ce-thumb .ce-zm{position:absolute;inset:0;display:grid;place-items:center;background:#0b0f2088;opacity:0;transition:opacity .2s;color:#fff}
+.ce-thumb .ce-zm svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.ce-thumb:hover .ce-zm{opacity:1}
+.ce-cnt{position:absolute;right:6px;bottom:6px;background:#0b1020d9;color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;backdrop-filter:blur(4px)}
+.ce-hasres{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0b1020d9;color:var(--ce-green);backdrop-filter:blur(4px)}
+.ce-hasres svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ce-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ce-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ce-subj{display:inline-flex;align-items:center;gap:7px;height:25px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:600;color:var(--text);background:color-mix(in srgb,var(--sc) 20%,transparent);border:1px solid color-mix(in srgb,var(--sc) 35%,transparent)}
+.ce-subj i{width:9px;height:9px;border-radius:50%;background:var(--sc);box-shadow:0 0 8px var(--sc)}
+.ce-reason{font-size:12.5px;color:var(--muted)}
+.ce-title{margin:0;font-size:18px;font-weight:700;line-height:1.25;color:var(--text);letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ce-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13.5px}
+.ce-meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ce-meta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ce-meta .late{color:var(--ce-rose)}
+.ce-pill{--p:var(--ce-violet-t);display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:99px;font-weight:700;font-size:13.5px;white-space:nowrap;color:var(--p);background:color-mix(in srgb,var(--p) 13%,transparent);border:1px solid color-mix(in srgb,var(--p) 40%,transparent)}
+.ce-pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-pill.late{--p:var(--ce-rose)}.ce-pill.today{--p:var(--ce-amber)}.ce-pill.ok{--p:var(--ce-green)}
+.ce-actions{display:flex;align-items:center;gap:9px}
+.ce-redo{height:44px;padding:0 20px;border-radius:14px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--text);background:color-mix(in srgb,var(--accent) 20%,var(--panel-2,var(--panel)));border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);transition:transform .18s,background .2s,box-shadow .2s,color .2s}
+.ce-redo svg{width:15px;height:15px;fill:currentColor}
+.ce-redo:hover{background:var(--btn-grad);color:#fff;box-shadow:0 8px 22px #7c4dff4d;transform:translateY(-1px)}
+.ce-redo:active,.ce-ic:active,.ce-card:active .ce-thumb{transform:scale(.95)}
+.ce-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--text);background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));transition:transform .18s,background .2s,color .2s,border-color .2s}
+.ce-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-ic:hover{border-color:var(--accent);color:var(--ce-violet-t);transform:translateY(-1px)}
+.ce-ic.danger:hover{border-color:var(--ce-rose);color:var(--ce-rose);background:color-mix(in srgb,var(--ce-rose) 12%,transparent)}
+.ce-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:38px 18px;border-radius:20px;border:1.5px dashed var(--line-2,var(--line));background:color-mix(in srgb,var(--accent) 4%,transparent);color:var(--muted)}
+.ce-empty .ce-eic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--ce-green);background:color-mix(in srgb,var(--ce-green) 14%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ce-green) 40%,transparent)}
+.ce-empty .ce-eic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-empty strong{color:var(--text);font-size:17px}
+/* Faixa inferior */
+.ce-banner{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 22%,var(--panel)) 0%,var(--panel) 62%);box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+.ce-banner::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%);pointer-events:none}
+.ce-bic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ce-violet-t);background:color-mix(in srgb,var(--accent) 20%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+.ce-bic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-btxt{flex:1;min-width:0}.ce-btxt strong{display:block;font-size:16.5px;color:var(--text)}.ce-btxt span{color:var(--muted);font-size:13.5px}
+.ce-arch{position:relative;z-index:1;height:40px;padding:0 16px;border-radius:13px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;font-size:14px;color:var(--text);background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));transition:transform .18s,border-color .2s}
+.ce-arch svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-arch:hover{border-color:var(--accent);transform:translateY(-1px)}.ce-arch:active{transform:scale(.96)}
+/* ===== Tela de refazer ===== */
+html.ce-lock,html.ce-lock body{overflow:hidden!important}
+.ce-ov{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:radial-gradient(900px 420px at 50% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),var(--bg);color:var(--text);animation:ceSlide .32s cubic-bezier(.2,.8,.2,1)}
+.ce-ov[hidden],.ce-ov [hidden]{display:none!important}
+@keyframes ceSlide{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ce-ov{text-align:left}.ce-ov *{box-sizing:border-box}.ce-ov button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ce-rh{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(14px)}
+.ce-back{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--text);background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));transition:transform .18s,border-color .2s}
+.ce-back svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-back:hover{border-color:var(--accent)}.ce-back:active{transform:scale(.93)}
+.ce-rt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;text-align:left;align-items:flex-start}.ce-rt h2,.ce-rt small{text-align:left;max-width:100%}
+.ce-rt h2{margin:0;font-size:19px;line-height:1.2;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.ce-rt small{color:var(--muted);font-size:12.5px}
+.ce-rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ce-rbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px;-webkit-overflow-scrolling:touch}
+.ce-rgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.ce-sec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ce-seclab{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.ce-seclab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ce-seclab .ce-tag{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;color:var(--ce-green);font-weight:600}
+.ce-fig{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line-2,var(--line));cursor:zoom-in;box-shadow:var(--card-shadow);padding:0;display:block;width:100%;transition:transform .2s,box-shadow .2s}
+.ce-fig img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
+.ce-fig:hover{box-shadow:0 14px 34px #02040d55,0 0 0 1px var(--accent)}
+.ce-fig:active{transform:scale(.99)}
+.ce-fig .ce-zhint{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;background:#0b1020d9;color:#fff;font-size:12.5px;font-weight:600;backdrop-filter:blur(5px)}
+.ce-fig .ce-zhint svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.ce-lock{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:30px 18px;border-radius:20px;border:1.5px dashed color-mix(in srgb,var(--accent) 50%,var(--line-2,var(--line)));background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.ce-lock .ce-lic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ce-violet-t);background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+.ce-lock .ce-lic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-lock strong{font-size:16.5px}.ce-lock span.t{color:var(--muted);font-size:13.5px;max-width:300px}
+.ce-btn{height:46px;padding:0 20px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;color:#fff;background:var(--btn-grad,linear-gradient(135deg,#8b5cf6,#6846c9));border:1px solid #ffffff1f;box-shadow:var(--btn-shadow);transition:transform .18s,filter .2s}
+.ce-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ce-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.ce-btn:active{transform:scale(.96)}
+.ce-btn.ghost{background:var(--panel-2,var(--panel));color:var(--text);border-color:var(--line-2,var(--line));box-shadow:none}
+.ce-note{width:100%;border-radius:14px;border:1px solid var(--line-2,var(--line));background:var(--panel-2,var(--panel));color:var(--text);padding:11px 13px;font-size:15px;resize:vertical;min-height:64px;outline:0;font-family:inherit}
+.ce-note:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ce-legacy{padding:14px 16px;border-radius:16px;background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));white-space:pre-wrap;font-size:15px}
+.ce-rf{display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px)}
+.ce-rf .q{text-align:left;flex:1;font-weight:600;font-size:15px;color:var(--text)}.ce-rf .q small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.ce-res{height:52px;min-width:150px;padding:0 24px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px;transition:transform .18s,box-shadow .2s,filter .2s}
+.ce-res svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ce-res.good{color:#fff;background:linear-gradient(135deg,#22c58b,#119f6c);border:1px solid #ffffff2a;box-shadow:0 8px 22px #22c58b40}
+.ce-res.bad{color:var(--ce-rose);background:color-mix(in srgb,var(--ce-rose) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--ce-rose) 55%,transparent)}
+.ce-res:hover{transform:translateY(-2px)}.ce-res.good:hover{box-shadow:0 12px 28px #22c58b66}.ce-res.bad:hover{background:color-mix(in srgb,var(--ce-rose) 20%,transparent)}.ce-res:active{transform:scale(.95)}
+/* feedback */
+.ce-fb{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);animation:ceFade .25s ease}
+@keyframes ceFade{from{opacity:0}to{opacity:1}}
+.ce-fbc{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:380px}
+.ce-fbring{--c:var(--ce-green);position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 50%,transparent),0 0 50px color-mix(in srgb,var(--c) 35%,transparent);animation:cePop .5s cubic-bezier(.2,1.4,.4,1)}
+.ce-fb.bad .ce-fbring{--c:var(--ce-amber)}
+.ce-fbring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:cePulse 1.3s ease-out .2s 2}
+@keyframes cePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cePulse{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.ce-fbring svg{width:54px;height:54px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ce-fbring svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:ceDraw .55s ease .25s forwards}
+@keyframes ceDraw{to{stroke-dashoffset:0}}
+.ce-fbc h3{margin:6px 0 0;font-size:24px;letter-spacing:-.4px;color:var(--text)}.ce-fbc p{margin:0;color:var(--muted);font-size:15px}
+.ce-fbc .row{display:flex;gap:10px;margin-top:10px}
+/* upload no cadastro */
+#modal .ce-form{display:flex;flex-direction:column;gap:14px}
+#modal .ce-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#modal .ce-form .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#modal .ce-form .field>label{font-size:13px;font-weight:600;color:var(--muted)}
+#modal .ce-form .field>label em{color:var(--ce-rose);font-style:normal}
+.ce-up{padding:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,var(--line-2,var(--line)));background:color-mix(in srgb,var(--accent) 5%,transparent);display:flex;flex-direction:column;gap:10px}
+.ce-up.sol{border-color:color-mix(in srgb,var(--ce-green) 45%,var(--line-2,var(--line)));background:color-mix(in srgb,var(--ce-green) 5%,transparent)}
+.ce-up-hint{font-size:12.5px;color:var(--muted)}
+.ce-up-th{display:flex;flex-wrap:wrap;gap:9px}
+.ce-up-i{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2,var(--line));background:#fff}
+.ce-up-i img{width:100%;height:100%;object-fit:cover;display:block}
+.ce-up-i .z{position:absolute;inset:0;background:none;padding:0}
+.ce-up-i .x{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#0b1020e6;color:#fff;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
+.ce-up-i .x:hover{background:var(--ce-rose)}
+.ce-up-empty{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13.5px;padding:6px 2px}
+.ce-up-empty svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ce-up-b{display:flex;gap:8px;flex-wrap:wrap}
+.ce-upb{height:42px;padding:0 15px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--text);background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));transition:transform .15s,border-color .2s}
+.ce-upb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-upb:hover{border-color:var(--accent)}.ce-upb:active{transform:scale(.96)}
+.ce-ferr{color:var(--ce-rose);font-size:13.5px;font-weight:600;animation:ceShake .35s}
+@keyframes ceShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#modal .ce-save{height:48px;border-radius:14px;font-weight:700;font-size:16px;color:#fff;background:var(--btn-grad,linear-gradient(135deg,#8b5cf6,#6846c9));border:1px solid #ffffff1f;box-shadow:var(--btn-shadow);transition:transform .15s}
+#modal .ce-save:active{transform:scale(.98)}#modal .ce-save:disabled{opacity:.6}
+.ce-arow{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;background:var(--panel-2,var(--panel));border:1px solid var(--line-2,var(--line));margin-bottom:8px}
+.ce-arow>div{flex:1;min-width:0}.ce-arow strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ce-arow small{color:var(--muted)}
+.ce-arow .ce-upb{height:36px;padding:0 12px;font-size:13px}
+/* Zoom */
+.ce-zoomov{position:fixed;inset:0;z-index:3000;background:#05070dee;backdrop-filter:blur(8px);display:flex;flex-direction:column;animation:ceFade .2s;touch-action:none;color:#fff}
+.ce-zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.ce-zbar>div{display:flex;gap:8px}.ce-zbar .c{font-size:14px;opacity:.8}
+.ce-zoomov button{min-width:44px;height:44px;padding:0 12px;border-radius:13px;font-size:20px;font-weight:600;color:#fff;background:#ffffff1c;border:1px solid #ffffff22;display:grid;place-items:center;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ce-zoomov button:active{transform:scale(.92)}
+.ce-zoomov button.r{font-size:13px}
+.ce-zstage{flex:1;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab}
+.ce-zstage:active{cursor:grabbing}
+.ce-zstage img{max-width:96vw;max-height:calc(100dvh - 140px);object-fit:contain;background:#fff;border-radius:6px;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform;transition:transform .12s ease-out}
+.ce-zstage img.d{transition:none}
+.ce-znav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}.ce-znav.p{left:10px}.ce-znav.n{right:10px}
+.ce-zhelp{text-align:center;font-size:12.5px;opacity:.6;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+/* Responsivo */
+@media(max-width:1000px){
+ .ce-card{grid-template-columns:128px minmax(0,1fr) auto;grid-template-areas:"th mn st" "th ac ac"}
+ .ce-card .ce-thumb{grid-area:th}.ce-card .ce-main{grid-area:mn}.ce-card .ce-status{grid-area:st}.ce-card .ce-actions{grid-area:ac;justify-self:end}
+ .ce-tools{grid-template-columns:1fr 1fr 1fr}.ce-tools .ce-field:first-child{grid-column:1/-1}.ce-add{grid-column:1/-1}
+ .ce-rgrid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ #erros .ce{gap:11px}
+ .ce-kpis{gap:8px}.ce-kpi{flex-direction:column;align-items:flex-start;gap:7px;padding:11px 12px;border-radius:16px}
+ .ce-kic{width:32px;height:32px}.ce-kic svg{width:17px;height:17px}.ce-kv{font-size:22px}.ce-kl{font-size:12px;margin-top:2px}.ce-kl .lg{display:none}.ce-kl .sh{display:inline}.ce-kpi>div:last-child{width:100%}
+ #erros .ce-sub{font-size:13.5px}
+ .ce-field input,.ce-field select{padding-left:38px;font-size:15.5px}.ce-field select{padding-right:30px}.ce-field .ce-lead{left:12px;width:18px;height:18px}.ce-field .ce-chev{right:10px}
+ .ce-tools{grid-template-columns:1fr 1fr;gap:8px}.ce-field input,.ce-field select{font-size:16px;height:46px}
+ .ce-card{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"th mn" "ac ac";gap:10px 12px;padding:11px;border-radius:18px;align-items:start}
+ .ce-card::before{top:12px;bottom:auto;height:34px}
+ .ce-card .ce-thumb{aspect-ratio:1/1;border-radius:13px;align-self:start}
+ .ce-title{font-size:16px}.ce-meta{font-size:12.5px;gap:4px 12px}.ce-reason{display:none}
+ .ce-card .ce-status{position:absolute;top:11px;right:11px}.ce-pill{height:27px;font-size:12.5px;padding:0 11px}.ce-pill svg{width:14px;height:14px}.ce-main{gap:5px}
+ .ce-actions{justify-self:stretch;width:100%;gap:8px}.ce-redo{flex:1;justify-content:center;height:46px}.ce-ic{width:46px;height:46px}
+ .ce-banner{padding:12px 14px;gap:12px}.ce-btxt strong{font-size:15px}.ce-btxt span{font-size:12.5px}.ce-arch span.l{display:none}.ce-arch{padding:0 13px}
+ .ce-rh{padding-left:12px;padding-right:12px}.ce-rt h2{font-size:17px}.ce-rbody{padding:12px 12px 20px}
+ .ce-rf{gap:8px;padding-left:12px;padding-right:12px}.ce-rf .q{display:none}.ce-res{flex:1;min-width:0;height:54px;padding:0 10px}
+ #modal .ce-two{grid-template-columns:1fr}.ce-up-i{width:76px;height:76px}
+ .ce-zstage img{max-width:100vw;border-radius:0}.ce-znav{display:none!important}
+}
+@media(hover:none){.ce-card:hover{transform:none;box-shadow:var(--card-shadow)}.ce-card:active{transform:scale(.985);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.ce-kpi:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.ce-card,.ce-ov,.ce-fb,.ce-fbring,.ce-fbring svg path{animation:none!important}.ce-card,.ce-thumb img{transition:none}}
+
+</style>
 </head>
 <body>
 <div class="focus-dock" id="focusDock" data-state="idle" hidden role="region" aria-label="Modo foco">
@@ -1664,7 +1879,22 @@ body.pz-focus .main{padding-top:calc(46px + env(safe-area-inset-top,0px))!import
   <div id="progressHistory"></div>
 </div>
 </section>
-<section class="view" id="erros"><div class="grid stats"><div class="card"><div class="stat-label">Questões cadastradas</div><div class="stat-value" id="errTotal">0</div></div><div class="card"><div class="stat-label">Para refazer</div><div class="stat-value" id="errDue">0</div></div><div class="card"><div class="stat-label">Atrasadas</div><div class="stat-value" id="errLate">0</div></div><div class="card"><div class="stat-label">Corrigidas</div><div class="stat-value" id="errFixed">0</div></div></div><div class="toolbar"><input id="errorSearch" placeholder="Buscar por assunto ou matéria"><select id="errorFilter"><option value="">Todos os status</option><option value="due">Para refazer</option><option value="fixed">Corrigidas</option></select><button class="btn" id="addError">＋ Adicionar questão</button></div><div class="card"><div id="errorList" class="list"></div></div></section>
+<section class="view" id="erros"><div class="ce">
+<p class="ce-sub">Revise suas questões e evolua ainda mais no seu estudo.</p>
+<div class="ce-kpis">
+<div class="ce-kpi"><span class="ce-kic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span><div><div class="ce-kv" id="ceKPend">0</div><div class="ce-kl"><span class="lg">Questões pendentes</span><span class="sh">Pendentes</span></div></div></div>
+<div class="ce-kpi amber"><span class="ce-kic"><svg viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/></svg></span><div><div class="ce-kv" id="ceKDue">0</div><div class="ce-kl">Para refazer</div></div></div>
+<div class="ce-kpi rose"><span class="ce-kic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><div class="ce-kv" id="ceKLate">0</div><div class="ce-kl"><span class="lg">Revisões atrasadas</span><span class="sh">Atrasadas</span></div></div></div>
+</div>
+<div class="ce-tools">
+<label class="ce-field"><svg class="ce-lead" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input id="errorSearch" type="search" placeholder="Buscar questões..." autocomplete="off"></label>
+<label class="ce-field"><svg class="ce-lead" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.7-8.5 4.8-8.5-4.8L12 3.5Z"/><path d="m3.5 12.5 8.5 4.8 8.5-4.8"/><path d="m3.5 16.8 8.5 4.7 8.5-4.7"/></svg><select id="errorSubject" aria-label="Filtrar por matéria"></select><svg class="ce-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg></label>
+<label class="ce-field"><svg class="ce-lead" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.5V19l-4 1.5v-8L3.5 5Z"/></svg><select id="errorFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="late">Atrasadas</option><option value="today">Para hoje</option><option value="sched">Agendadas</option></select><svg class="ce-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg></label>
+<button class="ce-add" id="addError" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar questão</button>
+</div>
+<div class="ce-list" id="ceList" aria-live="polite"></div>
+<div class="ce-banner" id="ceBanner"></div>
+</div></section>
 <section class="view" id="estatisticas"><div id="statsPlus"></div><div class="grid stats"><div class="card"><div class="stat-label">Horas registradas</div><div class="stat-value" id="statHours">0h</div></div><div class="card"><div class="stat-label">Questões resolvidas</div><div class="stat-value" id="statQuestions">0</div></div><div class="card"><div class="stat-label">Taxa de acerto</div><div class="stat-value" id="statAccuracy">—</div></div><div class="card"><div class="stat-label">Flashcards</div><div class="stat-value" id="statCards">0</div></div></div><div class="card"><h2 class="section-title">Progresso do Checklist ENEM 2027</h2><p class="muted small">Horas vinculadas aos títulos e temas específicos, além dos conteúdos concluídos.</p><div class="grid stats" id="checkStatsSummary" style="margin:14px 0"></div><div id="checkStatsBySubject" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Horas estudadas por título e subtítulo</h2><div id="checkStatsTopics" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Registros recentes</h2><div id="statsHistory"></div></div><div class="card backup-card"><div class="backup-row"><div><h2 class="section-title" style="margin:0 0 3px">Backup dos dados</h2><p class="muted small" style="margin:0">Baixe uma cópia ou carregue os dados de outro aparelho.</p></div><div class="backup-btns"><button class="btn secondary" id="bkExport" type="button" title="Baixar backup dos dados">⬇ Exportar</button><button class="btn secondary" id="bkImport" type="button" title="Carregar backup de outro aparelho">⬆ Importar</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div></div></section>
 <section class="view" id="revisao"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:2px">Revisão espaçada</h2><p class="review-caption">Ordenado por prioridade: atrasadas e de hoje primeiro; as mais antigas e já revisadas ficam embaixo</p></div><button class="btn" id="addTopicBtn">＋ Novo tópico</button></div><div class="review-wrap"><table class="review-table"><thead><tr><th>Assunto</th><th>Dificuldade</th><th>Matéria</th><th>1º contato</th><th>Próxima revisão</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th><th>R9</th><th>Notas</th></tr></thead><tbody id="topicTable"></tbody></table></div><div id="topicEmpty" class="empty" style="display:none;margin-top:12px">Nenhum tópico cadastrado. Use “Novo tópico” para começar.</div><div id="topicFormWrap" class="hidden" style="margin-top:18px"><h3 class="section-title">Cadastrar tópico</h3><form id="topicForm" class="formgrid"><div class="field"><label>Assunto</label><input name="title" required placeholder="Ex.: Função quadrática"></div><div class="field"><label>Matéria</label><select name="subject" class="subjectSelect"></select></div><div class="field"><label>Data da primeira aula</label><input type="date" name="date" required></div><div class="field"><label>Dificuldade</label><select name="difficulty"><option>Fácil</option><option selected>Média</option><option>Difícil</option></select></div><div class="field full"><label>Notas</label><input name="notes" placeholder="Observações (opcional)"></div><div class="field full"><div class="actions"><button class="btn">＋ Cadastrar tópico</button><button type="button" class="btn secondary" id="cancelTopic">Cancelar</button></div></div></form></div></div></section>
 <section class="view" id="checklist"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:3px">Checklist ENEM 2027</h2><p class="muted small">Marque os títulos conforme concluir. Ao planejar pelo mapa, vincule a atividade ao título principal da checklist.</p></div></div><div class="grid stats" id="checklistStats" style="margin-top:16px"></div><div class="toolbar"><select id="checkSubject"></select><input id="checkSearch" placeholder="Buscar tópico ou assunto"></div><div id="checklistContent" class="list"></div></div></section>
@@ -1966,15 +2196,214 @@ function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('assaad_im
 function imagePut(id,blob){return new Promise((res,rej)=>{let t=imagesDB.transaction('images','readwrite');t.objectStore('images').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 function imageGet(id){return new Promise(res=>{let r=imagesDB.transaction('images').objectStore('images').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
 function imageDelete(id){try{imagesDB.transaction('images','readwrite').objectStore('images').delete(id)}catch(e){}}
-async function addErrorModal(){openModal('Adicionar questão ao caderno',`<form id="errorForm" class="formgrid"><div class="field full"><label>Imagem(ns) da questão</label><input type="file" name="files" accept="image/png,image/jpeg,image/webp" multiple required><div class="image-preview" id="preview"></div></div><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field"><label>Assunto</label><input name="topic" required placeholder="Ex.: Geometria plana"></div><div class="field"><label>Data em que errei</label><input name="date" type="date" value="${dateISO()}" required></div><div class="field"><label>Motivo do erro</label><select name="reason"><option>Não entendi o conteúdo</option><option>Erro de cálculo</option><option>Interpretação</option><option>Falta de atenção</option><option>Não sabia a fórmula</option><option>Outro</option></select></div><div class="field full"><label>Minha tentativa (opcional)</label><textarea name="attempt"></textarea></div><div class="field full"><label>Resolução correta (opcional)</label><textarea name="solution"></textarea></div><div class="field full"><label>Observações</label><textarea name="notes"></textarea></div><div class="field full"><button class="btn">Salvar questão</button></div></form>`);let f=$('#errorForm');f.elements.files.onchange=()=>{$('#preview').innerHTML=[...f.elements.files.files].map(x=>`<span class="small">${esc(x.name)}</span>`).join('')};f.onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(f));let files=[...f.elements.files.files];if(!files.length)return;let id=crypto.randomUUID(),ids=[];for(let file of files){let imageId=crypto.randomUUID();await imagePut(imageId,file);ids.push(imageId)}db.errors.push({...o,id,images:ids,next:shiftDate(o.date,7),attempts:[],fixed:false});closeModal();save()}}
-$('#addError').onclick=addErrorModal;$('#errorSearch').oninput=renderErrors;$('#errorFilter').onchange=renderErrors;
-async function renderErrors(){let q=($('#errorSearch').value||'').toLowerCase(),f=$('#errorFilter').value,arr=db.errors.filter(x=>(!q||(x.subject+' '+x.topic).toLowerCase().includes(q))&&(!f||(f==='fixed'?x.fixed:!x.fixed)));let due=dueErrors();$('#errTotal').textContent=db.errors.length;$('#errDue').textContent=due.length;$('#errLate').textContent=due.filter(x=>x.next<dateISO()).length;$('#errFixed').textContent=db.errors.filter(x=>x.fixed).length;
-if(!arr.length){$('#errorList').innerHTML='<div class="empty">Nenhuma questão encontrada. Adicione uma imagem da questão que errou.</div>';return}
-let html='';for(let x of arr){let imgs='';for(let id of x.images||[]){let blob=await imageGet(id);if(blob){let url=URL.createObjectURL(blob);imgs+=`<img class="question-image" style="max-height:120px;max-width:140px" src="${url}" alt="Imagem da questão">`}}html+=`<div class="item" style="align-items:flex-start"><div style="min-width:0;flex:1">${imgs}<strong>${esc(x.subject)} · ${esc(x.topic)}</strong><div class="small muted">Erro em ${fmt(x.date)} · ${x.attempts.length} tentativa(s)</div><div class="small">${x.fixed?'Questão corrigida':x.next<=dateISO()?'Revisão pendente':'Refazer em '+fmt(x.next)}</div><div class="small muted">Motivo: ${esc(x.reason||'Não informado')}</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button class="btn secondary small" onclick="reviewError('${x.id}')">Refazer / detalhes</button><button class="btn secondary small" onclick="editError('${x.id}')">Editar</button><button class="btn danger small" onclick="removeError('${x.id}')">Excluir</button></div></div><span class="pill ${x.fixed?'good':x.next<=dateISO()?'warn':''}">${x.fixed?'Corrigida':x.next<=dateISO()?'Para refazer':'Agendada'}</span></div>`}$('#errorList').innerHTML=html}
-window.reviewError=async id=>{let x=db.errors.find(e=>e.id===id),imgs='';for(let im of x.images){let b=await imageGet(im);if(b)imgs+=`<img class="question-image" src="${URL.createObjectURL(b)}">`}openModal('Refazer questão',`${imgs}<p><strong>${esc(x.subject)} · ${esc(x.topic)}</strong></p><p class="muted small">Tente resolver antes de consultar a resolução cadastrada.</p><div class="field"><label>Observações desta tentativa</label><textarea id="attemptNote" placeholder="Como foi sua resolução?"></textarea></div><div class="actions" style="margin-top:14px"><button class="btn" onclick="finishReview('${id}',true)">Acertei</button><button class="btn secondary" onclick="finishReview('${id}',false)">Errei novamente</button></div><div style="margin-top:18px"><button class="btn secondary" onclick="$('#solutionBox').classList.toggle('hidden')">Ver resolução cadastrada</button><div id="solutionBox" class="hidden"><p>${esc(x.solution||'Nenhuma resolução cadastrada.')}</p><p class="small muted">Motivo original: ${esc(x.reason||'—')}</p></div></div><p class="small muted">Histórico: ${x.attempts.map(a=>fmt(a.date)+' — '+(a.correct?'Acertou':'Errou novamente')).join(' · ')||'Ainda sem tentativas de revisão.'}</p>`)}
-window.finishReview=(id,correct)=>{let x=db.errors.find(e=>e.id===id);x.attempts.push({date:dateISO(),correct,note:$('#attemptNote').value});if(correct){x.fixed=true;x.fixedDate=dateISO()}else{x.fixed=false;x.next=shiftDate(dateISO(),7)}closeModal();save()};
-window.removeError=id=>{if(confirm('Excluir esta questão e suas imagens?')){let x=db.errors.find(e=>e.id===id);x.images.forEach(imageDelete);db.errors=db.errors.filter(e=>e.id!==id);save()}};
-window.editError=id=>{let x=db.errors.find(e=>e.id===id);openModal('Editar informações',`<form id="editErrorForm" class="formgrid"><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field"><label>Assunto</label><input name="topic" required></div><div class="field"><label>Motivo do erro</label><input name="reason"></div><div class="field"><label>Data do próximo refazer</label><input name="next" type="date"></div><div class="field full"><label>Resolução correta</label><textarea name="solution"></textarea></div><div class="field full"><button class="btn">Salvar alterações</button></div></form>`);let f=$('#editErrorForm');['subject','topic','reason','next','solution'].forEach(k=>f.elements[k].value=x[k]||'');f.onsubmit=e=>{e.preventDefault();Object.assign(x,Object.fromEntries(new FormData(f)));save();closeModal()}};
+/* ===== Caderno de Erros — redesign (imagens da questão e da resolução) ===== */
+const CE={tok:0,urls:[],stack:[]};
+const ceI=(p,f)=>`<svg viewBox="0 0 24 24"${f?' fill="currentColor" stroke="none"':''}>${p}</svg>`;
+const ceIc={
+ play:ceI('<path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2Z"/>',1),
+ edit:ceI('<path d="M4 20h4.2L19.3 8.9a2.3 2.3 0 0 0-3.2-3.2L5 16.8 4 20Z"/><path d="m14.2 7.6 3.2 3.2"/>'),
+ trash:ceI('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/>'),
+ cal:ceI('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+ retry:ceI('<path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/>'),
+ clock:ceI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+ check:ceI('<path d="m5 12.5 4.5 4.5L19 7"/>'),
+ x:ceI('<path d="M6 6l12 12M18 6 6 18"/>'),
+ eye:ceI('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>'),
+ eyeoff:ceI('<path d="M3 3l18 18"/><path d="M10.6 6a9.6 9.6 0 0 1 1.4-.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.8M6.6 7.4A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.4 0 2.7-.3 3.8-.9"/>'),
+ lock:ceI('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+ cam:ceI('<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="13.5" r="3.6"/>'),
+ img:ceI('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4.5 4"/>'),
+ back:ceI('<path d="M15 5.5 8.5 12l6.5 6.5"/>'),
+ zoom:ceI('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4M11 8.5v5M8.5 11h5"/>'),
+ trophy:ceI('<path d="M8 4.5h8v5a4 4 0 0 1-8 0v-5Z"/><path d="M8 6H4.5v1.5A3 3 0 0 0 8 10.5M16 6h3.5v1.5a3 3 0 0 1-3.5 3M12 13.5V17M8.5 20h7M10 17h4"/>'),
+ arch:ceI('<rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>'),
+ party:ceI('<path d="m5 19 3.2-9.5 6.3 6.3L5 19Z"/><path d="M13 5.5v.1M18.5 9.5v.1M17 4l-1 2M21 13l-2.2.6M10 5l.6 1.6"/>')
+};
+const ceCol={'Matemática':'#a855f7','Física':'#3b82f6','Química':'#14b8a6','Biologia':'#22c55e','Linguagens':'#f59e0b','História':'#f97316','Geografia':'#06b6d4','Inglês':'#ec4899','Filosofia':'#8b8cf6','Sociologia':'#e879f9','Redação':'#fb7185'};
+function ceColor(s){if(ceCol[s])return ceCol[s];let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return ['#a855f7','#3b82f6','#14b8a6','#f59e0b','#ec4899','#06b6d4','#22c55e'][h%7]}
+const ceImg=async id=>{try{return await imageGet(id)}catch(e){return null}};
+const ceSaveQuiet=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const ceDays=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+function ceStatus(x){const t=dateISO();if(!x.next||x.next<t)return{k:'late',l:'Atrasada',ic:ceIc.clock};if(x.next===t)return{k:'today',l:'Para hoje',ic:ceIc.retry};return{k:'sched',l:'Agendada',ic:ceIc.cal}}
+const cePlural=(n,a,b)=>n+' '+(n===1?a:b);
+
+/* ---------- pilha de overlays (Esc fecha o de cima) ---------- */
+function cePush(o){CE.stack.push(o);document.documentElement.classList.add('ce-lock')}
+function cePop(o){CE.stack=CE.stack.filter(i=>i!==o);if(!CE.stack.length)document.documentElement.classList.remove('ce-lock')}
+document.addEventListener('keydown',e=>{const t=CE.stack[CE.stack.length-1];if(!t)return;if(e.key==='Escape'){e.preventDefault();t.close()}else if(t.key)t.key(e)});
+
+/* ---------- ampliar imagem (zoom, arrastar, pinça) ---------- */
+function ceZoom(urls,start=0){
+ if(!urls.length)return;let i=start,s=1,tx=0,ty=0;
+ const ov=document.createElement('div');ov.className='ce-zoomov';
+ ov.innerHTML=`<div class="ce-zbar"><span class="c"></span><div><button data-z="out" aria-label="Diminuir">−</button><button data-z="reset" class="r">100%</button><button data-z="in" aria-label="Aumentar">+</button><button data-z="x" aria-label="Fechar">${ceIc.x.replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"')}</button></div></div><div class="ce-zstage"><img alt="Imagem ampliada" draggable="false"></div>${urls.length>1?'<button class="ce-znav p" data-z="prev" aria-label="Anterior">‹</button><button class="ce-znav n" data-z="next" aria-label="Próxima">›</button>':''}<div class="ce-zhelp">Pinça ou roda do mouse para ampliar · arraste para mover · toque duplo alterna o zoom</div>`;
+ document.body.appendChild(ov);
+ const img=ov.querySelector('img'),st=ov.querySelector('.ce-zstage'),cnt=ov.querySelector('.c'),rs=ov.querySelector('.r');
+ const apply=()=>{img.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;rs.textContent=Math.round(s*100)+'%'};
+ const setS=n=>{s=Math.min(6,Math.max(1,n));if(s===1){tx=ty=0}apply()};
+ const show=n=>{i=(n+urls.length)%urls.length;img.src=urls[i];cnt.textContent=urls.length>1?`${i+1} / ${urls.length}`:'';s=1;tx=ty=0;apply()};
+ const o={close(){ov.remove();cePop(o)},key(e){if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='+'||e.key==='=')setS(s*1.3);else if(e.key==='-')setS(s/1.3)}};
+ cePush(o);show(i);
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const a=b.dataset.z;if(a==='x')o.close();else if(a==='in')setS(s*1.4);else if(a==='out')setS(s/1.4);else if(a==='reset')setS(1);else if(a==='next')show(i+1);else if(a==='prev')show(i-1)});
+ const pts=new Map();let ld=0,lastTap=0,moved=0;const dist=()=>{const p=[...pts.values()];return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)};
+ st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});img.classList.add('d');moved=0;if(pts.size===2)ld=dist()});
+ st.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(pts.size===1){if(s>1){tx+=dx;ty+=dy;apply()}}else if(pts.size===2){const d=dist();if(ld)setS(s*d/ld);ld=d}});
+ const up=e=>{if(!pts.has(e.pointerId))return;const wasOne=pts.size===1;pts.delete(e.pointerId);ld=0;img.classList.remove('d');
+  if(wasOne&&moved<10){const n=Date.now();if(n-lastTap<320){s>1?setS(1):setS(2.6);lastTap=0}else lastTap=n}};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('wheel',e=>{e.preventDefault();setS(s*(e.deltaY<0?1.18:1/1.18))},{passive:false});
+ st.addEventListener('click',e=>{if(e.target===st&&moved<10)o.close()});
+}
+
+/* ---------- lista principal (somente pendentes) ---------- */
+async function renderErrors(){
+ const host=$('#ceList');if(!host)return;const tok=++CE.tok;
+ const t=dateISO(),pend=db.errors.filter(e=>!e.fixed),fixed=db.errors.filter(e=>e.fixed);
+ const due=pend.filter(e=>(e.next||'')<=t),late=pend.filter(e=>(e.next||'')<t);
+ $('#ceKPend').textContent=pend.length;$('#ceKDue').textContent=due.length;$('#ceKLate').textContent=late.length;
+ /* filtro de matérias */
+ const mob=matchMedia('(max-width:700px)').matches;$('#errorFilter').options[0].text=mob?'Situação':'Todas as situações';
+ const sel=$('#errorSubject'),cur=sel.value,subs=[...new Set([...db.subjects,...pend.map(e=>e.subject)])];
+ sel.innerHTML=`<option value="">${mob?'Matérias':'Todas as matérias'}</option>`+subs.map(s=>`<option${s===cur?' selected':''}>${esc(s)}</option>`).join('');
+ /* banner inferior */
+ const tent=db.errors.reduce((a,e)=>a+(e.attempts||[]).length,0),acc=db.errors.reduce((a,e)=>a+(e.attempts||[]).filter(r=>r.correct).length,0);
+ const nxt=pend.map(e=>e.next).filter(Boolean).sort()[0];
+ let msg=!pend.length?'Tudo em dia! Nenhuma questão pendente no momento.':late.length?`Você tem ${cePlural(late.length,'revisão atrasada','revisões atrasadas')}. Comece pelas mais antigas.`:due.length?`${cePlural(due.length,'questão','questões')} para refazer hoje.`:`Sua próxima revisão é em ${fmt(nxt)}.`;
+ if(tent)msg+=` · ${Math.round(acc/tent*100)}% de acerto nas revisões`;
+ $('#ceBanner').innerHTML=`<span class="ce-bic">${ceIc.trophy}</span><div class="ce-btxt"><strong>Continue revisando!</strong><span>${esc(msg)}</span></div><button class="ce-arch" id="ceArchBtn" type="button">${ceIc.arch}<span class="l">Corrigidas</span> (${fixed.length})</button>`;
+ /* filtros */
+ const q=($('#errorSearch').value||'').trim().toLowerCase(),fs=$('#errorSubject').value,ff=$('#errorFilter').value;
+ const arr=pend.filter(x=>(!q||(x.subject+' '+x.topic+' '+(x.reason||'')).toLowerCase().includes(q))&&(!fs||x.subject===fs)&&(!ff||ceStatus(x).k===ff))
+  .sort((a,b)=>(a.next||'').localeCompare(b.next||'')||(a.date||'').localeCompare(b.date||''));
+ if(!arr.length){
+  const none=!pend.length;
+  host.innerHTML=`<div class="ce-empty"><span class="ce-eic">${none?ceIc.party:ceIc.check}</span><strong>${none?'Nenhuma questão pendente':'Nada encontrado'}</strong><span>${none?(fixed.length?'Todas as suas questões já foram corrigidas. Continue assim!':'Adicione uma foto de uma questão que você errou para começar a revisar.'):'Nenhuma questão pendente combina com a busca ou os filtros escolhidos.'}</span></div>`;
+  CE.urls.forEach(u=>URL.revokeObjectURL(u));CE.urls=[];return}
+ const urls=[],cards=await Promise.all(arr.map(async(x,n)=>{
+  let u='';const first=(x.images||[])[0];if(first){const b=await ceImg(first);if(b){u=URL.createObjectURL(b);urls.push(u)}}
+  const s=ceStatus(x),na=(x.attempts||[]).length,cnt=(x.images||[]).length,dl=ceDays(t,x.next||t);
+  const rev=s.k==='late'?`<span class="late">${ceIc.clock}Atraso de ${cePlural(Math.max(1,-dl),'dia','dias')}</span>`:s.k==='today'?`<span>${ceIc.clock}Revisar hoje</span>`:`<span>${ceIc.clock}Revisão em ${fmt(x.next)}</span>`;
+  return `<article class="ce-card ${s.k}" data-id="${x.id}" style="--sc:${ceColor(x.subject)};--i:${Math.min(n,8)}">
+  <button class="ce-thumb" type="button" data-act="zoom" aria-label="Ampliar imagem da questão">${u?`<img src="${u}" alt="Questão de ${esc(x.subject)}" loading="lazy">`:`<span class="ce-noimg">${ceIc.img}</span>`}<span class="ce-zm">${ceIc.zoom}</span>${cnt>1?`<span class="ce-cnt">+${cnt-1}</span>`:''}${(x.solutionImages||[]).length?`<span class="ce-hasres" title="Tem resolução em imagem">${ceIc.check}</span>`:''}</button>
+  <div class="ce-main"><div class="ce-chips"><span class="ce-subj"><i></i>${esc(x.subject)}</span>${x.reason?`<span class="ce-reason">${esc(x.reason)}</span>`:''}</div>
+   <h3 class="ce-title">${esc(x.topic)}</h3>
+   <div class="ce-meta"><span>${ceIc.cal}${fmt(x.date)}</span><span>${ceIc.retry}${cePlural(na,'tentativa','tentativas')}</span>${rev}</div></div>
+  <div class="ce-status"><span class="ce-pill ${s.k}">${s.ic}${s.l}</span></div>
+  <div class="ce-actions"><button class="ce-redo" type="button" data-act="redo">${ceIc.play}Refazer</button><button class="ce-ic" type="button" data-act="edit" aria-label="Editar" title="Editar">${ceIc.edit}</button><button class="ce-ic danger" type="button" data-act="del" aria-label="Excluir" title="Excluir">${ceIc.trash}</button></div></article>`}));
+ if(tok!==CE.tok){urls.forEach(u=>URL.revokeObjectURL(u));return}
+ CE.urls.forEach(u=>URL.revokeObjectURL(u));CE.urls=urls;host.innerHTML=cards.join('');
+}
+$('#ceList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]'),c=e.target.closest('.ce-card');if(!b||!c)return;const id=c.dataset.id,a=b.dataset.act;
+ if(a==='redo')ceOpenRedo(id);else if(a==='edit')editError(id);else if(a==='del')removeError(id);
+ else if(a==='zoom'){const x=db.errors.find(r=>r.id===id),us=[];for(const k of x.images||[]){const bl=await ceImg(k);if(bl)us.push(URL.createObjectURL(bl))}if(us.length)ceZoom(us,0)}
+});
+$('#ceBanner').addEventListener('click',e=>{if(e.target.closest('#ceArchBtn'))ceArchive()});
+$('#addError').onclick=()=>ceForm();
+$('#errorSearch').oninput=renderErrors;$('#errorFilter').onchange=renderErrors;$('#errorSubject').onchange=renderErrors;
+
+/* ---------- cadastro / edição ---------- */
+async function ceShrink(file){
+ try{if(file.size<1.2e6||!/^image\/(jpe?g|png|webp)$/i.test(file.type))return file;
+  const bmp=await createImageBitmap(file),r=Math.min(1,2400/Math.max(bmp.width,bmp.height));
+  if(r===1&&file.size<2.5e6){bmp.close&&bmp.close();return file}
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
+  const bl=await new Promise(res=>c.toBlob(res,'image/jpeg',.9));return bl&&bl.size<file.size?bl:file}catch(e){return file}
+}
+async function ceForm(x){
+ const edit=!!x,st={q:[],s:[],removed:[]},today=dateISO();
+ const reasons=['Não entendi o conteúdo','Erro de cálculo','Interpretação','Falta de atenção','Não sabia a fórmula','Outro'];
+ const rs=x&&x.reason&&!reasons.includes(x.reason)?[...reasons,x.reason]:reasons;
+ const up=(k,label,req,hint,cls)=>`<div class="field"><label>${label}${req?' <em>*</em>':''}</label><div class="ce-up ${cls}" data-k="${k}"><div class="ce-up-th" data-th="${k}"></div><div class="ce-up-hint">${hint}</div><div class="ce-up-b"><button type="button" class="ce-upb" data-pick="${k}:gal">${ceIc.img}Galeria</button><button type="button" class="ce-upb" data-pick="${k}:cam">${ceIc.cam}Tirar foto</button></div><input type="file" accept="image/*" multiple hidden data-in="${k}:gal"><input type="file" accept="image/*" capture="environment" hidden data-in="${k}:cam"></div></div>`;
+ openModal(edit?'Editar questão':'Adicionar questão ao caderno',`<form id="ceForm" class="ce-form" autocomplete="off">
+ ${up('q','Foto da questão original',1,'Envie uma ou mais imagens da questão que você errou.','')}
+ ${up('s','Foto da resolução correta',0,'Envie a imagem da resolução (a sua ou a do professor). Ela fica escondida até você terminar de refazer.','sol')}
+ <div class="ce-two"><div class="field"><label>Matéria</label><select name="subject">${subjectsOptions()}</select></div><div class="field"><label>Conteúdo</label><input name="topic" required placeholder="Ex.: Teorema de Pitágoras"></div></div>
+ <div class="ce-two"><div class="field"><label>Data do erro</label><input name="date" type="date" required value="${today}"></div><div class="field"><label>Motivo do erro</label><select name="reason">${rs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div></div>
+ <div class="ce-two"><div class="field"><label>Próxima revisão</label><input name="next" type="date" required></div><div class="field"><label>Observações</label><input name="notes" placeholder="Opcional"></div></div>
+ ${edit&&x.solution?`<div class="field"><label>Resolução em texto (cadastro antigo)</label><textarea name="solution" rows="3"></textarea></div>`:''}
+ <div class="ce-ferr" id="ceFerr" hidden>Adicione pelo menos uma foto da questão.</div>
+ <button class="ce-save" type="submit">${edit?'Salvar alterações':'Salvar questão'}</button></form>`);
+ const f=$('#ceForm'),err=$('#ceFerr');
+ const set=(n,v)=>{if(f.elements[n])f.elements[n].value=v};
+ if(edit){['subject','topic','date','reason','notes','next','solution'].forEach(k=>set(k,x[k]||''))}else{set('next',shiftDate(today,7))}
+ let touched=edit;f.elements.next.oninput=()=>touched=true;f.elements.date.oninput=()=>{if(!touched&&f.elements.date.value)f.elements.next.value=shiftDate(f.elements.date.value,7)};
+ const draw=k=>{const box=f.querySelector(`[data-th="${k}"]`),l=st[k];box.innerHTML=l.length?l.map((it,n)=>`<div class="ce-up-i"><img src="${it.url}" alt=""><button type="button" class="z" data-zm="${k}:${n}" aria-label="Ampliar"></button><button type="button" class="x" data-rm="${k}:${n}" aria-label="Remover">×</button></div>`).join(''):`<div class="ce-up-empty">${ceIc.img}Nenhuma imagem adicionada</div>`};
+ const addFiles=async(k,files)=>{for(const fl of files){if(!/^image\//.test(fl.type))continue;const bl=await ceShrink(fl);st[k].push({id:null,blob:bl,url:URL.createObjectURL(bl)})}draw(k);if(st.q.length)err.hidden=true};
+ f.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]');if(p){f.querySelector(`[data-in="${p.dataset.pick}"]`).click();return}
+  const r=e.target.closest('[data-rm]');if(r){const[k,n]=r.dataset.rm.split(':'),it=st[k].splice(+n,1)[0];if(it.id)st.removed.push(it.id);else URL.revokeObjectURL(it.url);draw(k);return}
+  const z=e.target.closest('[data-zm]');if(z){const[k,n]=z.dataset.zm.split(':');ceZoom(st[k].map(i=>i.url),+n)}});
+ f.addEventListener('change',async e=>{const inp=e.target.closest('[data-in]');if(!inp)return;const k=inp.dataset.in.split(':')[0],fl=[...inp.files];inp.value='';await addFiles(k,fl)});
+ draw('q');draw('s');
+ if(edit){for(const[k,ids]of[['q',x.images||[]],['s',x.solutionImages||[]]]){for(const id of ids){const bl=await ceImg(id);if(bl)st[k].push({id,blob:bl,url:URL.createObjectURL(bl)})}draw(k)}}
+ f.onsubmit=async e=>{e.preventDefault();
+  if(!st.q.length){err.hidden=false;err.style.animation='none';void err.offsetWidth;err.style.animation='';err.scrollIntoView({block:'center',behavior:'smooth'});return}
+  const btn=f.querySelector('.ce-save');btn.disabled=true;btn.textContent='Salvando…';
+  try{const v=Object.fromEntries(new FormData(f));
+   const put=async l=>{const ids=[];for(const it of l){if(it.id){ids.push(it.id);continue}const id=crypto.randomUUID();await imagePut(id,it.blob);ids.push(id)}return ids};
+   const qi=await put(st.q),si=await put(st.s);st.removed.forEach(imageDelete);
+   const base={subject:v.subject,topic:(v.topic||'').trim(),date:v.date,reason:v.reason,notes:v.notes||'',next:v.next||shiftDate(v.date,7),images:qi,solutionImages:si};
+   if('solution' in v)base.solution=v.solution;
+   if(edit)Object.assign(x,base);else db.errors.push({...base,id:crypto.randomUUID(),attempts:[],fixed:false});
+   [...st.q,...st.s].forEach(i=>URL.revokeObjectURL(i.url));closeModal();save();
+  }catch(ex){btn.disabled=false;btn.textContent=edit?'Salvar alterações':'Salvar questão';alert('Não foi possível guardar as imagens neste aparelho. Verifique o espaço de armazenamento e tente de novo.')}};
+}
+window.editError=id=>{const x=db.errors.find(e=>e.id===id);if(x)ceForm(x)};
+window.removeError=id=>{const x=db.errors.find(e=>e.id===id);if(x&&confirm('Excluir esta questão e suas imagens (questão e resolução)?')){[...(x.images||[]),...(x.solutionImages||[])].forEach(imageDelete);db.errors=db.errors.filter(e=>e.id!==id);save()}};
+
+/* ---------- tela de refazer ---------- */
+async function ceOpenRedo(id){
+ const x=db.errors.find(e=>e.id===id);if(!x)return;
+ const load=async ids=>{const u=[];for(const k of ids||[]){const b=await ceImg(k);if(b)u.push(URL.createObjectURL(b))}return u};
+ const qU=await load(x.images),sU=await load(x.solutionImages),t=dateISO(),s0=ceStatus(x);
+ const hasRes=sU.length||(x.solution||'').trim();
+ const figs=(u,tag)=>u.map((src,n)=>`<button type="button" class="ce-fig" data-zoom="${tag}:${n}" aria-label="Ampliar imagem"><img src="${src}" alt="${tag==='q'?'Questão':'Resolução'} ${n+1}"><span class="ce-zhint">${ceIc.zoom}Ampliar</span></button>`).join('');
+ const ov=document.createElement('div');ov.className='ce-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ ov.innerHTML=`<header class="ce-rh"><button class="ce-back" data-r="close" aria-label="Voltar">${ceIc.back}</button><div class="ce-rt"><div class="ce-rtop"><span class="ce-subj" style="--sc:${ceColor(x.subject)}"><i></i>${esc(x.subject)}</span><span class="ce-pill ${s0.k}" id="ceRPill">${s0.ic}${s0.l}</span></div><h2>${esc(x.topic)}</h2><small>Tentativa nº ${(x.attempts||[]).length+1} · erro em ${fmt(x.date)}${x.reason?' · '+esc(x.reason):''}</small></div></header>
+ <div class="ce-rbody"><div class="ce-rgrid">
+  <section class="ce-sec"><div class="ce-seclab">${ceIc.img}Questão original</div>${qU.length?figs(qU,'q'):`<div class="ce-lock"><span class="ce-lic">${ceIc.img}</span><strong>Imagem indisponível</strong><span class="t">A imagem desta questão não foi encontrada neste aparelho.</span></div>`}</section>
+  <section class="ce-sec"><div class="ce-seclab">${ceIc.check}Resolução cadastrada<span class="ce-tag" id="ceRTag" hidden>visível</span></div>
+   <div class="ce-lock" id="ceRLock"><span class="ce-lic">${ceIc.lock}</span><strong>${hasRes?'Resolução oculta':'Sem resolução cadastrada'}</strong><span class="t">${hasRes?'Resolva a questão primeiro. Quando terminar, toque para conferir a resolução.':'Você ainda não adicionou a foto da resolução desta questão.'}</span>${hasRes?`<button class="ce-btn" type="button" data-r="reveal">${ceIc.eye}Ver resolução</button>`:`<button class="ce-btn ghost" type="button" data-r="addres">${ceIc.cam}Adicionar resolução</button>`}</div>
+   <div id="ceRSol" hidden>${figs(sU,'s')}${(x.solution||'').trim()?`<div class="ce-legacy">${esc(x.solution)}</div>`:''}<button class="ce-btn ghost" type="button" data-r="hide">${ceIc.eyeoff}Ocultar resolução</button></div>
+   <div class="ce-seclab" style="margin-top:8px">Anotação da tentativa (opcional)</div><textarea class="ce-note" id="ceNote" placeholder="Como foi sua resolução? O que errou?"></textarea></section>
+ </div></div>
+ <footer class="ce-rf"><div class="q">Como foi?<small>Marque o resultado quando terminar</small></div><button class="ce-res bad" type="button" data-r="bad">${ceIc.x}Errei</button><button class="ce-res good" type="button" data-r="good">${ceIc.check}Acertei</button></footer>`;
+ document.body.appendChild(ov);ov.querySelector('.ce-rbody').scrollTop=0;
+ let timer=0,snap=null,ok=false,done=false;
+ const o={close(){clearTimeout(timer);if(!ov.isConnected)return;ov.remove();cePop(o);[...qU,...sU].forEach(u=>URL.revokeObjectURL(u));
+   if(done){const c=ok&&document.querySelector(`.ce-card[data-id="${id}"]`);if(c){c.classList.add('ce-out');setTimeout(renderAll,430)}else renderAll()}}};
+ cePush(o);
+ const fb=(good)=>{const next=shiftDate(t,7);const d=document.createElement('div');d.className='ce-fb '+(good?'good':'bad');
+  d.innerHTML=`<div class="ce-fbc"><div class="ce-fbring">${good?'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 1 0 18.2 17"/><path d="M20.5 4.5v6h-6"/></svg>'}</div><h3>${good?'Corrigida! 🎉':'Vamos tentar de novo'}</h3><p>${good?'Questão marcada como corrigida e removida da lista de pendentes. Ela fica guardada no arquivo.':`Ela continua nas pendências. Nova revisão agendada para <b>${fmt(next)}</b>.`}</p><div class="row"><button class="ce-btn ghost" type="button" data-r="undo">Desfazer</button><button class="ce-btn" type="button" data-r="cont">Continuar</button></div></div>`;
+  ov.appendChild(d);timer=setTimeout(o.close,3200)};
+ ov.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]');if(z){const[k,n]=z.dataset.zoom.split(':');ceZoom(k==='q'?qU:sU,+n);return}
+  const b=e.target.closest('[data-r]');if(!b)return;const a=b.dataset.r;
+  if(a==='close'){o.close()}
+  else if(a==='reveal'){ov.querySelector('#ceRLock').hidden=true;ov.querySelector('#ceRSol').hidden=false;ov.querySelector('#ceRTag').hidden=false;ov.querySelector('#ceRSol').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  else if(a==='hide'){ov.querySelector('#ceRSol').hidden=true;ov.querySelector('#ceRTag').hidden=true;ov.querySelector('#ceRLock').hidden=false}
+  else if(a==='addres'){o.close();editError(id)}
+  else if(a==='good'||a==='bad'){
+   if(done)return;ok=a==='good';done=true;
+   snap={fixed:x.fixed,fixedDate:x.fixedDate,next:x.next,n:(x.attempts||[]).length};
+   x.attempts=x.attempts||[];x.attempts.push({date:t,correct:ok,note:(ov.querySelector('#ceNote').value||'').trim()});
+   if(ok){x.fixed=true;x.fixedDate=t;const p=ov.querySelector('#ceRPill');p.className='ce-pill ok';p.innerHTML=ceIc.check+'Corrigida'}else{x.fixed=false;x.next=shiftDate(t,7)}
+   ceSaveQuiet();fb(ok)}
+  else if(a==='undo'){clearTimeout(timer);x.attempts.length=snap.n;x.fixed=snap.fixed;x.fixedDate=snap.fixedDate;x.next=snap.next;if(!x.fixedDate)delete x.fixedDate;ceSaveQuiet();done=false;ok=false;
+   const p=ov.querySelector('#ceRPill');p.className='ce-pill '+s0.k;p.innerHTML=s0.ic+s0.l;ov.querySelector('.ce-fb').remove()}
+  else if(a==='cont'){o.close()}
+ });
+}
+window.reviewError=ceOpenRedo;
+
+/* ---------- arquivo de corrigidas (fora da lista principal) ---------- */
+function ceArchive(){
+ const fx=db.errors.filter(e=>e.fixed).sort((a,b)=>(b.fixedDate||'').localeCompare(a.fixedDate||''));
+ openModal('Questões corrigidas',fx.length?`<div id="ceArch"><p class="muted small" style="margin:0 0 12px">Estas questões já foram corrigidas e não aparecem mais na lista de pendentes. Elas continuam contando nas suas estatísticas.</p>`+fx.map(x=>`<div class="ce-arow" data-id="${x.id}"><div><strong>${esc(x.topic)}</strong><small>${esc(x.subject)} · corrigida em ${x.fixedDate?fmt(x.fixedDate):'—'} · ${cePlural((x.attempts||[]).length,'tentativa','tentativas')}</small></div><button class="ce-upb" type="button" data-a="reopen">Reabrir</button><button class="ce-upb" type="button" data-a="del" aria-label="Excluir">${ceIc.trash}</button></div>`).join('')+'</div>':'<div class="ce-empty"><strong>Nenhuma questão corrigida ainda</strong><span>Quando você marcar “Acertei”, a questão será guardada aqui.</span></div>');
+ const body=$('#ceArch');if(body)body.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.ce-arow').dataset.id,x=db.errors.find(r=>r.id===id);if(!x)return;
+  if(b.dataset.a==='reopen'){x.fixed=false;delete x.fixedDate;x.next=dateISO();save();ceArchive()}
+  else if(confirm('Excluir definitivamente esta questão e suas imagens?')){[...(x.images||[]),...(x.solutionImages||[])].forEach(imageDelete);db.errors=db.errors.filter(r=>r.id!==id);save();ceArchive()}}}
 function renderStats(){let s=sums(),acc=s.correct+s.wrong?Math.round(s.correct/(s.correct+s.wrong)*100)+'%':'—';$('#statHours').textContent=fmtHM(s.hours);$('#statQuestions').textContent=s.questions;$('#statAccuracy').textContent=acc;$('#statCards').textContent=s.cards;$('#statsHistory').innerHTML=db.progress.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(p=>`<div class="item"><div><strong>${fmt(p.date)}</strong><div class="small muted">${fmtHM(p.hours)} · ${p.questions} questões · ${p.correct} acertos · ${progressWrong(p)} erros</div></div></div>`).join('')||'<div class="empty">Registre seus estudos para gerar estatísticas.</div>';
 const all=Object.entries(ENEM_CHECKLIST).flatMap(([area,secs])=>secs.map(sec=>({area,section:sec.title,key:area+'|'+sec.title})));const done=all.filter(x=>db.checklist[x.key]).length;const totalHours=linkedStudy().reduce((n,x)=>n+(+x.hours||0),0);$('#checkStatsSummary').innerHTML=`<div class="card"><div class="stat-label">Títulos concluídos</div><div class="stat-value">${done}/${all.length}</div></div><div class="card"><div class="stat-label">Progresso do checklist</div><div class="stat-value">${all.length?Math.round(done/all.length*100):0}%</div></div><div class="card"><div class="stat-label">Horas vinculadas</div><div class="stat-value">${fmtHM(totalHours)}</div></div>`;
 $('#checkStatsBySubject').innerHTML=Object.entries(ENEM_CHECKLIST).map(([area,secs])=>{let keys=secs.map(x=>area+'|'+x.title);let finished=keys.filter(k=>db.checklist[k]).length;let hours=linkedStudy().filter(x=>x.checklistKey&&x.checklistKey.startsWith(area+'|')).reduce((n,x)=>n+(+x.hours||0),0);return `<div class="item"><div style="flex:1"><strong>${esc(area)}</strong><div class="small muted">${finished}/${keys.length} títulos concluídos · ${fmtHM(hours)} estudadas</div><div class="progress" style="margin-top:7px"><span style="width:${keys.length?finished/keys.length*100:0}%"></span></div></div><span class="pill">${keys.length?Math.round(finished/keys.length*100):0}%</span></div>`}).join('');
