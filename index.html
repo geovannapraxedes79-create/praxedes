@@ -1785,6 +1785,55 @@ html.ce-lock,html.ce-lock body{overflow:hidden!important}
 @media(hover:none){.ce-card:hover{transform:none;box-shadow:var(--card-shadow)}.ce-card:active{transform:scale(.985);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.ce-kpi:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.ce-card,.ce-ov,.ce-fb,.ce-fbring,.ce-fbring svg path{animation:none!important}.ce-card,.ce-thumb img{transition:none}}
 
+
+/* ===== Revisão espaçada v2 ===== */
+.rv-act{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.rv-act:hover{color:var(--text);border-color:var(--accent)}.rv-act.del:hover{color:#ff718f;border-color:#ff718f}
+.rv-act svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+td.rv-actions{white-space:nowrap;text-align:right}td.rv-actions .rv-act{margin-left:3px}
+.rv-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:750;vertical-align:middle;white-space:nowrap;border:1px solid var(--line-2);color:var(--muted)}
+.rv-badge.late{background:#ff718f22;color:#ff718f;border-color:#ff718f66}
+.rv-badge.today{background:#b18aff22;color:#c4a8ff;border-color:#b18aff66}
+.rv-badge.fin{background:#35c6a022;color:#35c6a0;border-color:#35c6a066}
+.subject-tag.rv-custom{border-style:dashed}
+.rv-link-dot{color:var(--accent-soft);font-size:12px;margin-left:3px}
+.rv-dash{color:var(--line-2)}
+tr.rv-fin td:not(.rv-actions){opacity:.78}
+td.rv-c input{accent-color:#8b7cff}
+td.rv-c[data-st=done] input{accent-color:#35c6a0}
+td.rv-c[data-st=late] input{accent-color:#ff718f;outline:2px solid #ff718f77;outline-offset:2px;border-radius:3px}
+td.rv-c[data-st=today] input{accent-color:#b18aff;outline:2px solid #b18aff88;outline-offset:2px;border-radius:3px}
+.review-topic-row.rv-flash,.card.rv-flash{animation:rvflash 2s ease}
+@keyframes rvflash{0%,55%{box-shadow:0 0 0 2px var(--accent),0 0 26px #9b6cff66}100%{box-shadow:0 0 0 0 transparent}}
+.rv-err{padding:9px 12px;border-radius:10px;background:#ff718f1c;border:1px solid #ff718f66;color:#ffc4d0;font-size:13px;margin-bottom:10px}
+.rv-err[hidden]{display:none}
+.rv-prev{font-size:12px;color:var(--muted)}.rv-prev b{color:var(--accent-text)}
+.rv-hist{width:100%;border-collapse:collapse;font-size:13px}.rv-hist th,.rv-hist td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.rv-hist th{font-size:11px;color:var(--muted)}
+.rv-ckbtns{display:flex;gap:6px;flex-wrap:wrap}.rv-ckbadge{color:var(--accent-text);font-weight:700}
+#rvToast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;background:#1b2447;color:var(--text);border:1px solid var(--line-2);font-size:13px;line-height:1.35;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:10050;text-align:center}
+#rvToast.show{opacity:1;transform:translate(-50%,0)}#rvToast.ok{border-color:#35c6a0}#rvToast.err{border-color:#ff718f;color:#ffd5de}
+@media (max-width:700px){
+ .review-table td.rv-off{display:none!important}
+ .review-table td.rv-actions{display:flex!important;justify-content:flex-end!important;align-items:center;gap:6px;grid-column:1/-1;order:1;margin-top:6px}
+ .review-table tr.rv-n4 td.rv-actions{grid-column:5/-1}
+ .review-table tr.rv-n6 td.rv-actions{grid-column:7/-1}
+ .review-table td:nth-child(15){order:2}
+ .review-table .rv-act{width:34px;height:34px;margin:0}
+ .review-table td.rv-c[data-st=late]::before{color:#ff718f!important}
+ .review-table td.rv-c[data-st=today]::before{color:#c4a8ff!important}
+ .review-table td.rv-c[data-st=done]::before{color:#35c6a0!important}
+ .review-table td:nth-child(5) .rv-badge{margin-top:2px}
+ #rvToast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (min-width:701px){
+ .review-table th,.review-table td{padding:8px 5px!important}
+ .review-table .notes-input{width:104px!important;min-width:0!important}
+ .review-table .rv-act{width:26px;height:26px}.review-table .rv-act svg{width:13px;height:13px}
+ .review-table td.rv-actions .rv-act{margin-left:2px}
+ .review-table td:first-child{min-width:150px}
+ .review-table th:last-child,.review-table td.rv-actions{position:sticky;right:0;z-index:2;background:var(--panel)!important;box-shadow:-8px 0 10px -8px #000a}
+}
 </style>
 </head>
 <body>
@@ -1896,7 +1945,7 @@ html.ce-lock,html.ce-lock body{overflow:hidden!important}
 <div class="ce-banner" id="ceBanner"></div>
 </div></section>
 <section class="view" id="estatisticas"><div id="statsPlus"></div><div class="grid stats"><div class="card"><div class="stat-label">Horas registradas</div><div class="stat-value" id="statHours">0h</div></div><div class="card"><div class="stat-label">Questões resolvidas</div><div class="stat-value" id="statQuestions">0</div></div><div class="card"><div class="stat-label">Taxa de acerto</div><div class="stat-value" id="statAccuracy">—</div></div><div class="card"><div class="stat-label">Flashcards</div><div class="stat-value" id="statCards">0</div></div></div><div class="card"><h2 class="section-title">Progresso do Checklist ENEM 2027</h2><p class="muted small">Horas vinculadas aos títulos e temas específicos, além dos conteúdos concluídos.</p><div class="grid stats" id="checkStatsSummary" style="margin:14px 0"></div><div id="checkStatsBySubject" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Horas estudadas por título e subtítulo</h2><div id="checkStatsTopics" class="list"></div></div><div class="card" style="margin-top:16px"><h2 class="section-title">Registros recentes</h2><div id="statsHistory"></div></div><div class="card backup-card"><div class="backup-row"><div><h2 class="section-title" style="margin:0 0 3px">Backup dos dados</h2><p class="muted small" style="margin:0">Baixe uma cópia ou carregue os dados de outro aparelho.</p></div><div class="backup-btns"><button class="btn secondary" id="bkExport" type="button" title="Baixar backup dos dados">⬇ Exportar</button><button class="btn secondary" id="bkImport" type="button" title="Carregar backup de outro aparelho">⬆ Importar</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></div></div></section>
-<section class="view" id="revisao"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:2px">Revisão espaçada</h2><p class="review-caption">Ordenado por prioridade: atrasadas e de hoje primeiro; as mais antigas e já revisadas ficam embaixo</p></div><button class="btn" id="addTopicBtn">＋ Novo tópico</button></div><div class="review-wrap"><table class="review-table"><thead><tr><th>Assunto</th><th>Dificuldade</th><th>Matéria</th><th>1º contato</th><th>Próxima revisão</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th><th>R9</th><th>Notas</th></tr></thead><tbody id="topicTable"></tbody></table></div><div id="topicEmpty" class="empty" style="display:none;margin-top:12px">Nenhum tópico cadastrado. Use “Novo tópico” para começar.</div><div id="topicFormWrap" class="hidden" style="margin-top:18px"><h3 class="section-title">Cadastrar tópico</h3><form id="topicForm" class="formgrid"><div class="field"><label>Assunto</label><input name="title" required placeholder="Ex.: Função quadrática"></div><div class="field"><label>Matéria</label><select name="subject" class="subjectSelect"></select></div><div class="field"><label>Data da primeira aula</label><input type="date" name="date" required></div><div class="field"><label>Dificuldade</label><select name="difficulty"><option>Fácil</option><option selected>Média</option><option>Difícil</option></select></div><div class="field full"><label>Notas</label><input name="notes" placeholder="Observações (opcional)"></div><div class="field full"><div class="actions"><button class="btn">＋ Cadastrar tópico</button><button type="button" class="btn secondary" id="cancelTopic">Cancelar</button></div></div></form></div></div></section>
+<section class="view" id="revisao"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:2px">Revisão espaçada</h2><p class="review-caption">Ordenado por prioridade: atrasadas e de hoje primeiro; as mais antigas e já revisadas ficam embaixo</p></div><button class="btn" id="addTopicBtn" type="button">＋ Novo tópico</button></div><div class="review-wrap"><table class="review-table"><thead><tr><th>Assunto</th><th>Dificuldade</th><th>Matéria</th><th>1º contato</th><th>Próxima revisão</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th><th>R9</th><th>Notas</th><th>Ações</th></tr></thead><tbody id="topicTable"></tbody></table></div><div id="topicEmpty" class="empty" style="display:none;margin-top:12px">Nenhum tópico cadastrado. Use “Novo tópico” para começar.</div></div></section>
 <section class="view" id="checklist"><div class="card"><div class="review-heading"><div><h2 class="section-title" style="margin-bottom:3px">Checklist ENEM 2027</h2><p class="muted small">Marque os títulos conforme concluir. Ao planejar pelo mapa, vincule a atividade ao título principal da checklist.</p></div></div><div class="grid stats" id="checklistStats" style="margin-top:16px"></div><div class="toolbar"><select id="checkSubject"></select><input id="checkSearch" placeholder="Buscar tópico ou assunto"></div><div id="checklistContent" class="list"></div></div></section>
 
 <section class="view" id="materias"><div class="card"><h2 class="section-title">Minhas matérias</h2><form id="subjectForm" class="toolbar"><input name="name" placeholder="Nome da matéria" required><input name="color" type="color" value="#6558d3" title="Cor"><button class="btn">Adicionar matéria</button></form><div id="subjectList" class="list"></div></div></section>
@@ -1910,6 +1959,43 @@ let period='daily',editProgress=null,imagesDB;
 if(!db.langRenamed){const R=o=>{if(o&&o.subject==='Português')o.subject='Linguagens'};['activities','studySessions','topics','errors','progress'].forEach(k=>(db[k]||[]).forEach(R));db.subjects=[...new Set((db.subjects||[]).map(x=>x==='Português'?'Linguagens':x))];db.langRenamed=true;localStorage.setItem(KEY,JSON.stringify(db));}
 if(!db.checklist)db.checklist={};
 if(!db.studySessions)db.studySessions=[];
+/* ===== Revisão espaçada: configuração do algoritmo =====
+   Cada nível define a lista de intervalos (em dias) entre as revisões; a quantidade de revisões = tamanho da lista (máx. 9).
+   R1 conta a partir do 1º contato; as demais, a partir da data em que a revisão anterior foi concluída.
+   Para ajustar no futuro sem mexer no restante: edite aqui ou defina db.reviewConfig={'Fácil':{intervals:[...]},...}. */
+const REVIEW_CFG={
+ 'Fácil':{intervals:[3,14,45,120]},
+ 'Média':{intervals:[1,5,14,30,60,120]},
+ 'Difícil':{intervals:[1,3,7,14,21,30,45,60,90]}
+};
+const REVIEW_MAX=9;
+function revNormDiff(d){d=String(d||'');if(d==='Muito fácil')return 'Fácil';if(d==='Muito difícil')return 'Difícil';return REVIEW_CFG[d]?d:'Média'}
+function revIntervals(d){d=revNormDiff(d);const o=(db.reviewConfig||{})[d];const a=(o&&Array.isArray(o.intervals)&&o.intervals.length?o.intervals:REVIEW_CFG[d].intervals).map(x=>Math.max(1,Math.round(+x)||1));return a.slice(0,REVIEW_MAX)}
+/* Recalcula SOMENTE as revisões futuras. As concluídas (e suas datas) nunca são alteradas. */
+function revRebuild(t,firstDue){
+ t.difficulty=revNormDiff(t.difficulty);
+ const iv=revIntervals(t.difficulty);
+ const out=(t.reviews||[]).filter(r=>r&&r.done).map((r,i)=>({n:i+1,due:r.due||r.done,done:r.done}));
+ const total=Math.max(iv.length,out.length);
+ const start=out.length;
+ let base=start?out[start-1].done:t.date;
+ for(let i=start;i<total;i++){
+  const due=(i===start&&firstDue)?firstDue:shiftDate(base,iv[Math.min(i,iv.length-1)]);
+  out.push({n:i+1,due:due,done:null});base=due}
+ t.reviews=out;revSync(t)}
+/* Campos legados (done/step/next) continuam sincronizados para o restante da plataforma. */
+function revSync(t){const rs=t.reviews||[],dn=rs.filter(r=>r.done),nx=rs.find(r=>!r.done);t.done=dn.map(r=>r.done);t.step=dn.length;t.finished=!nx&&rs.length>0;t.next=nx?nx.due:null}
+function revStatus(r,today){return r.done?'done':r.due<today?'late':r.due===today?'today':'pending'}
+/* Migração não destrutiva dos tópicos antigos (preserva revisões já feitas e a próxima data). */
+function revMigrate(){let ch=false;(db.topics||[]).forEach(t=>{if(t.rv===2)return;
+ t.difficulty=revNormDiff(t.difficulty);t.date=t.date||dateISO();t.notes=t.notes||'';
+ const dd=(Array.isArray(t.done)?t.done:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));
+ t.reviews=dd.map((d,i)=>({n:i+1,due:d,done:d}));
+ t.custom=!(db.subjects||[]).includes(t.subject);t.checklistKey=t.checklistKey||null;t.source=t.source||'manual';t.log=t.log||[];
+ const fd=/^\d{4}-\d{2}-\d{2}$/.test(t.next||'')?t.next:undefined;
+ revRebuild(t,fd);t.rv=2;ch=true});
+ if(ch)localStorage.setItem(KEY,JSON.stringify(db))}
+revMigrate();
 // Compatibilidade: erros passam a ser sempre calculados (questões - acertos).
 (db.progress||[]).forEach(p=>{p.questions=Math.max(0,Number(p.questions)||0);p.correct=Math.min(p.questions,Math.max(0,Number(p.correct)||0));p.wrong=progressWrong(p)});
 if(!db.dailyHourOverrides)db.dailyHourOverrides={};
@@ -2408,12 +2494,133 @@ function renderStats(){let s=sums(),acc=s.correct+s.wrong?Math.round(s.correct/(
 const all=Object.entries(ENEM_CHECKLIST).flatMap(([area,secs])=>secs.map(sec=>({area,section:sec.title,key:area+'|'+sec.title})));const done=all.filter(x=>db.checklist[x.key]).length;const totalHours=linkedStudy().reduce((n,x)=>n+(+x.hours||0),0);$('#checkStatsSummary').innerHTML=`<div class="card"><div class="stat-label">Títulos concluídos</div><div class="stat-value">${done}/${all.length}</div></div><div class="card"><div class="stat-label">Progresso do checklist</div><div class="stat-value">${all.length?Math.round(done/all.length*100):0}%</div></div><div class="card"><div class="stat-label">Horas vinculadas</div><div class="stat-value">${fmtHM(totalHours)}</div></div>`;
 $('#checkStatsBySubject').innerHTML=Object.entries(ENEM_CHECKLIST).map(([area,secs])=>{let keys=secs.map(x=>area+'|'+x.title);let finished=keys.filter(k=>db.checklist[k]).length;let hours=linkedStudy().filter(x=>x.checklistKey&&x.checklistKey.startsWith(area+'|')).reduce((n,x)=>n+(+x.hours||0),0);return `<div class="item"><div style="flex:1"><strong>${esc(area)}</strong><div class="small muted">${finished}/${keys.length} títulos concluídos · ${fmtHM(hours)} estudadas</div><div class="progress" style="margin-top:7px"><span style="width:${keys.length?finished/keys.length*100:0}%"></span></div></div><span class="pill">${keys.length?Math.round(finished/keys.length*100):0}%</span></div>`}).join('');
 let grouped={};linkedStudy().filter(x=>x.checklistKey).forEach(x=>{let parts=x.checklistKey.split('|');let key=parts.slice(0,2).join('|');let sub=x.checklistSubtopic||parts[2]||'Sem subtítulo específico';let id=key+'|'+sub;if(!grouped[id])grouped[id]={area:parts[0],section:parts[1],sub,hours:0};grouped[id].hours+=(+x.hours||0)});let ranked=Object.values(grouped).sort((a,b)=>b.hours-a.hours);$('#checkStatsTopics').innerHTML=ranked.length?ranked.map(x=>`<div class="item"><div style="flex:1"><strong>${esc(x.section)}</strong><div class="small muted">${esc(x.area)} · ${esc(x.sub)}</div></div><span class="pill">${fmtHM(x.hours)}</span></div>`).join(''):'<div class="empty">As horas por título e subtítulo aparecerão aqui quando você registrar um estudo vinculado no Mapa Competitivo.</div>'}
-$('#topicForm').elements.date.value=dateISO();$('#addTopicBtn').onclick=()=>$('#topicFormWrap').classList.remove('hidden');$('#cancelTopic').onclick=()=>$('#topicFormWrap').classList.add('hidden');$('#topicForm').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));db.topics.push({...o,id:crypto.randomUUID(),next:shiftDate(o.date,1),step:0,done:[],notes:o.notes||''});e.target.reset();e.target.elements.date.value=dateISO();$('#topicFormWrap').classList.add('hidden');save()};
-function renderTopics(){let intervals=[1,7,30,60,90,120,150,180,210];$('#topicEmpty').style.display=db.topics.length?'none':'block';const _today=dateISO(),_rank=t=>{let n=(t.done||[]).length;if(n>=intervals.length)return[3,0,0];let due=t.next&&t.next<=_today;return due?[0,t.next,0]:[1,-n,t.date||'']};$('#topicTable').innerHTML=[...db.topics].sort((a,b)=>{let x=_rank(a),y=_rank(b);if(x[0]!==y[0])return x[0]-y[0];if(x[0]===0)return String(x[1]).localeCompare(String(y[1]));if(x[0]===1){if(x[1]!==y[1])return x[1]-y[1];return String(y[2]).localeCompare(String(x[2]))}return 0}).map(t=>{let done=t.done||[],sc=subjectColor(t.subject,''),old=t.difficulty||'Média',dif=old==='Muito fácil'?'Fácil':old==='Muito difícil'?'Difícil':old;return `<tr class="review-topic-row" style="--topic-color:${sc}"><td class="topic-name"><span class="topic-subject-mark"></span>${esc(t.title)}</td><td><select class="pz-diff difficulty-select" style="--difficulty-color:${difficultyColor(dif)}" onchange="setDifficulty('${t.id}',this.value);this.style.setProperty('--difficulty-color',difficultyColor(this.value))">${DIFFS.map(d=>`<option ${d===dif?'selected':''}>${d}</option>`).join('')}</select></td><td><span class="subject-tag">${esc(t.subject)}</span></td><td>${fmt(t.date)}</td><td>${fmt(t.next)}</td>${intervals.map((days,i)=>`<td><input type="checkbox" aria-label="Revisão ${i+1}" ${done.length>i?'checked':''} onchange="markTopicReview('${t.id}',${i},this.checked)"></td>`).join('')}<td><input class="notes-input" value="${esc(t.notes||'')}" placeholder="Notas" onchange="saveTopicNote('${t.id}',this.value)"></td></tr>`}).join('')}
-window.markTopicReview=(id,index,checked)=>{let t=db.topics.find(x=>x.id===id);if(!t)return;t.done=t.done||[];if(checked){while(t.done.length<=index)t.done.push(dateISO());t.step=Math.min(index+1,8);t.next=shiftDate(dateISO(),intervalsForTopic(t.step))}else{t.done=t.done.slice(0,index);t.step=t.done.length;t.next=shiftDate(t.date, t.step===0?1:[1,7,30,60,90,120,150,180,210][Math.max(0,t.step-1)])}save()};
-function intervalsForTopic(step){return [1,7,30,60,90,120,150,180,210][Math.min(step,8)]}
+/* ===== Revisão espaçada: cadastro, agenda, histórico e integração com o checklist ===== */
+const RV_ISO=/^\d{4}-\d{2}-\d{2}$/;
+const rvNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const rvEnc=k=>encodeURIComponent(k).replace(/'/g,'%27');
+const rvArea=k=>String(k||'').split('|')[0];
+const rvId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const rvDays=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const rvFind=id=>db.topics.find(x=>x.id===id);
+function rvToast(msg,kind){let el=document.getElementById('rvToast');if(!el){el=document.createElement('div');el.id='rvToast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.className='show '+(kind||'ok');clearTimeout(rvToast.t);rvToast.t=setTimeout(()=>{el.className=''},kind==='err'?5200:3400)}
+function rvColor(t){const c=subjectColor(t.subject,'');if(t.custom&&['#0891b2','#65a30d','#be123c','#4338ca'].includes(c)){let h=0;for(const ch of rvNorm(t.subject))h=(h*31+ch.charCodeAt(0))%360;return 'hsl('+h+' 68% 58%)'}return c}
+/* Prioridade: 1 atrasadas · 2 hoje · 3 próximos 7 dias · 4 datas futuras · 5 finalizadas */
+function rvGroup(t,today){if(t.finished||!t.next)return 5;if(t.next<today)return 1;if(t.next===today)return 2;return t.next<=shiftDate(today,7)?3:4}
+function rvSorted(){const today=dateISO(),ttl=(a,b)=>String(a.title).localeCompare(String(b.title),'pt-BR');return [...db.topics].sort((a,b)=>{const ga=rvGroup(a,today),gb=rvGroup(b,today);if(ga!==gb)return ga-gb;if(ga===5){const la=(a.done||[]).slice(-1)[0]||'',lb=(b.done||[]).slice(-1)[0]||'';return lb.localeCompare(la)||ttl(a,b)}return String(a.next).localeCompare(String(b.next))||ttl(a,b)})}
+function rvDup(c,ignoreId){return db.topics.find(t=>t.id!==ignoreId&&((c.checklistKey&&t.checklistKey===c.checklistKey)||(rvNorm(t.title)===rvNorm(c.title)&&rvNorm(t.subject)===rvNorm(c.subject)&&(!c.checklistKey||!t.checklistKey))))}
+
+/* ---- ações sobre as revisões ---- */
+window.rvChip=(id,n,el)=>{const t=rvFind(id);if(!t)return;const dn=(t.done||[]).length;
+ if(el.checked){
+  if(n!==dn+1){el.checked=false;rvToast('Conclua as revisões em ordem: a próxima é a R'+(dn+1)+'.','err');return}
+  t.reviews[n-1].done=dateISO();revRebuild(t);save();
+  const nx=t.reviews.find(r=>!r.done);
+  rvToast(nx?'R'+n+' concluída. Próxima (R'+nx.n+'): '+fmt(nx.due)+'.':'Revisões finalizadas! O histórico de “'+t.title+'” foi mantido.')
+ }else{
+  if(n!==dn){el.checked=true;rvToast('Só é possível desfazer a última revisão concluída (R'+dn+').','err');return}
+  t.reviews[n-1].done=null;revRebuild(t);save();rvToast('R'+n+' desfeita.')}};
+window.completeTopic=id=>{const t=rvFind(id);if(!t||t.finished)return;const el={checked:true};window.rvChip(id,(t.done||[]).length+1,el)};
+window.setDifficulty=(id,v)=>{const t=rvFind(id);if(!t)return;v=revNormDiff(v);const old=revNormDiff(t.difficulty);if(v===old)return;
+ (t.log=t.log||[]).push({d:dateISO(),from:old,to:v,done:(t.done||[]).length});t.difficulty=v;revRebuild(t);save();
+ const rem=t.reviews.filter(r=>!r.done).length;
+ rvToast(rem?'Dificuldade: '+v+'. '+(t.done||[]).length+' concluída(s) preservada(s); faltam '+rem+', próxima em '+fmt(t.next)+'.':'Dificuldade: '+v+'. Todas as revisões já estavam concluídas.')};
 window.saveTopicNote=(id,value)=>{let t=db.topics.find(x=>x.id===id);if(t){t.notes=value;localStorage.setItem(KEY,JSON.stringify(db))}};
-window.completeTopic=id=>{let t=db.topics.find(x=>x.id===id);if(t){t.done=t.done||[];let i=t.done.length;if(i<9){t.done.push(dateISO());t.step=i+1;t.next=shiftDate(dateISO(),intervalsForTopic(t.step))}save()}};window.deleteTopic=id=>{if(confirm('Excluir tópico?')){db.topics=db.topics.filter(t=>t.id!==id);save()}};
+window.deleteTopic=id=>{const t=rvFind(id);if(!t)return;if(confirm('Excluir “'+t.title+'” e todo o histórico de revisões? O item do checklist não é alterado.')){db.topics=db.topics.filter(x=>x.id!==id);save();rvToast('Tópico excluído.')}};
+
+/* ---- navegação entre checklist e revisão ---- */
+function rvFlash(el){if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('rv-flash');setTimeout(()=>el.classList.remove('rv-flash'),2200)}
+window.rvOpenTopic=id=>{closeModal();showView('revisao');setTimeout(()=>rvFlash(document.querySelector('[data-tid="'+id+'"]')),80)};
+window.rvOpenChecklist=enc=>{const key=decodeURIComponent(enc),area=rvArea(key);closeModal();const s=$('#checkSubject'),q=$('#checkSearch');if(q)q.value='';if(s&&ENEM_CHECKLIST[area])s.value=area;showView('checklist');setTimeout(()=>rvFlash([...document.querySelectorAll('[data-ck]')].find(x=>x.dataset.ck===key)),80)};
+window.rvFromChecklist=enc=>{const key=decodeURIComponent(enc),ex=db.topics.find(t=>t.checklistKey===key);if(ex){window.rvOpenTopic(ex.id);return}window.rvOpenForm(null,{checklistKey:key})};
+function rvCkBadge(key){const t=db.topics.find(x=>x.checklistKey===key);if(!t)return '';const n=(t.reviews||[]).length,d=(t.done||[]).length;return ' · <span class="rv-ckbadge">↻ '+(t.finished?'Revisão finalizada':'Revisão R'+(d+1)+'/'+n)+'</span>'}
+function rvCkBtn(key){const ex=db.topics.some(t=>t.checklistKey===key);return '<button type="button" class="btn secondary small" onclick="rvFromChecklist(\''+rvEnc(key)+'\')">'+(ex?'↻ Ver revisão':'↻ Revisar')+'</button>'}
+
+/* ---- formulário (novo / editar) ---- */
+function rvLinkOptions(subject,selected,ignoreId){
+ const area=subject&&ENEM_CHECKLIST[subject]?subject:(subject==='Literatura'?'Linguagens':null),areas=area?[area]:Object.keys(ENEM_CHECKLIST);
+ let o='<option value="">Sem vínculo com o checklist</option>';
+ for(const a of areas){const g=ENEM_CHECKLIST[a].map(s=>{const k=a+'|'+s.title,ex=db.topics.some(t=>t.checklistKey===k&&t.id!==ignoreId);return '<option value="'+esc(k)+'"'+(k===selected?' selected':'')+'>'+esc(s.title)+(ex?' (já em revisão)':'')+'</option>'}).join('');o+=area?g:'<optgroup label="'+esc(a)+'">'+g+'</optgroup>'}
+ return o}
+window.rvOpenForm=(id,pre)=>{
+ const ed=id?rvFind(id):null;if(id&&!ed)return;
+ const P=Object.assign({title:'',subject:'',custom:false,difficulty:'Média',date:dateISO(),notes:'',checklistKey:''},ed||{},pre||{});
+ P.checklistKey=P.checklistKey||'';
+ if(P.checklistKey){if(!P.title)P.title=P.checklistKey.split('|').slice(1).join('|');P.subject=rvArea(P.checklistKey);P.custom=false}
+ const subs=[...db.subjects];Object.keys(ENEM_CHECKLIST).forEach(a=>{if(!subs.includes(a))subs.push(a)});
+ const isC=!!P.custom||(!!P.subject&&!subs.includes(P.subject)),cur=isC?'__custom__':(P.subject||subs[0]);
+ const customs=[...new Set(db.topics.filter(t=>t.custom).map(t=>t.subject))];
+ openModal(ed?'Editar tópico':'Novo tópico de revisão',
+ '<form id="rvForm" class="formgrid" novalidate>'+
+ '<div class="field full"><label>Nome do tópico *</label><input name="title" maxlength="120" autocomplete="off" placeholder="Ex.: Função quadrática" value="'+esc(P.title)+'"></div>'+
+ '<div class="field"><label>Matéria *</label><select name="subject">'+subs.map(s=>'<option'+(s===cur?' selected':'')+'>'+esc(s)+'</option>').join('')+'<option value="__custom__"'+(cur==='__custom__'?' selected':'')+'>Personalizado…</option></select></div>'+
+ '<div class="field'+(isC?'':' hidden')+'" id="rvCustomWrap"><label>Matéria ou categoria *</label><input name="customSubject" maxlength="60" list="rvCustomList" autocomplete="off" placeholder="Ex.: Citologia" value="'+esc(isC?P.subject:'')+'"><datalist id="rvCustomList">'+customs.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist></div>'+
+ '<div class="field"><label>Nível de dificuldade</label><select name="difficulty">'+DIFFS.map(d=>'<option'+(d===revNormDiff(P.difficulty)?' selected':'')+'>'+d+'</option>').join('')+'</select></div>'+
+ '<div class="field"><label>Data do primeiro contato *</label><input type="date" name="date" value="'+esc(P.date)+'"></div>'+
+ '<div class="field full"><label>Vincular a um item do checklist (opcional)</label><select name="checklistKey">'+rvLinkOptions(isC?'':cur,P.checklistKey,id)+'</select></div>'+
+ '<div class="field full"><label>Notas (opcional)</label><textarea name="notes" rows="2" maxlength="500" placeholder="Observações">'+esc(P.notes)+'</textarea></div>'+
+ '<div class="field full"><div class="rv-prev" id="rvPrev"></div></div>'+
+ '<div class="field full"><div id="rvErr" class="rv-err" role="alert" hidden></div><div class="actions"><button class="btn" type="submit">'+(ed?'Salvar alterações':'Salvar tópico')+'</button><button class="btn secondary" type="button" id="rvCancel">Cancelar</button></div></div></form>');
+ const f=document.getElementById('rvForm'),E=f.elements;
+ const err=(m,extra)=>{const e=document.getElementById('rvErr');e.innerHTML=esc(m)+(extra||'');e.hidden=false;try{e.scrollIntoView({block:'nearest'})}catch(_){}};
+ const prev=()=>{const d=E.date.value,dif=E.difficulty.value,el=document.getElementById('rvPrev');if(!RV_ISO.test(d)){el.textContent='';return}const iv=revIntervals(dif),dn=ed?(ed.done||[]).length:0;
+  el.innerHTML=dn?dn+' concluída(s) preservada(s) · faltam '+Math.max(0,iv.length-dn)+' no nível '+esc(dif):iv.length+' revisões no nível '+esc(dif)+' · R1 em <b>'+fmt(shiftDate(d,iv[0]))+'</b>'};
+ const setCustom=on=>document.getElementById('rvCustomWrap').classList.toggle('hidden',!on);
+ E.subject.onchange=()=>{const c=E.subject.value==='__custom__';setCustom(c);const keep=E.checklistKey.value;E.checklistKey.innerHTML=rvLinkOptions(c?'':E.subject.value,keep,id);if(c)E.customSubject.focus()};
+ E.checklistKey.onchange=()=>{const k=E.checklistKey.value;if(!k)return;const a=rvArea(k);if(![...E.subject.options].some(o=>o.value===a))E.subject.add(new Option(a,a));E.subject.value=a;setCustom(false);if(!E.title.value.trim())E.title.value=k.split('|').slice(1).join('|');const d=rvDup({checklistKey:k,title:E.title.value,subject:a},id);if(d)err('Este item já está na Revisão Espaçada.','<br><button type="button" class="btn secondary small" style="margin-top:6px" onclick="rvOpenTopic(\''+d.id+'\')">Ver tópico existente</button>');else document.getElementById('rvErr').hidden=true};
+ E.difficulty.onchange=prev;E.date.onchange=prev;E.date.oninput=prev;prev();
+ document.getElementById('rvCancel').onclick=closeModal;
+ f.onsubmit=e=>{e.preventDefault();document.getElementById('rvErr').hidden=true;
+  const title=E.title.value.trim().replace(/\s+/g,' '),key=E.checklistKey.value,date=E.date.value,dif=revNormDiff(E.difficulty.value),notes=E.notes.value.trim();
+  if(title.length<2){err('Informe o nome do tópico.');E.title.focus();return}
+  let subject,custom=false;
+  if(key){subject=rvArea(key)}
+  else if(E.subject.value==='__custom__'){const raw=E.customSubject.value.trim().replace(/\s+/g,' ');if(!raw){err('Escreva o nome da matéria ou categoria personalizada.');E.customSubject.focus();return}const m=subs.find(s=>rvNorm(s)===rvNorm(raw));subject=m||raw}
+  else subject=E.subject.value;
+  if(!subject){err('Escolha a matéria.');return}
+  custom=!db.subjects.includes(subject)&&!ENEM_CHECKLIST[subject];
+  if(!RV_ISO.test(date)||isNaN(new Date(date+'T12:00:00'))||date<'2000-01-01'){err('Informe uma data de primeiro contato válida.');E.date.focus();return}
+  const cand={title,subject,checklistKey:key||null},dup=rvDup(cand,id);
+  if(dup){err(dup.checklistKey&&key?'Este item do checklist já está na Revisão Espaçada.':'Já existe um tópico igual (“'+dup.title+'”) nesta matéria.','<br><button type="button" class="btn secondary small" style="margin-top:6px" onclick="rvOpenTopic(\''+dup.id+'\')">Ver tópico existente</button>');return}
+  const snap=JSON.stringify(db.topics);
+  try{
+   if(ed){const changed=ed.difficulty!==dif||ed.date!==date;if(ed.difficulty!==dif)(ed.log=ed.log||[]).push({d:dateISO(),from:ed.difficulty,to:dif,done:(ed.done||[]).length});
+    Object.assign(ed,{title,subject,custom,difficulty:dif,date,notes,checklistKey:key||null,source:key?'checklist':(ed.source||'manual')});if(changed)revRebuild(ed);
+    save();closeModal();rvToast('Tópico atualizado.')}
+   else{const t={id:rvId(),title,subject,custom,difficulty:dif,date,notes,checklistKey:key||null,source:key?'checklist':'manual',created:dateISO(),log:[],reviews:[],rv:2};revRebuild(t);db.topics.push(t);save();closeModal();
+    rvToast('Tópico cadastrado. R1 em '+fmt(t.next)+' · '+t.reviews.length+' revisões no total.')}
+  }catch(x){db.topics=JSON.parse(snap);err('Não foi possível salvar: '+(x&&x.message?x.message:x))}};
+ setTimeout(()=>{try{E.title.focus({preventScroll:true})}catch(_){}},60)};
+
+/* ---- histórico ---- */
+window.rvHistory=id=>{const t=rvFind(id);if(!t)return;const today=dateISO(),stT={done:'Concluída',late:'Atrasada',today:'Hoje',pending:'Pendente'};
+ const rows=(t.reviews||[]).map(r=>{const s=revStatus(r,today);return '<tr><td><b>R'+r.n+'</b></td><td>'+fmt(r.due)+'</td><td>'+(r.done?fmt(r.done):'—')+'</td><td><span class="rv-badge '+(s==='late'?'late':s==='today'?'today':s==='done'?'fin':'')+'">'+stT[s]+'</span></td></tr>'}).join('');
+ const log=(t.log||[]).map(l=>'<div class="small muted">'+fmt(l.d)+' · '+esc(l.from)+' → '+esc(l.to)+' ('+l.done+' concluída(s) mantida(s))</div>').join('');
+ openModal('Histórico',
+ '<div style="margin-bottom:10px"><strong>'+esc(t.title)+'</strong><div class="small muted">'+esc(t.subject)+(t.custom?' (personalizada)':'')+' · '+esc(revNormDiff(t.difficulty))+' · 1º contato '+fmt(t.date)+(t.checklistKey?' · Checklist: '+esc(t.checklistKey.split('|').slice(1).join('|')):'')+'</div></div>'+
+ '<div style="overflow-x:auto"><table class="rv-hist"><thead><tr><th>Etapa</th><th>Prevista</th><th>Concluída</th><th>Estado</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ (log?'<div style="margin-top:12px"><div class="small" style="font-weight:700;margin-bottom:4px">Mudanças de dificuldade</div>'+log+'</div>':'')+
+ (t.notes?'<div style="margin-top:12px" class="small"><b>Notas:</b> '+esc(t.notes)+'</div>':'')+
+ '<div class="actions" style="margin-top:14px"><button class="btn secondary small" onclick="closeModal();rvOpenForm(\''+t.id+'\')">Editar</button>'+(t.checklistKey?'<button class="btn secondary small" onclick="rvOpenChecklist(\''+rvEnc(t.checklistKey)+'\')">Ver no checklist</button>':'')+'</div>')};
+
+/* ---- lista ---- */
+function renderTopics(){const body=$('#topicTable');if(!body)return;$('#topicEmpty').style.display=db.topics.length?'none':'block';const today=dateISO();
+ const I=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+ body.innerHTML=rvSorted().map(t=>{const rs=t.reviews||[],dif=revNormDiff(t.difficulty),total=Math.min(rs.length,9),nx=rs.find(r=>!r.done),st=nx?revStatus(nx,today):'fin';
+  const nextCell=t.finished?'<span class="rv-badge fin">Finalizada</span>':fmt(t.next)+(st==='late'?' <span class="rv-badge late">'+rvDays(t.next,today)+'d atrasada</span>':st==='today'?' <span class="rv-badge today">Hoje</span>':'');
+  let cells='';for(let i=0;i<9;i++){if(i<total){const r=rs[i],s=revStatus(r,today),lb={done:'concluída em '+(r.done?fmt(r.done):''),late:'atrasada · prevista para '+fmt(r.due),today:'disponível hoje',pending:'prevista para '+fmt(r.due)}[s];
+   cells+='<td class="rv-c" data-st="'+s+'"><input type="checkbox" aria-label="Revisão '+(i+1)+': '+lb+'" title="R'+(i+1)+' · '+lb+'"'+(r.done?' checked':'')+' onchange="rvChip(\''+t.id+'\','+(i+1)+',this)"></td>'}else cells+='<td class="rv-off"><span class="rv-dash">–</span></td>'}
+  const act='<button type="button" class="rv-act" title="Histórico" aria-label="Histórico" onclick="rvHistory(\''+t.id+'\')">'+I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'</button>'+
+   (t.checklistKey?'<button type="button" class="rv-act" title="Ver no checklist" aria-label="Ver no checklist" onclick="rvOpenChecklist(\''+rvEnc(t.checklistKey)+'\')">'+I('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.3 2.8 2.8L16.2 9"/>')+'</button>':'')+
+   '<button type="button" class="rv-act" title="Editar" aria-label="Editar" onclick="rvOpenForm(\''+t.id+'\')">'+I('<path d="m16 4 4 4L8 20l-5 1 1-5z"/><path d="m14 6 4 4"/>')+'</button>'+
+   '<button type="button" class="rv-act del" title="Excluir" aria-label="Excluir" onclick="deleteTopic(\''+t.id+'\')">'+I('<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>')+'</button>';
+  return '<tr class="review-topic-row rv-n'+total+(t.finished?' rv-fin':'')+'" data-tid="'+t.id+'" style="--topic-color:'+rvColor(t)+'">'+
+   '<td class="topic-name"><span class="topic-subject-mark"></span>'+esc(t.title)+(t.checklistKey?' <span class="rv-link-dot" title="Vinculado ao checklist">☑</span>':'')+'</td>'+
+   '<td><select class="pz-diff difficulty-select" aria-label="Dificuldade" style="--difficulty-color:'+difficultyColor(dif)+'" onchange="setDifficulty(\''+t.id+'\',this.value)">'+DIFFS.map(d=>'<option'+(d===dif?' selected':'')+'>'+d+'</option>').join('')+'</select></td>'+
+   '<td><span class="subject-tag'+(t.custom?' rv-custom':'')+'">'+(t.custom?'✦ ':'')+esc(t.subject)+'</span></td>'+
+   '<td>'+fmt(t.date)+'</td><td>'+nextCell+'</td>'+cells+
+   '<td><input class="notes-input" value="'+esc(t.notes||'')+'" placeholder="Notas" aria-label="Notas" onchange="saveTopicNote(\''+t.id+'\',this.value)"></td>'+
+   '<td class="rv-actions">'+act+'</td></tr>'}).join('')}
+$('#addTopicBtn').onclick=()=>window.rvOpenForm();
 $('#subjectForm').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));if(!db.subjects.includes(o.name.trim()))db.subjects.push(o.name.trim());e.target.reset();save()};
 function renderSubjects(){$('#subjectList').innerHTML=db.subjects.map((s,i)=>`<div class="item"><strong>${esc(s)}</strong><button class="btn danger small" onclick="deleteSubject(${i})">Excluir</button></div>`).join('');$$('.subjectSelect').forEach(el=>el.innerHTML=subjectsOptions())}
 window.deleteSubject=i=>{if(confirm('Excluir matéria? Os registros antigos serão preservados.')){db.subjects.splice(i,1);save()}};
@@ -2437,7 +2644,7 @@ function renderChecklist(){
    const key=subject+'|'+sec.title, isDone=!!db.checklist[key];
    const h=(db.studySessions||[]).filter(x=>x.checklistKey===key || (x.checklistKey||'').startsWith(key+'|')).reduce((n,x)=>n+(+x.hours||0),0);
    const themes=sec.topics.filter(t=>!q || (sec.title+' '+t).toLocaleLowerCase('pt-BR').includes(q));
-   html+=`<div class="card" style="margin-bottom:12px"><div class="review-heading"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1"><input type="checkbox" ${isDone?'checked':''} onchange="toggleChecklistTitle('${encodeURIComponent(key)}',this.checked)" style="width:19px;height:19px;accent-color:var(--green)"><span><strong>${esc(sec.title)}</strong><small class="muted" style="display:block">${isDone?'Concluído':'Em andamento'} · ${fmtHM(h)} estudadas</small></span></label><button class="btn secondary small" onclick="planChecklistTitle('${encodeURIComponent(key)}')">＋ Planejar</button></div><div class="progress" style="margin:10px 0"></div><details><summary class="small muted">Ver temas sugeridos (${sec.topics.length})</summary><div class="list" style="margin-top:8px">${themes.map(t=>`<div class="item small">${esc(t)}</div>`).join('')}</div></details></div>`;
+   html+=`<div class="card" data-ck="${esc(key)}" style="margin-bottom:12px"><div class="review-heading"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1"><input type="checkbox" ${isDone?'checked':''} onchange="toggleChecklistTitle('${encodeURIComponent(key)}',this.checked)" style="width:19px;height:19px;accent-color:var(--green)"><span><strong>${esc(sec.title)}</strong><small class="muted" style="display:block">${isDone?'Concluído':'Em andamento'} · ${fmtHM(h)} estudadas${rvCkBadge(key)}</small></span></label><div class="rv-ckbtns"><button class="btn secondary small" onclick="planChecklistTitle('${encodeURIComponent(key)}')">＋ Planejar</button>${rvCkBtn(key)}</div></div><div class="progress" style="margin:10px 0"></div><details><summary class="small muted">Ver temas sugeridos (${sec.topics.length})</summary><div class="list" style="margin-top:8px">${themes.map(t=>`<div class="item small">${esc(t)}</div>`).join('')}</div></details></div>`;
  }
  $('#checklistContent').innerHTML=html||'<div class="empty">Nenhum título encontrado nesta busca.</div>';
 }
@@ -2449,7 +2656,6 @@ $('#checkSubject').onchange=renderChecklist;$('#checkSearch').oninput=renderChec
 
 const DIFFS=['Fácil','Média','Difícil'];
 function difficultyColor(v){return v==='Fácil'?'#35c6a0':v==='Difícil'?'#ff718f':'#f0b84b'}
-window.setDifficulty=(id,v)=>{let t=db.topics.find(x=>x.id===id);if(t){t.difficulty=v;save()}};
 const fh=v=>fmtHM(v);
 let dashOff=0,statMode='week';
 function wkStart(off){return shiftDate(dateISO(),-((new Date().getDay()+6)%7)+off*7)}
